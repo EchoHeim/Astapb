@@ -192,6 +192,17 @@ function renderMarkdown(md, nested = false) {
       continue;
     }
 
+    // 还有一类原稿把小节写成整行加粗：`**1. Anthropic数学家宣称…**`（11 月 22 日那份）。
+    // 只认「整行加粗 + 数字序号 + 正文」，正文里那种整行加粗的强调句（不带序号）不受影响；
+    // 否则七个小节会全退化成普通段落，页面上既没有小标题样式也没有分隔线。
+    const boldHead = t.match(/^\*\*(\d+[.、]\s*\S.*?)\*\*$/);
+    if (boldHead) {
+      flush();
+      out.push(`<h2>${inline(boldHead[1])}</h2>`);
+      i++;
+      continue;
+    }
+
     if (
       isTableRow(t) &&
       lines[i + 1] !== undefined &&

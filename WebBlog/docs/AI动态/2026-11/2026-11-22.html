@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-key="blog-theme">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude联合AI宣称证明黎曼猜想，Kimi开源2.8万亿参数全球最大模型 · AI 简报</title>
+<meta name="description" content="1. Anthropic数学家宣称与Claude合作证明黎曼猜想">
+<link rel="canonical" href="https://shilong.js.org/AI动态/2026-11/2026-11-22.html">
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude联合AI宣称证明黎曼猜想，Kimi开源2.8万亿参数全球最大模型">
+<meta property="og:description" content="1. Anthropic数学家宣称与Claude合作证明黎曼猜想">
+<meta property="og:url" content="https://shilong.js.org/AI动态/2026-11/2026-11-22.html">
+<meta name="author" content="MacLodge">
+<style>:root{--paper:#fbfaf6;--paper-2:#f4f2eb;--ink:#17150f;--ink-2:#3d382e;--sub:#7a7466;--faint:#a9a296;--rule:#e4e0d4;--rule-2:#cfc9b8;--accent:#b04a2f;--accent-ink:#8e3a23;--accent-soft:#f3e6e0;--code-bg:#f6f4ee;--bg-mark:#f7e9c8;--shadow:0 1px 0 rgba(23,21,15,.04),0 10px 30px -18px rgba(23,21,15,.28);--serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","Source Han Serif SC",STSong,SimSun,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Cascadia Mono","Courier New",monospace;--measure:40rem;--pad:28px;--nav-h:56px;color-scheme:light}
+[data-theme="dark"]{--paper:#131210;--paper-2:#1b1a15;--ink:#f0ede5;--ink-2:#cdc8bb;--sub:#948d7e;--faint:#6c6558;--rule:#2c2a21;--rule-2:#3e3b2f;--accent:#e28a61;--accent-ink:#f0a882;--accent-soft:#2b1f18;--code-bg:#1a1914;--bg-mark:#47391a;--shadow:0 1px 0 rgba(0,0,0,.3),0 10px 30px -18px rgba(0,0,0,.7);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-wrap:break-word}
+img{max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--accent-soft);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-top:3px solid var(--ink);border-bottom:1px solid var(--rule)}
+.top__in{max-width:1000px;margin:0 auto;padding:0 var(--pad);height:var(--nav-h);display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:16px;font-weight:600;white-space:nowrap}
+.brand__mark{width:24px;height:24px;flex:0 0 24px;border-radius:3px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:14px;font-weight:700;line-height:1}
+.brand:hover{color:var(--accent-ink)}
+.top__nav{display:flex;align-items:center;gap:6px;margin-left:auto}
+.top__nav a,.icon-btn{font-size:12.5px;letter-spacing:.11em;color:var(--sub);padding:7px 12px;border-radius:4px;transition:color .18s,background .18s;white-space:nowrap}
+.top__nav a:hover,.icon-btn:hover{color:var(--ink);background:var(--paper-2)}
+.icon-btn{width:34px;height:34px;padding:0;display:grid;place-items:center}
+.icon-btn svg{width:17px;height:17px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="dark"] .theme-toggle__light{display:none}
+.icon-btn .theme-toggle__dark{display:none}
+[data-theme="dark"] .theme-toggle__dark{display:block}
+main{display:block;min-height:60vh}
+.wrap{max-width:1000px;margin:0 auto;padding:0 var(--pad)}
+.brief{padding:52px 0 0}
+.kicker{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:16px}
+.brief h1{font-family:var(--serif);font-size:clamp(27px,3.9vw,41px);font-weight:600;line-height:1.28;letter-spacing:-.024em;margin:0 0 20px;max-width:22em;text-wrap:balance}
+.meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.meta .dot{width:3px;height:3px;flex:0 0 3px;border-radius:50%;background:var(--faint)}
+.lede{font-size:17px;line-height:1.8;color:var(--ink-2);max-width:var(--measure);margin:26px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0}
+.tag{font-size:11px;letter-spacing:.04em;color:var(--sub);border:1px solid var(--rule-2);border-radius:2px;padding:2px 8px}
+.prose{font-size:16.5px;line-height:1.85;color:var(--ink-2);max-width:var(--measure);padding:34px 0 0}
+.prose>*:first-child{margin-top:0}
+.prose>*+*{margin-top:1.15em}
+.prose h2,.prose h3,.prose h4{color:var(--ink);text-wrap:balance}
+.prose h2{font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.36;margin:2.3em 0 0;padding-top:1.1em;border-top:1px solid var(--rule)}
+.prose>h2:first-child{border-top:0;padding-top:0}
+.prose h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:1.9em 0 0}
+.prose h4{font-size:15.5px;font-weight:650;margin:1.7em 0 0}
+.prose p{margin:1.15em 0 0}
+.prose a{color:var(--accent-ink);border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);transition:border-color .18s,background .18s}
+.prose a:hover{border-bottom-color:var(--accent);background:var(--accent-soft)}
+.prose strong{color:var(--ink);font-weight:650}
+.prose ul,.prose ol{margin:1.1em 0 0;padding-left:1.5em}
+.prose li{margin:.42em 0}
+.prose li::marker{color:var(--accent);font-family:var(--serif)}
+.prose hr{margin:2.6em auto;width:56px;height:0;border-top:1px solid var(--rule-2);position:relative}
+.prose hr::after{content:"✳";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);color:var(--faint);font-size:11px;padding:0 8px}
+.prose blockquote{margin:1.6em 0 0;padding:2px 0 2px 20px;border-left:2px solid var(--accent);font-family:var(--serif);font-size:17px;line-height:1.72;color:var(--ink)}
+.prose blockquote p{margin:.5em 0 0}
+.prose blockquote p:first-child{margin-top:0}
+.prose code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);border:1px solid var(--rule);border-radius:3px;padding:2px 6px;color:var(--accent-ink);word-break:break-word}
+.prose pre{margin:1.6em 0 0;background:var(--code-bg);border:1px solid var(--rule);border-left:2px solid var(--accent);border-radius:4px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.75}
+.prose pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit;white-space:pre}
+.prose table{width:100%;border-collapse:collapse;margin:1.7em 0 0;font-size:14px;display:block;overflow-x:auto}
+.prose th{text-align:left;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--sub);font-weight:600;padding:0 14px 9px 0;border-bottom:2px solid var(--ink);white-space:nowrap}
+.prose td{padding:11px 14px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.prose img{display:block;margin:1.8em 0 0;border:1px solid var(--rule);border-radius:4px;background:var(--paper-2)}
+.prose .callout{margin:1.9em 0 0;padding:20px 22px;background:var(--paper-2);border-left:2px solid var(--accent);border-radius:0 4px 4px 0}
+.prose .callout>*:first-child{margin-top:0}
+.prose .callout p{margin:.85em 0 0;font-size:15.5px;line-height:1.82}
+.prose .callout strong{color:var(--accent-ink)}
+.foot{margin:52px 0 0;padding-top:24px;border-top:1px solid var(--rule)}
+.note{font-size:12.5px;color:var(--sub);line-height:1.75;background:var(--paper-2);border-radius:4px;padding:15px 17px}
+.note b{color:var(--ink);font-weight:600}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.nav a,.nav span{display:block;padding:16px 18px;border:1px solid var(--rule);border-radius:4px;transition:border-color .2s,background .2s,transform .2s}
+.nav a:hover{border-color:var(--rule-2);background:var(--paper-2);transform:translateY(-1px)}
+.nav span{color:var(--faint);font-size:12.5px;display:flex;align-items:center;justify-content:center;border-style:dashed}
+.nav__lab{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+.nav__t{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink);line-height:1.45}
+.nav .next{text-align:right}
+.back{margin:26px 0 0;font-size:13.5px}
+.back a{color:var(--sub)}
+.back a:hover{color:var(--accent)}
+.site-foot{border-top:1px solid var(--rule);margin-top:56px;padding:30px 0 44px;font-size:12.5px;color:var(--faint)}
+.site-foot__in{max-width:1000px;margin:0 auto;padding:0 var(--pad);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.site-foot a{color:var(--faint)}
+.site-foot a:hover{color:var(--accent)}
+@media (max-width:760px){:root{--pad:18px}.brief{padding:36px 0 0}.nav{grid-template-columns:1fr}.nav .next{text-align:left}.prose{font-size:16px}.top__nav a.hide-sm{display:none}}
+@media print{.top,.nav,.back{display:none!important}body{background:#fff;font-size:11pt}.prose .callout{background:none;border-left-width:2px}}</style>
+<script>
+/* 主题在首屏绘制前定下来，避免闪一下默认色。localStorage 键与主站同名，
+   从博客点进来时能延续访客已经选好的亮/暗设置。 */
+(function(){try{var r=document.documentElement;var s=localStorage.getItem(r.dataset.themeKey||'blog-theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">跳到主要内容</a>
+
+<header class="top">
+  <div class="top__in">
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">M</span>MacLodge's Blog</a>
+    <nav class="top__nav" aria-label="页内导航">
+      <a href="/AI动态/">简报目录</a>
+      <a class="hide-sm" href="/">首页</a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深色 / 浅色主题" title="切换主题">
+        <svg class="theme-toggle__light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        <svg class="theme-toggle__dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="brief">
+    <div class="wrap">
+      <div class="kicker">AI 简报 · 2026 年 11 月 22 日</div>
+      <h1>Claude联合AI宣称证明黎曼猜想，Kimi开源2.8万亿参数全球最大模型</h1>
+      <div class="meta">
+        <time datetime="2026-11-22">2026 / 11 / 22</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>星期日</span>
+        <span class="dot" aria-hidden="true"></span><span>🐵 程序小猴AI日报，每天8点，带你用5分钟看懂AI圈昨天发生了什么</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>约 4 分钟读完</span>
+      </div>
+      <p class="lede">1. Anthropic数学家宣称与Claude合作证明黎曼猜想</p>
+      <div class="tags"><span class="tag">#AI日报</span><span class="tag">#大模型</span><span class="tag">#开源</span><span class="tag">#Claude</span><span class="tag">#KimiK3</span><span class="tag">#腾讯混元</span><span class="tag">#苹果AIAgent</span><span class="tag">#黎曼猜想</span></div>
+
+      <div class="prose">
+<h2>1. Anthropic数学家宣称与Claude合作证明黎曼猜想</h2>
+<p>Anthropic数学家Levent Alpöge对外宣称，在AI模型Claude的帮助下完成了黎曼猜想与广义黎曼猜想的证明，并公开了约1700万行Lean形式化证明代码。MIT数学家Andrew Sutherland已独立完成代码编译，菲尔兹奖得主陶哲轩发文跟进核验进展。</p>
+<aside class="callout"><p>💡 小猴点评：不管最终验证结果如何，AI参与167年未解猜想的证明已经是里程碑。1700万行Lean代码意味着整个证明可以被机器逐行检查，这本身就是形式化验证领域的一次极限压力测试。对做形式化方法的同学来说，这可能是史上最大规模的AI辅助数学验证工程。</p></aside>
+<h2>2. Kimi K3.1 Pro开源——全球参数规模最大开源大模型</h2>
+<p>月之暗面公布Kimi K3.1 Pro完整模型权重，参数规模达3万亿级，支持100万词元上下文窗口，是全球参数规模最大的开源大模型。该模型在代码编写、3D创作、金融研究等任务上表现接近闭源模型水平，同时开源了底层训练基础设施技术。</p>
+<aside class="callout"><p>💡 小猴点评：3万亿参数全部开源，加上底层训练工具链一起放出来，对中小团队来说是实打实的利好。以前想微调一个旗舰级模型得求API，现在直接下载部署。月之暗面这波开源诚意拉满，就看社区能玩出什么花样了。</p></aside>
+<h2>3. 腾讯混元Hy4正式开源，770B参数MoE架构</h2>
+<p>腾讯混元Hy4模型权重在GitHub、Hugging Face、ModelScope和GitCode四大平台同步上线。模型采用MoE混合专家架构，总参数770B，激活参数49B，上下文窗口突破100万Token，支持文本与图像输入。同步开源的还有Hy4 flash（总参数约2200亿），两者形成从旗舰到低成本的梯次搭配。</p>
+<aside class="callout"><p>💡 小猴点评：MoE架构在开源社区越来越卷了。770B总参数但只激活49B，推理性价比很能打。加上flash版本一起开源，开发者可以根据算力条件灵活选择。腾讯在开源节奏上虽然不算最快，但这次全家桶式的开放态度值得肯定。</p></aside>
+<h2>4. 苹果被曝开发可写代码、可操作App的AI Agent</h2>
+<p>多家媒体报道，苹果正在开发一款能够编写代码并操作各类App的通用型AI Agent，形态与当前主流智能体产品方向一致，计划2027年底发布，拟与OpenAI、Anthropic及Meta直接竞争。</p>
+<aside class="callout"><p>💡 小猴点评：最后入场的巨头终于亮牌了。苹果的核心优势是硬件+系统级权限+iOS生态，如果真能做到&quot;操作App&quot;，对依赖各平台API的开发者来说影响巨大。但2027年底发布意味着还得等一年多，到时候竞品可能已经迭代好几轮了。</p></aside>
+<h2>5. Signal默认拦截截图，阻止系统级AI智能体读取聊天</h2>
+<p>Signal宣布在iOS 27上默认阻止应用内截图，Android端则在检测到AI助手读取屏幕时自动开启防护。理由是系统级智能体会把聊天内容捕获后交给本地或远程数据库。Signal公开呼吁苹果、谷歌、微软为开发者提供排除AI数据访问的工具。</p>
+<aside class="callout"><p>💡 小猴点评：隐私和AI智能体之间的冲突终于正面爆发了。系统级Agent读取屏幕这个能力看似方便，但确实打开了一个巨大的隐私缺口。Signal的做法给所有IM应用打了个样——以后&quot;防AI偷看&quot;可能成为即时通讯的标配功能。</p></aside>
+<h2>6. Google用Gemini清掉消防无线电杂音，山火调度30秒可识别</h2>
+<p>Google与非营利山火预警应用Watch Duty合作开发的Gemini降噪工具已投入实战，能把充满静电噪声的消防无线电通话转成可检索文本，让新的山火调度在30秒内被标记。词错率从38%降到22.34%，志愿报道员满意度从35.3%升到92%。</p>
+<aside class="callout"><p>💡 小猴点评：这可能是今天最接地气的一条AI应用。不需要宏大叙事，用降噪模型解决一个具体问题就能救命。词错率降15个百分点在消防场景意味着关键信息不被漏听。做AI落地的同学可以参考这个思路——找到一个足够垂直、足够痛的点，比追求通用大模型更务实。</p></aside>
+<h2>7. 全球大模型智能排行榜更新：Claude Fable 5.2以64.6分继续霸榜</h2>
+<p>11月21日最新排行榜显示，Claude Fable 5.2以64.6分连续第12天居首，GPT-6.2 Astra以62.1分紧随其后，Gemini 4 Neon以61.4分位列第三。国产模型中Kimi K3.1 Pro排名第32（46.5分），Qwen4 Max第37名（42.9分）。</p>
+<aside class="callout"><p>💡 小猴点评：三巨头顶级梯队分数咬得很紧，64.6对62.1只有2.5分的差距。但国产模型和头部的差距依然明显——第32名对第1名，分数差了18分。模型架构和训练策略上的差异才是关键，光堆参数追不上。</p></aside>
+<hr>
+<p>以上就是今天的AI日报！有没有哪条新闻让你特别想深入了解？欢迎在评论区聊聊你最关注哪条动态，或者你觉得最近AI圈还有什么大事我没覆盖到的？</p>
+<p>如果觉得有用，别忘了点赞、在看、转发三连哦，你的支持是我每天坚持整理的动力！</p>
+<hr>
+<p>来源参考： <a href="https://www.stdaily.com/web/gdxw/2026-11/21/content_616904.html" target="_blank" rel="noopener noreferrer">中国科技网</a> · <a href="https://k.sina.com.cn/article_7857201856_1d45362c001908vom0.html" target="_blank" rel="noopener noreferrer">新浪网</a> · <a href="https://view.inews.qq.com/k/20261121A06NBO00" target="_blank" rel="noopener noreferrer">腾讯网</a> · <a href="https://zglg.work/ai/today" target="_blank" rel="noopener noreferrer">zglg.work</a> · <a href="https://www.toutiao.com/w/1882431761548291/" target="_blank" rel="noopener noreferrer">今日头条</a></p>
+      </div>
+
+      <div class="foot">
+        <div class="note">
+          <b>关于这份简报</b><br>
+          内容由公众号日报整理而来，代表原文作者观点，不构成任何投资建议。
+          信息以公开发布时的报道为准，时效性内容请以最新消息为参考。
+        </div>
+
+        <nav class="nav" aria-label="上一期 / 下一期">
+          <a class="prev" href="/AI动态/2026-11/2026-11-21.html" rel="prev"><div class="nav__lab">← 上一期</div><div class="nav__t">腾讯混元Hy4全面开源，混元LLM全系模型开放下载</div></a>
+          <a class="next" href="/AI动态/2026-11/2026-11-23.html" rel="next"><div class="nav__lab">下一期 →</div><div class="nav__t">AI辅助证明黎曼猜想获数学界认证，OpenAI首席科学家呼吁限制模型开发</div></a>
+        </nav>
+
+        <p class="back"><a href="/AI动态/">← 返回简报目录</a></p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot__in">
+    <span>&copy; 2026 MacLodge · 简报内容整理自公开报道</span>
+    <span><a href="/">MacLodge's Blog</a> · <a href="/AI动态/">AI 简报</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var key=document.documentElement.dataset.themeKey||'blog-theme';
+  var cur=function(){return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';};
+  document.querySelectorAll('[data-theme-toggle]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=cur()==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',t);
+      try{localStorage.setItem(key,t);}catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>

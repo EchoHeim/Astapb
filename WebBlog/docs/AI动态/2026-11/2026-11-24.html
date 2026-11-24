@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-key="blog-theme">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智谱GLM-5.4首发Loop Transformer，7500亿参数干出3万亿效果 · AI 简报</title>
+<meta name="description" content="智谱正式发布新一代旗舰模型GLM-5.4，首次在业界采用Loop Transformer架构——一组共享权重的网络层循环执行，让模型在已有计算结果上继续推演、修正。基于约7500亿参数规模的基座，GLM-5.4可达到2万亿至3万亿参数级模型的智能水平，同时进一…">
+<link rel="canonical" href="https://shilong.js.org/AI动态/2026-11/2026-11-24.html">
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="智谱GLM-5.4首发Loop Transformer，7500亿参数干出3万亿效果">
+<meta property="og:description" content="智谱正式发布新一代旗舰模型GLM-5.4，首次在业界采用Loop Transformer架构——一组共享权重的网络层循环执行，让模型在已有计算结果上继续推演、修正。基于约7500亿参数规模的基座，GLM-5.4可达到2万亿至3万亿参数级模型的智能水平，同时进一…">
+<meta property="og:url" content="https://shilong.js.org/AI动态/2026-11/2026-11-24.html">
+<meta name="author" content="MacLodge">
+<style>:root{--paper:#fbfaf6;--paper-2:#f4f2eb;--ink:#17150f;--ink-2:#3d382e;--sub:#7a7466;--faint:#a9a296;--rule:#e4e0d4;--rule-2:#cfc9b8;--accent:#b04a2f;--accent-ink:#8e3a23;--accent-soft:#f3e6e0;--code-bg:#f6f4ee;--bg-mark:#f7e9c8;--shadow:0 1px 0 rgba(23,21,15,.04),0 10px 30px -18px rgba(23,21,15,.28);--serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","Source Han Serif SC",STSong,SimSun,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Cascadia Mono","Courier New",monospace;--measure:40rem;--pad:28px;--nav-h:56px;color-scheme:light}
+[data-theme="dark"]{--paper:#131210;--paper-2:#1b1a15;--ink:#f0ede5;--ink-2:#cdc8bb;--sub:#948d7e;--faint:#6c6558;--rule:#2c2a21;--rule-2:#3e3b2f;--accent:#e28a61;--accent-ink:#f0a882;--accent-soft:#2b1f18;--code-bg:#1a1914;--bg-mark:#47391a;--shadow:0 1px 0 rgba(0,0,0,.3),0 10px 30px -18px rgba(0,0,0,.7);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-wrap:break-word}
+img{max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--accent-soft);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-top:3px solid var(--ink);border-bottom:1px solid var(--rule)}
+.top__in{max-width:1000px;margin:0 auto;padding:0 var(--pad);height:var(--nav-h);display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:16px;font-weight:600;white-space:nowrap}
+.brand__mark{width:24px;height:24px;flex:0 0 24px;border-radius:3px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:14px;font-weight:700;line-height:1}
+.brand:hover{color:var(--accent-ink)}
+.top__nav{display:flex;align-items:center;gap:6px;margin-left:auto}
+.top__nav a,.icon-btn{font-size:12.5px;letter-spacing:.11em;color:var(--sub);padding:7px 12px;border-radius:4px;transition:color .18s,background .18s;white-space:nowrap}
+.top__nav a:hover,.icon-btn:hover{color:var(--ink);background:var(--paper-2)}
+.icon-btn{width:34px;height:34px;padding:0;display:grid;place-items:center}
+.icon-btn svg{width:17px;height:17px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="dark"] .theme-toggle__light{display:none}
+.icon-btn .theme-toggle__dark{display:none}
+[data-theme="dark"] .theme-toggle__dark{display:block}
+main{display:block;min-height:60vh}
+.wrap{max-width:1000px;margin:0 auto;padding:0 var(--pad)}
+.brief{padding:52px 0 0}
+.kicker{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:16px}
+.brief h1{font-family:var(--serif);font-size:clamp(27px,3.9vw,41px);font-weight:600;line-height:1.28;letter-spacing:-.024em;margin:0 0 20px;max-width:22em;text-wrap:balance}
+.meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.meta .dot{width:3px;height:3px;flex:0 0 3px;border-radius:50%;background:var(--faint)}
+.lede{font-size:17px;line-height:1.8;color:var(--ink-2);max-width:var(--measure);margin:26px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0}
+.tag{font-size:11px;letter-spacing:.04em;color:var(--sub);border:1px solid var(--rule-2);border-radius:2px;padding:2px 8px}
+.prose{font-size:16.5px;line-height:1.85;color:var(--ink-2);max-width:var(--measure);padding:34px 0 0}
+.prose>*:first-child{margin-top:0}
+.prose>*+*{margin-top:1.15em}
+.prose h2,.prose h3,.prose h4{color:var(--ink);text-wrap:balance}
+.prose h2{font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.36;margin:2.3em 0 0;padding-top:1.1em;border-top:1px solid var(--rule)}
+.prose>h2:first-child{border-top:0;padding-top:0}
+.prose h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:1.9em 0 0}
+.prose h4{font-size:15.5px;font-weight:650;margin:1.7em 0 0}
+.prose p{margin:1.15em 0 0}
+.prose a{color:var(--accent-ink);border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);transition:border-color .18s,background .18s}
+.prose a:hover{border-bottom-color:var(--accent);background:var(--accent-soft)}
+.prose strong{color:var(--ink);font-weight:650}
+.prose ul,.prose ol{margin:1.1em 0 0;padding-left:1.5em}
+.prose li{margin:.42em 0}
+.prose li::marker{color:var(--accent);font-family:var(--serif)}
+.prose hr{margin:2.6em auto;width:56px;height:0;border-top:1px solid var(--rule-2);position:relative}
+.prose hr::after{content:"✳";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);color:var(--faint);font-size:11px;padding:0 8px}
+.prose blockquote{margin:1.6em 0 0;padding:2px 0 2px 20px;border-left:2px solid var(--accent);font-family:var(--serif);font-size:17px;line-height:1.72;color:var(--ink)}
+.prose blockquote p{margin:.5em 0 0}
+.prose blockquote p:first-child{margin-top:0}
+.prose code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);border:1px solid var(--rule);border-radius:3px;padding:2px 6px;color:var(--accent-ink);word-break:break-word}
+.prose pre{margin:1.6em 0 0;background:var(--code-bg);border:1px solid var(--rule);border-left:2px solid var(--accent);border-radius:4px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.75}
+.prose pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit;white-space:pre}
+.prose table{width:100%;border-collapse:collapse;margin:1.7em 0 0;font-size:14px;display:block;overflow-x:auto}
+.prose th{text-align:left;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--sub);font-weight:600;padding:0 14px 9px 0;border-bottom:2px solid var(--ink);white-space:nowrap}
+.prose td{padding:11px 14px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.prose img{display:block;margin:1.8em 0 0;border:1px solid var(--rule);border-radius:4px;background:var(--paper-2)}
+.prose .callout{margin:1.9em 0 0;padding:20px 22px;background:var(--paper-2);border-left:2px solid var(--accent);border-radius:0 4px 4px 0}
+.prose .callout>*:first-child{margin-top:0}
+.prose .callout p{margin:.85em 0 0;font-size:15.5px;line-height:1.82}
+.prose .callout strong{color:var(--accent-ink)}
+.foot{margin:52px 0 0;padding-top:24px;border-top:1px solid var(--rule)}
+.note{font-size:12.5px;color:var(--sub);line-height:1.75;background:var(--paper-2);border-radius:4px;padding:15px 17px}
+.note b{color:var(--ink);font-weight:600}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.nav a,.nav span{display:block;padding:16px 18px;border:1px solid var(--rule);border-radius:4px;transition:border-color .2s,background .2s,transform .2s}
+.nav a:hover{border-color:var(--rule-2);background:var(--paper-2);transform:translateY(-1px)}
+.nav span{color:var(--faint);font-size:12.5px;display:flex;align-items:center;justify-content:center;border-style:dashed}
+.nav__lab{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+.nav__t{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink);line-height:1.45}
+.nav .next{text-align:right}
+.back{margin:26px 0 0;font-size:13.5px}
+.back a{color:var(--sub)}
+.back a:hover{color:var(--accent)}
+.site-foot{border-top:1px solid var(--rule);margin-top:56px;padding:30px 0 44px;font-size:12.5px;color:var(--faint)}
+.site-foot__in{max-width:1000px;margin:0 auto;padding:0 var(--pad);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.site-foot a{color:var(--faint)}
+.site-foot a:hover{color:var(--accent)}
+@media (max-width:760px){:root{--pad:18px}.brief{padding:36px 0 0}.nav{grid-template-columns:1fr}.nav .next{text-align:left}.prose{font-size:16px}.top__nav a.hide-sm{display:none}}
+@media print{.top,.nav,.back{display:none!important}body{background:#fff;font-size:11pt}.prose .callout{background:none;border-left-width:2px}}</style>
+<script>
+/* 主题在首屏绘制前定下来，避免闪一下默认色。localStorage 键与主站同名，
+   从博客点进来时能延续访客已经选好的亮/暗设置。 */
+(function(){try{var r=document.documentElement;var s=localStorage.getItem(r.dataset.themeKey||'blog-theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">跳到主要内容</a>
+
+<header class="top">
+  <div class="top__in">
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">M</span>MacLodge's Blog</a>
+    <nav class="top__nav" aria-label="页内导航">
+      <a href="/AI动态/">简报目录</a>
+      <a class="hide-sm" href="/">首页</a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深色 / 浅色主题" title="切换主题">
+        <svg class="theme-toggle__light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        <svg class="theme-toggle__dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="brief">
+    <div class="wrap">
+      <div class="kicker">AI 简报 · 2026 年 11 月 24 日</div>
+      <h1>智谱GLM-5.4首发Loop Transformer，7500亿参数干出3万亿效果</h1>
+      <div class="meta">
+        <time datetime="2026-11-24">2026 / 11 / 24</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>星期二</span>
+        <span class="dot" aria-hidden="true"></span><span>🐵 程序小猴AI日报，每天8点，带你用5分钟看懂AI圈昨天发生了什么</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>约 5 分钟读完</span>
+      </div>
+      <p class="lede">智谱正式发布新一代旗舰模型GLM-5.4，首次在业界采用Loop Transformer架构——一组共享权重的网络层循环执行，让模型在已有计算结果上继续推演、修正。基于约7500亿参数规模的基座，GLM-5.4可达到2万亿至3万亿参数级模型的智能水平，同时进一…</p>
+      <div class="tags"><span class="tag">#AI日报</span><span class="tag">#智谱GLM5</span><span class="tag">#LoopTransformer</span><span class="tag">#黎曼猜想</span><span class="tag">#Anthropic</span><span class="tag">#具身智能</span><span class="tag">#大模型开源</span><span class="tag">#蚂蚁百灵</span></div>
+
+      <div class="prose">
+<h2>1. 智谱GLM-5.4上线：首次采用Loop Transformer架构</h2>
+<p>智谱正式发布新一代旗舰模型GLM-5.4，首次在业界采用Loop Transformer架构——一组共享权重的网络层循环执行，让模型在已有计算结果上继续推演、修正。基于约7500亿参数规模的基座，GLM-5.4可达到2万亿至3万亿参数级模型的智能水平，同时进一步增强编程、长程推理及视觉能力，将代码应用拓展至视频生成、3D建模、机械设计等&quot;泛Coding&quot;场景。新模型已面向GLM Coding Plan全量用户开放，模型权重计划后续开源。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：Loop Transformer这个思路很有意思——不堆参数量，而是让同一组层反复&quot;思考&quot;来加深推理深度，有点像人类&quot;再想想&quot;的过程。对开发者来说，7500亿参数跑出3万亿效果，意味着部署成本大幅降低。智谱还透露下一个模型规模将显著扩大，值得关注。</p></aside>
+<hr>
+<h2>2. 数学家利用Anthropic Claude辅助证明黎曼猜想</h2>
+<p>Anthropic宣布，该公司一名数学家利用Claude AI模型解决了数学领域最棘手的难题之一——黎曼猜想。黎曼猜想涉及素数的分布规律，是数论领域最重要的未解难题之一，困扰数学界超过160年。这一成果引发广泛关注，丘成桐等三位数学家回应称&quot;数学进入了一个新纪元&quot;。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：这可能是AI for Science最具标志性的突破之一。不是说AI替数学家做了证明，而是AI作为&quot;研究工具&quot;帮助人类攻克了百年难题。对我们做技术的人来说，这提示了一个方向：AI最大的价值可能不是替代人，而是成为专家手中更锋利的刀。</p></aside>
+<hr>
+<h2>3. Meta首席AI官警告：超级智能时代逼近</h2>
+<p>Meta人工智能负责人Alexandr Wang在社交平台X上发表警告，称人类正面临超级智能AI模型带来的潜在风险。他强调AI行业必须将安全和人类控制权置于优先位置，而不能任由技术发展，最终让机器接管人类社会。这一警告被认为反映了AI巨头内部对技术加速发展的真实焦虑。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：做AI的人亲自出来喊&quot;别太激进&quot;，说明技术发展速度确实让从业者自己都感到不安了。作为开发者，我们在追求模型能力极限的同时，也确实需要思考安全边界。这不是一个PR话题，而是工程实践中每天都面对的选择。</p></aside>
+<hr>
+<h2>4. 蚂蚁百灵医疗健康大模型正式开源</h2>
+<p>蚂蚁集团副总裁张俊杰在2026蚂蚁阿福医疗健康生态大会上宣布，蚂蚁百灵医疗健康大模型正式开源。模型家族包含大语言模型、实时音视频模型、预测模型、安全防护模型，支持疾病未来六年的发病风险预测，疾病种类和准确率超越全球多个专用模型。同步发布开源的还有LingSante-3.1-flash版本。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：医疗AI开源是个大事。之前这个领域的模型大多闭源或者只开放API，蚂蚁直接把整个模型家族开源出来，对医疗AI创业者和研究者来说是实实在在的利好。六年发病风险预测这个能力如果能落地，对慢性病管理会很有价值。</p></aside>
+<hr>
+<h2>5. AI大模型周榜洗牌：Gemini 4 Neon空降第3，国产模型在智能体赛道突围</h2>
+<p>Arena发布第47周AI大模型周榜，三款重量级新模型首秀：谷歌Gemini 4 Neon (High)以ELO 1513分空降综合第3名，Anthropic Claude Fable 5.2 (Max)以1503分入榜第7名。国产阵营方面，阿里Qwen4-Max (xHigh)在智能体榜首次亮相拿下第18名，腾讯Hy4同时出现在前端开发与智能体两个榜单中。国产模型在综合榜仍处中游，但在智能体与前端开发等垂直维度持续拿到稳定席位。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：综合榜前几名还是被海外巨头占着，但注意一个趋势——国产模型在智能体和前端开发这些&quot;实用型&quot;榜单上表现越来越稳。对开发者选型来说，跑分只是一方面，在你的具体场景里好不好用才是关键。建议关注智能体榜和代码榜，比综合排名更有参考价值。</p></aside>
+<hr>
+<h2>6. 具身智能密集发布：大晓机器人ACE-Brain-0.7与自变量WALL-OSS-1.0同日亮相</h2>
+<p>具身智能赛道昨日迎来两款新模型发布。大晓机器人发布具身通用模型ACE-Brain-0.7，聚焦机器人通用理解和执行能力；自变量机器人发布新一代具身基础模型WALL-OSS-1.0。同期，摩尔线程发布面向生产级AI训练的夸娥AI训练套件KUAE Training Suite v2.2.0，记忆张量发布并开源与英伟达联合研发的记忆原生模型MemT-1.0-Pro。具身智能从技术验证走向规模商用的节奏明显加快。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：一天之内多款具身智能模型扎堆发布，加上英伟达GR00T 2、华为CloudRobo-WM1.2等近期密集推出，&quot;物理AI&quot;已经不是概念了，而是实实在在的军备竞赛。对开发者来说，现在入局具身智能，可用的开源工具和基础模型比半年前丰富太多了。</p></aside>
+<hr>
+<h2>7. 腾讯混元Hy4 flash发布：单任务成本降至Hy4的1/20</h2>
+<p>腾讯混元发布主打性价比的Hy4 flash模型，总参数约2200亿，其中包含约635亿Engram参数，每个Token仅激活约120亿参数，支持最高100万Token的上下文窗口，支持文本与图像输入。官方称单任务成本降至旗舰版Hy4的1/20。结合Hy4正式版此前已全面开源，腾讯混元LLM系列已完成全部开源覆盖。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：1/20的成本，百万级上下文窗口，还支持图像输入——这性价比对中小团队来说太香了。很多场景其实不需要旗舰模型的全部能力，flash版本配合100万Token的窗口，做RAG、做长文档处理都绑绑有余。腾讯在开源策略上越来越积极，Hy系列已经形成了从旗舰到轻量的完整梯度。</p></aside>
+<hr>
+<p><strong>以上就是今天的AI日报！</strong></p>
+<p>觉得哪条新闻最让你兴奋？或者你希望小猴重点关注哪个方向？欢迎留言告诉我。</p>
+<p>如果你身边也有关注AI的朋友，转发给TA，一起每天5分钟跟上AI节奏。</p>
+<p>我们明天见！</p>
+      </div>
+
+      <div class="foot">
+        <div class="note">
+          <b>关于这份简报</b><br>
+          内容由公众号日报整理而来，代表原文作者观点，不构成任何投资建议。
+          信息以公开发布时的报道为准，时效性内容请以最新消息为参考。
+        </div>
+
+        <nav class="nav" aria-label="上一期 / 下一期">
+          <a class="prev" href="/AI动态/2026-11/2026-11-23.html" rel="prev"><div class="nav__lab">← 上一期</div><div class="nav__t">AI辅助证明黎曼猜想获数学界认证，OpenAI首席科学家呼吁限制模型开发</div></a>
+          <span>已经是最新一期</span>
+        </nav>
+
+        <p class="back"><a href="/AI动态/">← 返回简报目录</a></p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot__in">
+    <span>&copy; 2026 MacLodge · 简报内容整理自公开报道</span>
+    <span><a href="/">MacLodge's Blog</a> · <a href="/AI动态/">AI 简报</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var key=document.documentElement.dataset.themeKey||'blog-theme';
+  var cur=function(){return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';};
+  document.querySelectorAll('[data-theme-toggle]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=cur()==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',t);
+      try{localStorage.setItem(key,t);}catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>

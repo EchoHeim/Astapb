@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-key="blog-theme">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>微软Ignite一口气发7款自研模型，OpenAI同日发布GPT-6.2 · AI 简报</title>
+<meta name="description" content="11月17-18日的Ignite 2026大会上，微软MAI团队集中发布了7款自研AI模型，覆盖编程、网络安全、图像、语音、转录和决策多个方向。其中最受关注的编程模型MAI Code 2，在四项企业编程基准（DeepSWE 1.1、Terminal-Bench…">
+<link rel="canonical" href="https://shilong.js.org/AI动态/2026-11/2026-11-18.html">
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="微软Ignite一口气发7款自研模型，OpenAI同日发布GPT-6.2">
+<meta property="og:description" content="11月17-18日的Ignite 2026大会上，微软MAI团队集中发布了7款自研AI模型，覆盖编程、网络安全、图像、语音、转录和决策多个方向。其中最受关注的编程模型MAI Code 2，在四项企业编程基准（DeepSWE 1.1、Terminal-Bench…">
+<meta property="og:url" content="https://shilong.js.org/AI动态/2026-11/2026-11-18.html">
+<meta name="author" content="MacLodge">
+<style>:root{--paper:#fbfaf6;--paper-2:#f4f2eb;--ink:#17150f;--ink-2:#3d382e;--sub:#7a7466;--faint:#a9a296;--rule:#e4e0d4;--rule-2:#cfc9b8;--accent:#b04a2f;--accent-ink:#8e3a23;--accent-soft:#f3e6e0;--code-bg:#f6f4ee;--bg-mark:#f7e9c8;--shadow:0 1px 0 rgba(23,21,15,.04),0 10px 30px -18px rgba(23,21,15,.28);--serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","Source Han Serif SC",STSong,SimSun,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Cascadia Mono","Courier New",monospace;--measure:40rem;--pad:28px;--nav-h:56px;color-scheme:light}
+[data-theme="dark"]{--paper:#131210;--paper-2:#1b1a15;--ink:#f0ede5;--ink-2:#cdc8bb;--sub:#948d7e;--faint:#6c6558;--rule:#2c2a21;--rule-2:#3e3b2f;--accent:#e28a61;--accent-ink:#f0a882;--accent-soft:#2b1f18;--code-bg:#1a1914;--bg-mark:#47391a;--shadow:0 1px 0 rgba(0,0,0,.3),0 10px 30px -18px rgba(0,0,0,.7);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-wrap:break-word}
+img{max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--accent-soft);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-top:3px solid var(--ink);border-bottom:1px solid var(--rule)}
+.top__in{max-width:1000px;margin:0 auto;padding:0 var(--pad);height:var(--nav-h);display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:16px;font-weight:600;white-space:nowrap}
+.brand__mark{width:24px;height:24px;flex:0 0 24px;border-radius:3px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:14px;font-weight:700;line-height:1}
+.brand:hover{color:var(--accent-ink)}
+.top__nav{display:flex;align-items:center;gap:6px;margin-left:auto}
+.top__nav a,.icon-btn{font-size:12.5px;letter-spacing:.11em;color:var(--sub);padding:7px 12px;border-radius:4px;transition:color .18s,background .18s;white-space:nowrap}
+.top__nav a:hover,.icon-btn:hover{color:var(--ink);background:var(--paper-2)}
+.icon-btn{width:34px;height:34px;padding:0;display:grid;place-items:center}
+.icon-btn svg{width:17px;height:17px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="dark"] .theme-toggle__light{display:none}
+.icon-btn .theme-toggle__dark{display:none}
+[data-theme="dark"] .theme-toggle__dark{display:block}
+main{display:block;min-height:60vh}
+.wrap{max-width:1000px;margin:0 auto;padding:0 var(--pad)}
+.brief{padding:52px 0 0}
+.kicker{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:16px}
+.brief h1{font-family:var(--serif);font-size:clamp(27px,3.9vw,41px);font-weight:600;line-height:1.28;letter-spacing:-.024em;margin:0 0 20px;max-width:22em;text-wrap:balance}
+.meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.meta .dot{width:3px;height:3px;flex:0 0 3px;border-radius:50%;background:var(--faint)}
+.lede{font-size:17px;line-height:1.8;color:var(--ink-2);max-width:var(--measure);margin:26px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0}
+.tag{font-size:11px;letter-spacing:.04em;color:var(--sub);border:1px solid var(--rule-2);border-radius:2px;padding:2px 8px}
+.prose{font-size:16.5px;line-height:1.85;color:var(--ink-2);max-width:var(--measure);padding:34px 0 0}
+.prose>*:first-child{margin-top:0}
+.prose>*+*{margin-top:1.15em}
+.prose h2,.prose h3,.prose h4{color:var(--ink);text-wrap:balance}
+.prose h2{font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.36;margin:2.3em 0 0;padding-top:1.1em;border-top:1px solid var(--rule)}
+.prose>h2:first-child{border-top:0;padding-top:0}
+.prose h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:1.9em 0 0}
+.prose h4{font-size:15.5px;font-weight:650;margin:1.7em 0 0}
+.prose p{margin:1.15em 0 0}
+.prose a{color:var(--accent-ink);border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);transition:border-color .18s,background .18s}
+.prose a:hover{border-bottom-color:var(--accent);background:var(--accent-soft)}
+.prose strong{color:var(--ink);font-weight:650}
+.prose ul,.prose ol{margin:1.1em 0 0;padding-left:1.5em}
+.prose li{margin:.42em 0}
+.prose li::marker{color:var(--accent);font-family:var(--serif)}
+.prose hr{margin:2.6em auto;width:56px;height:0;border-top:1px solid var(--rule-2);position:relative}
+.prose hr::after{content:"✳";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);color:var(--faint);font-size:11px;padding:0 8px}
+.prose blockquote{margin:1.6em 0 0;padding:2px 0 2px 20px;border-left:2px solid var(--accent);font-family:var(--serif);font-size:17px;line-height:1.72;color:var(--ink)}
+.prose blockquote p{margin:.5em 0 0}
+.prose blockquote p:first-child{margin-top:0}
+.prose code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);border:1px solid var(--rule);border-radius:3px;padding:2px 6px;color:var(--accent-ink);word-break:break-word}
+.prose pre{margin:1.6em 0 0;background:var(--code-bg);border:1px solid var(--rule);border-left:2px solid var(--accent);border-radius:4px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.75}
+.prose pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit;white-space:pre}
+.prose table{width:100%;border-collapse:collapse;margin:1.7em 0 0;font-size:14px;display:block;overflow-x:auto}
+.prose th{text-align:left;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--sub);font-weight:600;padding:0 14px 9px 0;border-bottom:2px solid var(--ink);white-space:nowrap}
+.prose td{padding:11px 14px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.prose img{display:block;margin:1.8em 0 0;border:1px solid var(--rule);border-radius:4px;background:var(--paper-2)}
+.prose .callout{margin:1.9em 0 0;padding:20px 22px;background:var(--paper-2);border-left:2px solid var(--accent);border-radius:0 4px 4px 0}
+.prose .callout>*:first-child{margin-top:0}
+.prose .callout p{margin:.85em 0 0;font-size:15.5px;line-height:1.82}
+.prose .callout strong{color:var(--accent-ink)}
+.foot{margin:52px 0 0;padding-top:24px;border-top:1px solid var(--rule)}
+.note{font-size:12.5px;color:var(--sub);line-height:1.75;background:var(--paper-2);border-radius:4px;padding:15px 17px}
+.note b{color:var(--ink);font-weight:600}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.nav a,.nav span{display:block;padding:16px 18px;border:1px solid var(--rule);border-radius:4px;transition:border-color .2s,background .2s,transform .2s}
+.nav a:hover{border-color:var(--rule-2);background:var(--paper-2);transform:translateY(-1px)}
+.nav span{color:var(--faint);font-size:12.5px;display:flex;align-items:center;justify-content:center;border-style:dashed}
+.nav__lab{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+.nav__t{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink);line-height:1.45}
+.nav .next{text-align:right}
+.back{margin:26px 0 0;font-size:13.5px}
+.back a{color:var(--sub)}
+.back a:hover{color:var(--accent)}
+.site-foot{border-top:1px solid var(--rule);margin-top:56px;padding:30px 0 44px;font-size:12.5px;color:var(--faint)}
+.site-foot__in{max-width:1000px;margin:0 auto;padding:0 var(--pad);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.site-foot a{color:var(--faint)}
+.site-foot a:hover{color:var(--accent)}
+@media (max-width:760px){:root{--pad:18px}.brief{padding:36px 0 0}.nav{grid-template-columns:1fr}.nav .next{text-align:left}.prose{font-size:16px}.top__nav a.hide-sm{display:none}}
+@media print{.top,.nav,.back{display:none!important}body{background:#fff;font-size:11pt}.prose .callout{background:none;border-left-width:2px}}</style>
+<script>
+/* 主题在首屏绘制前定下来，避免闪一下默认色。localStorage 键与主站同名，
+   从博客点进来时能延续访客已经选好的亮/暗设置。 */
+(function(){try{var r=document.documentElement;var s=localStorage.getItem(r.dataset.themeKey||'blog-theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">跳到主要内容</a>
+
+<header class="top">
+  <div class="top__in">
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">M</span>MacLodge's Blog</a>
+    <nav class="top__nav" aria-label="页内导航">
+      <a href="/AI动态/">简报目录</a>
+      <a class="hide-sm" href="/">首页</a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深色 / 浅色主题" title="切换主题">
+        <svg class="theme-toggle__light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        <svg class="theme-toggle__dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="brief">
+    <div class="wrap">
+      <div class="kicker">AI 简报 · 2026 年 11 月 18 日</div>
+      <h1>微软Ignite一口气发7款自研模型，OpenAI同日发布GPT-6.2</h1>
+      <div class="meta">
+        <time datetime="2026-11-18">2026 / 11 / 18</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>星期三</span>
+        <span class="dot" aria-hidden="true"></span><span>🐵 程序小猴AI日报，每天8点，带你用5分钟看懂AI圈昨天发生了什么</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>约 5 分钟读完</span>
+      </div>
+      <p class="lede">11月17-18日的Ignite 2026大会上，微软MAI团队集中发布了7款自研AI模型，覆盖编程、网络安全、图像、语音、转录和决策多个方向。其中最受关注的编程模型MAI Code 2，在四项企业编程基准（DeepSWE 1.1、Terminal-Bench…</p>
+      <div class="tags"><span class="tag">#AI日报</span><span class="tag">#大模型</span><span class="tag">#微软Ignite</span><span class="tag">#MAICode2</span><span class="tag">#GPT6.2</span><span class="tag">#OpenAI</span><span class="tag">#MetaMuse</span><span class="tag">#具身智能</span></div>
+
+      <div class="prose">
+<h2>1. 微软Ignite 2026：一口气发布7款MAI自研模型，编程成本仅为Claude的5%</h2>
+<p>11月17-18日的Ignite 2026大会上，微软MAI团队集中发布了7款自研AI模型，覆盖编程、网络安全、图像、语音、转录和决策多个方向。其中最受关注的编程模型MAI Code 2，在四项企业编程基准（DeepSWE 1.1、Terminal-Bench 2.1、SWE Atlas、FrontierCode v1.1）平均达到GPT-6.1 Sol约98%的性能，价格仅为后者的40%，单次任务平均成本$0.309；对比Claude Opus 5.5，性能达到96%，成本仅为其5%。轻量版MAI Code 2 Flash在三项测试中平均通过率61.0%，超过GPT-6 Luna和Claude Haiku 5.5，促销期单次成本低至$0.052。此外，网络安全模型MAI Cyber 2 Flash在CyberGymE2E基准上匹配GPT-6 Astra水平，成本不到后者的2%。</p>
+<aside class="callout"><p>💡 小猴点评：微软这波操作本质上是&quot;用自研替代外包&quot;。以前Copilot底层全靠OpenAI的模型，现在MAI Code 2直接在GitHub Copilot里上线，微软正在把AI能力从&quot;租&quot;变成&quot;自有&quot;。对开发者来说最直观的好处是成本——$0.052一次任务，跑Agent的成本门槛又低了一大截。不过苏莱曼自己也说了，这些模型目前针对日常企业编码优化，长程Agent任务和基础科学研究还不在射程内。</p></aside>
+<h2>2. OpenAI发布GPT-6.2 Astra和Sol：旗舰性能提升5.2个百分点，成本降至前代三分之一</h2>
+<p>11月18日，OpenAI正式发布GPT-6.2 Astra和GPT-6.2 Sol两款新模型。GPT-6.2 Astra面向复杂专业项目，在Agents&#39; Last Exam评测中比上一代GPT-6 Astra高出5.2个百分点，同时单项任务成本不到后者的三分之一，仅为Claude Fable 5.2的5%。在科学研究评测Terminal-Bench-Science 0.1中高出前代9个百分点，在AA-3D评测中以1318 Elo排名第一。GPT-6.2 Sol定位日常通用，在智能体工作流、代码编写和多步骤任务方面较GPT-6.1 Sol有所提升，能用更少的Token完成任务。定价方面，Astra的API输入Token价格较前代降低20%，缓存输入Token价格降低60%。</p>
+<aside class="callout"><p>💡 小猴点评：一天之内微软和OpenAI同时放大招，但方向完全不同——微软在卷&quot;同样的活更便宜&quot;，OpenAI在卷&quot;同样的活更聪明且更便宜&quot;。GPT-6.2 Astra成本砍到前代三分之一这个幅度相当激进，对做Agent和自动化流水线的开发者来说，意味着很多之前&quot;太贵跑不起&quot;的场景现在可以认真考虑了。</p></aside>
+<h2>3. Meta Muse登陆澳大利亚，即将登陆AI眼镜</h2>
+<p>11月18日，Meta宣布旗下AI智能体Muse正式在澳大利亚上线，覆盖iOS、Android和Mac应用，并计划很快登陆Meta AI眼镜。Muse于今年9月8日首发美国市场，上线两周即登顶美国App Store免费榜，累计下载超250万次。该智能体基于Muse Spark模型驱动，运行在独立云端虚拟机（Muse Secure VM）上，可代替用户完成邮件整理、表单填写、在线购物、餐厅预订等任务，即使用户关闭应用也能在后台持续运行。</p>
+<aside class="callout"><p>💡 小猴点评：Muse从美国扩展到澳大利亚只是开始，真正值得关注的是&quot;登陆AI眼镜&quot;这一步。手机上的Agent好歹还需要你打开App，眼镜上的Agent则意味着随时随地的视觉+语音入口。Meta有36亿日活社交平台打底，如果Muse能顺利嵌入眼镜硬件，对其他Agent产品的入口争夺会是降维打击。做Agent开发的同学可以开始关注Ray-Ban Meta的开发者生态了。</p></aside>
+<h2>4. 商汤发布并开源日日新SenseNova Loop-9B</h2>
+<p>11月17日，商汤科技正式发布并开源日日新SenseNova Loop-9B模型。该模型面向Agent场景优化，沐曦股份已完成Day 0适配，成为率先完成该模型适配的国产算力平台。这是商汤在Agent推理模型方向上的最新进展，进一步丰富了国产开源模型在智能体场景的选择。</p>
+<aside class="callout"><p>💡 小猴点评：9B级别的模型做Agent，核心卖点不是&quot;最强&quot;而是&quot;最省&quot;。对于边缘部署和低成本推理场景，一个小而精的Agent专用模型比动辄几十上百B的大模型实用得多。加上沐曦等国产算力平台的Day 0适配，说明国产模型+国产芯片的组合在Agent赛道上正在形成完整闭环。</p></aside>
+<h2>5. 2026云桥大会杭州开幕：工业AI从试点走向产线复制</h2>
+<p>11月17-18日，2026云桥大会在杭州大运河杭钢公园举行，聚焦工业AI产业对接。大会首次设立&quot;云桥杯·工业智能体大赛&quot;，并发布工业智能体相关标准及面向硬件设计的全新工具。数据显示，国内制造业企业AI技术普及率已超30%，工业企业大模型和智能体应用占比从9.6%跃升至47.5%，但大量项目仍停留在单点试点阶段，能够跨产线复制的企业仍是少数。</p>
+<aside class="callout"><p>💡 小猴点评：47.5%的应用渗透率看着挺高，但&quot;单点试点&quot;到&quot;跨产线复制&quot;之间的鸿沟才是工业AI真正的死亡谷。做工业场景的开发者都知道，产线数据的脏乱程度远超互联网场景，每家工厂的设备型号、工艺流程都不一样，通用Agent很难直接套用。云桥大会试图用标准化工具和大赛来推动这个进程，方向对了，但落地还需要时间。</p></aside>
+<h2>6. OpenAI推出面向销售场景的ChatGPT</h2>
+<p>OpenAI宣布推出面向销售场景的ChatGPT版本，针对企业销售领域的自动化需求进行专项优化。这是OpenAI在通用产品基础上向垂直行业深化的又一举措，此前已推出ChatGPT Work、ChatGPT Wallet等多个场景化产品。</p>
+<aside class="callout"><p>💡 小猴点评：从通用对话到场景化产品，OpenAI的产品矩阵越来越像SaaS公司的打法。销售场景的核心是&quot;理解客户→生成方案→跟进邮件&quot;的自动化闭环，如果做得好，确实能替代大量重复性销售工作。不过销售是个极度依赖人际关系的领域，AI能帮你写邮件、做方案，但能不能替你&quot;搞定客户&quot;，还得打个问号。</p></aside>
+<hr>
+<p>今天的AI日报就到这里，觉得有用的话点个「在看」转发给你的同事朋友吧！</p>
+<p>微软和OpenAI同一天互相&quot;拆台&quot;，你觉得编程AI的终局是&quot;专用模型更便宜&quot;还是&quot;通用模型更强&quot;？欢迎在评论区聊聊你的看法。</p>
+      </div>
+
+      <div class="foot">
+        <div class="note">
+          <b>关于这份简报</b><br>
+          内容由公众号日报整理而来，代表原文作者观点，不构成任何投资建议。
+          信息以公开发布时的报道为准，时效性内容请以最新消息为参考。
+        </div>
+
+        <nav class="nav" aria-label="上一期 / 下一期">
+          <a class="prev" href="/AI动态/2026-11/2026-11-17.html" rel="prev"><div class="nav__lab">← 上一期</div><div class="nav__t">阿里发布Qwen4-Max，DeepSeek免费用户开始限额</div></a>
+          <a class="next" href="/AI动态/2026-11/2026-11-19.html" rel="next"><div class="nav__lab">下一期 →</div><div class="nav__t">OpenAI用AI设计芯片，AMD GPU性能直接提升14%</div></a>
+        </nav>
+
+        <p class="back"><a href="/AI动态/">← 返回简报目录</a></p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot__in">
+    <span>&copy; 2026 MacLodge · 简报内容整理自公开报道</span>
+    <span><a href="/">MacLodge's Blog</a> · <a href="/AI动态/">AI 简报</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var key=document.documentElement.dataset.themeKey||'blog-theme';
+  var cur=function(){return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';};
+  document.querySelectorAll('[data-theme-toggle]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=cur()==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',t);
+      try{localStorage.setItem(key,t);}catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
