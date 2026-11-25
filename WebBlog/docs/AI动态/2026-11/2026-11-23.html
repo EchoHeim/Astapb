@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI辅助证明黎曼猜想获数学界认证，OpenAI首席科学家呼吁限制模型开发 · AI 简报</title>
-<meta name="description" content="Anthropic数学家莱文特·阿尔珀格（Levent Alpöge）11月20日宣布，在Claude大模型协助下，找到了黎曼猜想及广义黎曼猜想的证明方法。整套形式化证明由1737万行Lean代码构成，已全部通过编译器校验。随后，形式化证明系统Lean及数学库…">
+<meta name="description" content="11 月 20 日，数学家 Levent Alpöge 在个人网站公开了他与 Claude 合作完成的 Lean 形式化证明。次日，Lean FRO 与 Mathlib Initiative 发布联合声明，确认代码证明的正是经典黎曼猜想，并用 Lean 内核及…">
 <link rel="canonical" href="https://shilong.js.org/AI动态/2026-11/2026-11-23.html">
 <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AI辅助证明黎曼猜想获数学界认证，OpenAI首席科学家呼吁限制模型开发">
-<meta property="og:description" content="Anthropic数学家莱文特·阿尔珀格（Levent Alpöge）11月20日宣布，在Claude大模型协助下，找到了黎曼猜想及广义黎曼猜想的证明方法。整套形式化证明由1737万行Lean代码构成，已全部通过编译器校验。随后，形式化证明系统Lean及数学库…">
+<meta property="og:description" content="11 月 20 日，数学家 Levent Alpöge 在个人网站公开了他与 Claude 合作完成的 Lean 形式化证明。次日，Lean FRO 与 Mathlib Initiative 发布联合声明，确认代码证明的正是经典黎曼猜想，并用 Lean 内核及…">
 <meta property="og:url" content="https://shilong.js.org/AI动态/2026-11/2026-11-23.html">
 <meta name="author" content="MacLodge">
 <style>:root{--paper:#fbfaf6;--paper-2:#f4f2eb;--ink:#17150f;--ink-2:#3d382e;--sub:#7a7466;--faint:#a9a296;--rule:#e4e0d4;--rule-2:#cfc9b8;--accent:#b04a2f;--accent-ink:#8e3a23;--accent-soft:#f3e6e0;--code-bg:#f6f4ee;--bg-mark:#f7e9c8;--shadow:0 1px 0 rgba(23,21,15,.04),0 10px 30px -18px rgba(23,21,15,.28);--serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","Source Han Serif SC",STSong,SimSun,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Cascadia Mono","Courier New",monospace;--measure:40rem;--pad:28px;--nav-h:56px;color-scheme:light}
@@ -132,13 +132,15 @@ main{display:block;min-height:60vh}
         <span class="dot" aria-hidden="true"></span>
         <span>约 5 分钟读完</span>
       </div>
-      <p class="lede">Anthropic数学家莱文特·阿尔珀格（Levent Alpöge）11月20日宣布，在Claude大模型协助下，找到了黎曼猜想及广义黎曼猜想的证明方法。整套形式化证明由1737万行Lean代码构成，已全部通过编译器校验。随后，形式化证明系统Lean及数学库…</p>
+      <p class="lede">11 月 20 日，数学家 Levent Alpöge 在个人网站公开了他与 Claude 合作完成的 Lean 形式化证明。次日，Lean FRO 与 Mathlib Initiative 发布联合声明，确认代码证明的正是经典黎曼猜想，并用 Lean 内核及…</p>
       <div class="tags"><span class="tag">#AIDaily</span><span class="tag">#AI日报</span><span class="tag">#程序小猴</span><span class="tag">#黎曼猜想</span><span class="tag">#OpenAI</span><span class="tag">#Qwen4</span><span class="tag">#智能体</span><span class="tag">#大模型</span></div>
 
       <div class="prose">
-<h2>1. AI辅助证明黎曼猜想，获Lean数学社区正式认证</h2>
-<p>Anthropic数学家莱文特·阿尔珀格（Levent Alpöge）11月20日宣布，在Claude大模型协助下，找到了黎曼猜想及广义黎曼猜想的证明方法。整套形式化证明由1737万行Lean代码构成，已全部通过编译器校验。随后，形式化证明系统Lean及数学库Mathlib开发者社区发布联合声明，认证该证明&quot;陈述与证明均正确&quot;，数十位研究者独立复现编译通过。菲尔兹奖得主丘成桐回应称&quot;这是一个伟大的贡献，数学进入了一个新的纪元&quot;。与此同时，斯坦福数学家也在数小时后公布了纯人类独立完成的竞争性证明草稿，两项成果均有待数学界进一步验证。</p>
-<aside class="callout"><p>💡 <strong>小猴点评</strong>：这条新闻最让程序员兴奋的不是&quot;AI证明了黎曼猜想&quot;这个标题，而是背后的技术路线——1737万行Lean代码全量编译通过。这意味着大模型在形式化验证这个&quot;硬核&quot;领域已经能输出可机器校验的成果，而不只是生成自然语言文本。对做形式化方法、定理证明、编译器相关开发的同行来说，AI+Lean的协作范式值得认真研究。</p></aside>
+<h2>1. Claude 辅助的黎曼猜想证明通过 Lean 形式化核验</h2>
+<p>11 月 20 日，数学家 Levent Alpöge 在个人网站公开了他与 Claude 合作完成的 Lean 形式化证明。次日，Lean FRO 与 Mathlib Initiative 发布联合声明，确认代码证明的正是经典黎曼猜想，并用 Lean 内核及多个独立证明检查器核验了证明。这不只是把代码编译跑通。</p>
+<p>同日公开的另一份广义黎曼猜想证明草稿由 Alessandro Maria Masullo 撰写，Brian Conrad 参与审阅并反馈，Ravi Vakil 代为发布。Vakil 随后更新说，已有读者指出草稿存在问题。这份草稿与 Alpöge 已通过形式化核验的工作不是同一份证明。</p>
+<p>来源：<a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener noreferrer">Alpöge 的发布说明</a> · <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener noreferrer">Lean FRO 与 Mathlib 联合声明</a> · <a href="https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/" target="_blank" rel="noopener noreferrer">Vakil 的发布与更新</a></p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：值得关注的不是模型能写多少行 Lean，而是其他人能否核对它证明的命题，并用独立检查器复核证明。代码跑通和证明正确，是两件事。</p></aside>
 <h2>2. OpenAI首席科学家呼吁业界限制模型开发，Altman公开支持</h2>
 <p>OpenAI首席科学家Pachocki公开发文提议，AI公司应同意对开发能力日益强大的模型设限，直到研究人员有更好的方法来理解和监控这些模型的行为。他警告称，最早到2027年，AI就可能加速自身进化，速度可能超过研究人员提高监控和理解这项技术能力的速度。OpenAI CEO Sam Altman对该提议表示支持，称这篇文章是&quot;OpenAI一段时间以来发布的最重要内容&quot;。</p>
 <aside class="callout"><p>💡 <strong>小猴点评</strong>：这是OpenAI内部首次有核心技术人员公开呼吁&quot;自我限制&quot;，而且CEO亲自站台。对开发者来说，信号很明确：模型能力增长的速度已经让造它的人都紧张了。不管你信不信AGI时间表，至少对齐（alignment）和可解释性（interpretability）方向的岗位需求会越来越多，这个赛道的工程师值得提前布局。</p></aside>

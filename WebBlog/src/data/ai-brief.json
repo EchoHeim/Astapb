@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24T06:19:08.225Z",
+  "generatedAt": "2026-11-25T00:38:16.960Z",
   "total": 67,
   "latest": "2026-11-24",
   "months": [
@@ -33,7 +33,7 @@
           "date": "2026-11-23",
           "day": "23",
           "title": "AI辅助证明黎曼猜想获数学界认证，OpenAI首席科学家呼吁限制模型开发",
-          "summary": "Anthropic数学家莱文特·阿尔珀格（Levent Alpöge）11月20日宣布，在Claude大模型协助下，找到了黎曼猜想及广义黎曼猜想的证明方法。整套形式化证明由1737万行Lean代码构成，已全部通过编译器校验。随后，形式化证明系统Lean及数学库…",
+          "summary": "11 月 20 日，数学家 Levent Alpöge 在个人网站公开了他与 Claude 合作完成的 Lean 形式化证明。次日，Lean FRO 与 Mathlib Initiative 发布联合声明，确认代码证明的正是经典黎曼猜想，并用 Lean 内核及…",
           "tags": [
             "AIDaily",
             "AI日报",
