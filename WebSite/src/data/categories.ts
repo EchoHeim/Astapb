@@ -93,7 +93,9 @@ export const CATEGORIES: Category[] = [
       { name: 'Internet Archive', url: 'https://archive.org/', tags: ['网页存档', '电子书', '古籍', 'archive'] },
       // ---- 以下为手工补录 ----
       { name: '廖雪峰的官方网站', url: 'https://liaoxuefeng.com/index.html', tags: ['教程', 'python', 'git', '编程'] },
-      { name: '电子课本网', url: 'https://www.dzkbw.com/', tags: ['教材', '课本', '中小学'] },
+      // 该站**只跑 http**：https 443 直接拒绝连接（2026-11-28 探活实测 000）。
+      // 上次批量把 http 改 https 时顺手改到它，页面就打不开了 —— 别「统一协议」。
+      { name: '电子课本网', url: 'http://www.dzkbw.com/', tags: ['教材', '课本', '中小学'] },
       // ---- 以下为 2026-11-28 补录（技术查资料的高频入口）----
       { name: 'Connected Papers', url: 'https://www.connectedpapers.com/', tags: ['论文', '关系图'] },
     ],

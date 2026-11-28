@@ -29,7 +29,7 @@
 
 ## 数据与内容
 - 结构：**25 个分类 / 335 站**（2026-11-28 实测）。原有 97 + aa 162 + 手工 43 = 302 → −6 失效 → −3 提成 → −6 提成 → −7 删重复/空壳 → +50 新增（AI 16 / 电子 11 / 工具 10 / 知识 5 / 其他 4 / 网络 4）→ +5 恢复误删的活站。数字别手写：meta 由 `vite.config.ts` 注入，README 由 `npm run check` 校验（三处「N 个分类 / M 个条目」对不上就中断）。
-- **删站前必须逐条探活，别凭印象**：2026-11-28 一批里把一号店、乐视视频、SteamPY、硬核指南当成「空壳」删了，实测全是 200；换门面时还把原推荐位 Cemu 整条带走了。现在这 5 条已恢复。真死的判据：DNS 无解析（coarcade 就是这样）+ 最新 CC 快照也对不上。
+- **删站前必须跑 `npm run probe`，这是 lodge 2026-11-28 定的硬规矩**（`scripts/probe-sites.mjs`，判据与流程见 `docs/site-removal.md`）。六档：`dns-fail` 可删（再对一眼 CC 快照）/ `conn-fail` 必须二次确认 / `https-broken` 要写 `http://` 别统一协议 / `blocked`（401/403/405/429/503）是反爬不算死 / `http-error`（404/502）先查是否换路径 / `ok` 保留。脚本自带失败重试，单次抖动会误判（forum.ubuntu.org.cn 就被误报过一次）。事故记录：2026-11-28 凭印象把一号店、乐视视频、SteamPY、硬核指南当成空壳删了（实测全 200），换门面时还把推荐位 Cemu 整条带走，5 条已恢复。改动后必须对一次 URL 差集（`git show HEAD:WebSite/src/data/categories.ts` vs 当前，`comm -23`），这是唯一能一次抓出「以为在搬家其实在删站」的手段。
 - 后建分类顺序：电影/应用/搜索/财经/软件/Git收藏 → 2026-11-28 又插了 AI（在知识之后）与 电子（在数码之后）。
 - `TOTAL_SITES` 只统计 `sites`，推荐位不计；同一站点被提成推荐位后不要再留在 `sites`（现有 13 个：天天基金网、吾爱破解、iconfont、天眼查、知乎、新浪微博、高德地图、微信读书、必应、DeepSeek、嘉立创 EDA、IT之家、VS Code）。提成会改总数，记得同步 README 三处数字。
 - **推荐位按「这一格最该被点的是谁」选，不按「谁的 logo 好拿」选**（旧版四个分类的推荐位都是 Linux 企鹅，就是被素材绑架的结果）。
@@ -45,7 +45,7 @@
 
 ## 构建与命令
 - 图标键 = 文件名去扩展名，区分大小写，写错**构建失败**（`scripts/verify-icons.mjs`，刻意如此）。闲置图标不进产物。
-- `npm run dev` → `http://localhost:5173/aa/`（**必须带 `/aa/`**）；`preview` → 4173/aa/；`check` 只验图标；`build` = 校验 → `tsc --noEmit` → `vite build`。
+- `npm run dev` → `http://localhost:5173/aa/`（**必须带 `/aa/`**）；`preview` → 4173/aa/；`check` 只验图标；`build` = 校验 → `tsc --noEmit` → `vite build`；`probe` 为全站探活（删站前必跑）。
 - **部署 workflow 在仓库根** `D:\Personal\Astapb\.github\workflows\publish.yml`（已入库，提交 9a27e6b）。它构建博客 + 导航站，把 `WebSite/dist/.` 拷进 `_site/aa/`，CNAME 写 `shilong.js.org`。**别再在 `WebSite/` 里找 `.github` 然后报「不存在」**——2026-11-28 就这么错过一次。
 - `public/og.png`（1200×630 分享卡）的图源是 `scripts/og-card.html`，`chrome --headless=new --window-size=1200,630 --screenshot=public/og.png scripts/og-card.html` 重出。`og:image`/`og:url` 必须用绝对地址（抓取程序读不到相对路径）。
 

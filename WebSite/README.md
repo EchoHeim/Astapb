@@ -58,7 +58,11 @@ npm run dev       # 本地开发，地址是 /aa/ 而不是 /
 npm run check     # 只跑图标校验
 npm run build     # 校验 -> tsc --noEmit -> vite build，产物在 dist/
 npm run preview   # 预览构建产物
+npm run probe     # 站点探活，删站前必须先跑（见 docs/site-removal.md）
 ```
+
+**删站前先跑 `npm run probe`**。2026-11-28 有一批「清理空壳」凭印象删掉了四个活站，
+判据与流程写在 [`docs/site-removal.md`](docs/site-removal.md)。
 
 ---
 

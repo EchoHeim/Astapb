@@ -8,6 +8,7 @@
     "dev": "vite",
     "check": "node scripts/verify-icons.mjs",
     "prebuild": "node scripts/verify-icons.mjs",
+    "probe": "node scripts/probe-sites.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },
