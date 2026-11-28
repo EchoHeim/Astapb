@@ -64,20 +64,27 @@ export const CATEGORIES: Category[] = [
     // 按约定不再在列表里重复出现。
     recommend: { icon: 'zhihu', name: '知乎', url: 'https://www.zhihu.com/' },
     sites: [
-      { icon: 'quora', name: 'Quora', url: 'https://www.quora.com/', tags: ['问答', '英文'] },
+      // 前 8 条按「查资料时最常用」重排（2026-11-28）。原首屏是 Quora、Google 学术、
+      // WorldCat —— 两个直连不通、一个国内很少用，等于把四个位置白送了。
+      { icon: 'wenku', name: '百度文库', url: 'https://wenku.baidu.com/', tags: ['文档', '资料', 'ppt', '论文'] },
+      { icon: 'juejin', name: '掘金', url: 'https://juejin.cn/', tags: ['技术', '博客', '前端'] },
+      { icon: 'cnblogs', name: '博客园', url: 'https://www.cnblogs.com/', tags: ['技术', '博客', '.net'] },
+      { name: 'SegmentFault', url: 'https://segmentfault.com/', tags: ['问答', '技术', '思否'] },
       { icon: 'baiduzhidao', name: '百度知道', url: 'https://zhidao.baidu.com/', tags: ['问答', 'baidu'] },
+      { icon: 'guokr', name: '果壳', url: 'https://www.guokr.com/', tags: ['科普', '科学'] },
+      { icon: 'arxiv', name: 'arXiv', url: 'https://arxiv.org/', tags: ['论文', '预印本', 'arxiv'] },
+      { icon: 'ted', name: 'TED', url: 'https://www.ted.com/', tags: ['演讲', '公开课'] },
+      // ---- 以下为原有批次顺序 ----
+      { icon: 'quora', name: 'Quora', url: 'https://www.quora.com/', tags: ['问答', '英文'] },
       { icon: 'googlescholar', name: 'Google学术', url: 'https://scholar.google.com/', tags: ['论文', '文献', '学术'] },
       { icon: 'Khan', name: 'Khan Academy', url: 'https://www.khanacademy.org/', tags: ['公开课', '课程', '数学'] },
       { icon: 'wikihow', name: 'wikihow', url: 'https://www.wikihow.com/Main-Page', tags: ['教程', '指南', '生活'] },
       { icon: 'worldcat', name: 'WorldCat', url: 'https://www.worldcat.org/', tags: ['图书馆', '书目'] },
-      { icon: 'ted', name: 'TED', url: 'https://www.ted.com/', tags: ['演讲', '公开课'] },
       { icon: 'ted', name: '51自学网', url: 'https://www.51zxw.net/', tags: ['教程', '视频课', '自学'] },
       // ---- 以下为 aa 补录 ----
       { name: '丁香园', url: 'https://www.dxy.cn/', tags: ['医学', '健康', '医生'] },
       { name: '下厨房', url: 'https://www.xiachufang.com/', tags: ['菜谱', '做饭', '美食'] },
       { name: 'MBA智库', url: 'https://www.mbalib.com/', tags: ['管理', '经管', '商业'] },
-      { name: '百度文库', url: 'https://wenku.baidu.com/', tags: ['文档', '资料', 'ppt', '论文'] },
-      { name: '果壳', url: 'https://www.guokr.com/', tags: ['科普', '科学'] },
       { name: 'WIPO', url: 'https://www.wipo.int/', tags: ['专利', '知识产权'] },
       { name: 'Fandom', url: 'https://www.fandom.com/', tags: ['粉丝', 'wiki', '百科'] },
       { name: 'Slideshare', url: 'https://www.slideshare.net/', tags: ['ppt', '演示', '文档'] },
@@ -88,11 +95,7 @@ export const CATEGORIES: Category[] = [
       { name: '廖雪峰的官方网站', url: 'https://liaoxuefeng.com/index.html', tags: ['教程', 'python', 'git', '编程'] },
       { name: '电子课本网', url: 'https://www.dzkbw.com/', tags: ['教材', '课本', '中小学'] },
       // ---- 以下为 2026-11-28 补录（技术查资料的高频入口）----
-      { name: 'arXiv', url: 'https://arxiv.org/', tags: ['论文', '预印本', 'arxiv'] },
       { name: 'Connected Papers', url: 'https://www.connectedpapers.com/', tags: ['论文', '关系图'] },
-      { name: '掘金', url: 'https://juejin.cn/', tags: ['技术', '博客', '前端'] },
-      { name: '博客园', url: 'https://www.cnblogs.com/', tags: ['技术', '博客', '.net'] },
-      { name: 'SegmentFault', url: 'https://segmentfault.com/', tags: ['问答', '技术', '思否'] },
     ],
   },
   {
@@ -184,15 +187,24 @@ export const CATEGORIES: Category[] = [
     visible: 8,
     recommend: { icon: 'behance', name: 'Behance', url: 'https://www.behance.net/' },
     sites: [
+      // 前 8 条按「打开首页最可能点谁」重排（2026-11-28）：国内直连、日常真的会用。
+      // 原首屏是 Cargo / designboom 这类作品集站，国内设计师找模板和字体反而点不到；
+      // Pinterest 本身直连不通，一并沉到下面。
+      { name: '站酷', url: 'https://www.zcool.com.cn/', tags: ['zcool', '作品', '设计师'] },
+      { name: '花瓣网', url: 'https://huaban.com/', tags: ['huaban', '灵感', '采集'] },
+      { name: '稿定设计', url: 'https://www.gaoding.com/', tags: ['海报', '模板', '抠图'] },
+      { icon: 'hellofont', name: '字由', url: 'https://www.hellofont.cn/', tags: ['字体', 'font'] },
+      { icon: 'zhongguose', name: '中国色', url: 'https://zhongguose.com/', tags: ['配色', '颜色', '色卡'] },
+      { icon: 'dribbble', name: 'Dribbble', url: 'https://dribbble.com/', tags: ['ui', '作品', '灵感'] },
+      { icon: 'nounproject', name: 'TheNounProject', url: 'https://thenounproject.com/', tags: ['图标', 'icon'] },
+      { name: 'Pixiv', url: 'https://www.pixiv.net/', tags: ['插画', '二次元', 'p站'] },
+      // ---- 以下为原有批次顺序 ----
       { icon: 'cargo', name: 'Cargo', url: 'https://cargo.site/', tags: ['作品集', 'portfolio'] },
       { icon: 'designboom', name: 'designboom', url: 'https://www.designboom.com/', tags: ['工业设计'] },
-      { icon: 'nounproject', name: 'TheNounProject', url: 'https://thenounproject.com/', tags: ['图标', 'icon'] },
-      { icon: 'dribbble', name: 'Dribbble', url: 'https://dribbble.com/', tags: ['ui', '作品', '灵感'] },
       { icon: 'pinterest', name: 'Pinterest', url: 'https://www.pinterest.com/', tags: ['灵感', '图片', '收藏'] },
       { icon: 'iconmonstr', name: 'iconmonstr', url: 'https://iconmonstr.com/', tags: ['图标', 'icon'] },
       { icon: 'tumblr', name: 'Tumblr', url: 'https://www.tumblr.com/', tags: ['博客', '图片'] },
       // ---- 以下为 aa 补录 ----
-      { name: 'Pixiv', url: 'https://www.pixiv.net/', tags: ['插画', '二次元', 'p站'] },
       { name: 'ArtStation', url: 'https://www.artstation.com/', tags: ['插画', '原画', 'cg'] },
       { name: 'deviantArt', url: 'https://www.deviantart.com/', tags: ['插画', '艺术'] },
       { name: 'Artsy', url: 'https://www.artsy.net/', tags: ['艺术', '拍卖'] },
@@ -206,11 +218,6 @@ export const CATEGORIES: Category[] = [
       { name: 'Hypebeast', url: 'https://hypebeast.com/', tags: ['潮流', '时尚'] },
       { name: 'Google Arts & Culture', url: 'https://artsandculture.google.com/', tags: ['艺术', '博物馆'] },
       // ---- 以下为手工补录 ----
-      { name: '站酷', url: 'https://www.zcool.com.cn/', tags: ['zcool', '作品', '设计师'] },
-      { name: '花瓣网', url: 'https://huaban.com/', tags: ['huaban', '灵感', '采集'] },
-      { name: '稿定设计', url: 'https://www.gaoding.com/', tags: ['海报', '模板', '抠图'] },
-      { name: '字由', url: 'https://www.hellofont.cn/', tags: ['字体', 'font'] },
-      { name: '中国色', url: 'https://zhongguose.com/', tags: ['配色', '颜色', '色卡'] },
       { name: '搜图导航', url: 'https://www.91sotu.com/', tags: ['图片搜索', '图库'] },
       { name: '致美化', url: 'https://zhutix.com/', tags: ['主题', '美化', '桌面'] },
       // 原先放在「图片」，按使用场景归到设计更合适（NASA 官方图库，做视觉参考常用）

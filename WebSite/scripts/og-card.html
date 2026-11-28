@@ -1,0 +1,74 @@
+<!--
+  public/og.png 的图源。改完这里要重新出一张图：
+
+    chrome --headless=new --disable-gpu --hide-scrollbars \
+           --force-device-scale-factor=1 --window-size=1200,630 \
+           --screenshot=public/og.png scripts/og-card.html
+
+  为什么用 HTML 渲染而不是用 PIL 画：图里的中文和 AA 字标是文字，
+  直接画要挑字体、算字距，还得处理抗锯齿；无头 Chrome 一次就位且是矢量级清晰。
+  窗口尺寸必须正好 1200×630，否则截图会多出滚动条或裁掉边。
+-->
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        background: #fbfaf6;
+        color: #2c2c2a;
+        font-family: "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 96px;
+        position: relative;
+      }
+      /* 右上角的淡色圆环，和页面里图标背板的做法一致 */
+      body::after {
+        content: "";
+        position: absolute;
+        right: -140px;
+        top: -140px;
+        width: 460px;
+        height: 460px;
+        border-radius: 50%;
+        background: rgba(11, 179, 136, 0.08);
+      }
+      .mark {
+        font-size: 236px;
+        line-height: 0.86;
+        font-weight: 700;
+        letter-spacing: -0.06em;
+        color: #0bb388;
+      }
+      .title {
+        margin-top: 26px;
+        font-size: 62px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+      .sub {
+        margin-top: 20px;
+        font-size: 30px;
+        color: #6b6b66;
+        letter-spacing: 0.02em;
+      }
+      .rule {
+        margin-top: 34px;
+        width: 132px;
+        height: 6px;
+        border-radius: 3px;
+        background: #0bb388;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mark">AA</div>
+    <div class="title">网站导航</div>
+    <div class="sub">聚合搜索 · 常用站点 · shilong.js.org/aa</div>
+    <div class="rule"></div>
+  </body>
+</html>

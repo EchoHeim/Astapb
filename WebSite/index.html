@@ -15,6 +15,18 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="AnywhereAnything · 网站导航" />
     <meta property="og:description" content="聚合搜索框 + {{CATEGORY_COUNT}} 个分类共 {{SITE_COUNT}} 个常用站点。" />
+    <meta property="og:site_name" content="AnywhereAnything" />
+    <!-- 分享卡片图。微信 / Telegram / 微博 抓不到图时，链接卡片就是一格空白，
+         而页面里没有一张 ≥300px 的图（图标都是 128px 的小圆），所以必须显式给。
+         两个关键点：必须是**绝对地址**（抓取程序不在页面上下文里，读不到相对路径）；
+         og.png 放 public/ 下，构建后随产物落到 /aa/og.png。
+         图源是 scripts/og-card.html，用无头 Chrome 渲成 1200×630，不是截图工具拼的。 -->
+    <meta property="og:url" content="https://shilong.js.org/aa/" />
+    <meta property="og:image" content="https://shilong.js.org/aa/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AnywhereAnything 网站导航" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.png" />
 
     <script>

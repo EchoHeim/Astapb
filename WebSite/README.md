@@ -311,6 +311,25 @@ Pages 产物的 `aa/` 子路径下，与博客共用同一个自定义域名。
 因此 `vite.config.ts` 的 `base` 必须保持 `'/aa/'`，页面内所有资源引用都由 Vite
 按 `base` 重写，不要手写绝对路径。
 
+### 页面头部：标题与分享卡
+
+`index.html` 里三样东西是**给外部程序看的**，改布局时别顺手删：
+
+| 项 | 说明 |
+| --- | --- |
+| `<title>` / `og:title` | 现在还叫 `AnywhereAnything · 网站导航`（aa 的旧名）。品牌名未定，改动前先问一句。 |
+| `og:description` | 分类数与站点数是构建期注入的 `{{CATEGORY_COUNT}}` / `{{SITE_COUNT}}`，不要手写。 |
+| `og:image` | `public/og.png`（1200×630），微信 / Telegram / 微博的链接卡片没有它就是一格空白。必须写**绝对地址** —— 抓取程序不在页面上下文里，读不到相对路径。 |
+
+`public/og.png` 的图源是 `scripts/og-card.html`，重新出图：
+
+```bash
+chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 \
+       --window-size=1200,630 --screenshot=public/og.png scripts/og-card.html
+```
+
+窗口尺寸必须正好 1200×630，否则截图会带滚动条或裁边。
+
 ---
 
 ## 许可

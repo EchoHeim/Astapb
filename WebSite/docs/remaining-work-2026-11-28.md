@@ -74,7 +74,7 @@
 
 草稿（AI 16 条、电子 12 条、工具/知识/生活 22 条）在 `content-review-2026-11-28.md` 第五节，可直接粘。
 
-### P1 · 前 8 条排序不符合使用频率
+### P1 · 前 8 条排序不符合使用频率 → 2026-11-28 已落地，见第五节
 
 折叠机制让「前 8 条」成为每格门面，但设计格前 8 是 Cargo/designboom/TheNounProject…，站酷、花瓣、稿定、字由在第 22–28 条；知识格前 8 占了 WorldCat、ICPSR、Howcast。纯数据调整，收益最大。
 
@@ -129,7 +129,10 @@
 
 ### P3 · 页面身份还挂着原站名
 
-`<title>` / `og:title` 都是 `AnywhereAnything · 网站导航`，而原站已下线。分享出去别人以为是复刻页。同时**没有 `og:image`**，微信里转发是空白色块。
+`<title>` / `og:title` 都是 `AnywhereAnything · 网站导航`，而原站已下线。分享出去别人以为是复刻页。
+
+~~同时没有 `og:image`~~ → 2026-11-28 已补 `public/og.png` + `og:url` / `og:site_name` / `twitter:card`；
+**标题还挂着旧名**，等 lodge 定名后一次改（`index.html` 的 `<title>`、`og:title`、`og:image:alt` 三处）。
 
 ### P3 · 合规风险（要 lodge 拍板）
 
@@ -144,7 +147,7 @@
 ## 三、工程卫生（不改功能，但不该再拖）
 
 1. **工作区有未提交改动**：`README.md`、`index.html`、`src/data/engines.ts`、`src/lib/render.ts`、`src/main.ts` 已修改，`search/amap.png` 新增、`search/googlemaps.png` 删除。这些就是「高德 + tbm=isch + more 按钮」那批修复，**还没进版本库**。
-2. **`.github/` 仍不存在**，但 `README.md` 与 `vite.config.ts:25` 都引用 `.github/workflows/publish.yml`。`base: '/aa/'` 的正确性在仓库里无法自证。
+2. ~~**`.github/` 仍不存在**~~ → **查错了，已更正**：`publish.yml` 一直在**仓库根** `D:\Personal\Astapb\.github\workflows\publish.yml`，`git ls-files` 确认已入库（提交 `9a27e6b`）。之前只在 `WebSite/` 里找，所以报了个假警。`base: '/aa/'` 的依据就在那份 workflow 的 `Assemble site` 步骤里（`cp -r WebSite/dist/. _site/aa/`）。
 3. **陈旧注释**：`main.ts:91`「渲染全部 17 个分类」、`render.ts:230`「259 个条目」、`layout.css:19`「17 个分类」—— 实际 23 分类 / 293 条。
 4. **`--visible` 兜底值不一致**：`components.css:183` 写 `var(--visible, 6)`，数据全是 8。兜底值只在异常时生效，但会误导后来改样式的人。
 5. **16 个图标无人引用**（`header/linux.png`、`icon/bing.png`、`icon/code/stackoverflow.png`、`icon/design/behance.png`、`icon/game/steam.png`…）：不进产物，只占仓库。
@@ -166,42 +169,57 @@
 
 ---
 
-## 五、D 批草稿：两个最差分类的前 8 条重排（未落地，等你划）
+## 五、D 批：两个最差分类的前 8 条重排（2026-11-28 已落地）
 
-折叠机制让每格的**前 8 条 = 这一格的门面**。游戏格已随合规调整顺带改好，其余两个最差的如下。
-把不同意的条目划掉再告诉我，我一次改完（纯数据，`build` 兜底）。
+折叠机制让每格的**前 8 条 = 这一格的门面**。草稿给 lodge 看过，按草稿落地，两处偏离见下。
 
-### 设计（28 条）
+### 设计（28 条，落地后）
 
-| 位 | 现在 | 建议 |
+| 位 | 站点 | 说明 |
 | --- | --- | --- |
-| 1 | Cargo（作品集托管） | **站酷** |
-| 2 | designboom（工业设计资讯） | **花瓣网** |
-| 3 | TheNounProject（图标） | **稿定设计** |
-| 4 | Dribbble | **字由** |
-| 5 | Pinterest | **Dribbble**（保留） |
-| 6 | iconmonstr | **搜图导航** |
-| 7 | Tumblr | **Pinterest**（保留） |
-| 8 | Pixiv | **中国色** |
+| 1 | 站酷 | 补到首位 |
+| 2 | 花瓣网 | 补到首位 |
+| 3 | 稿定设计 | 补到首位 |
+| 4 | 字由 | 新补官方 favicon |
+| 5 | 中国色 | 新补官方 favicon |
+| 6 | Dribbble | 原第 4 位，保留 |
+| 7 | TheNounProject | 原第 3 位，保留 |
+| 8 | Pixiv | 原第 8 位，保留 |
 
-沉底的：Cargo、designboom、TheNounProject、iconmonstr、Tumblr（5 条原位置不动，只是往后挪）。
+沉底：Cargo、designboom、Pinterest、iconmonstr、Tumblr（原位置顺序不动）。
 
-### 知识（25 条）
+**偏离草稿**：草稿第 6 位写「搜图导航」、第 7 位保留 Pinterest，落地时改成中国色 + 保留 TheNounProject ——
+`pinterest.com` 国内直连不通，再放首屏等于白占一格；搜图导航是个聚合页，价值不如色卡。
 
-| 位 | 现在 | 建议 |
-| --- | --- | --- |
-| 1 | Quora | **百度知道** |
-| 2 | 百度知道 | **掘金** |
-| 3 | Google学术 | **博客园** |
-| 4 | Khan Academy | **百度文库** |
-| 5 | wikihow | **SegmentFault** |
-| 6 | WorldCat | **arXiv** |
-| 7 | TED | **果壳** |
-| 8 | 51自学网 | **Quora**（保留） |
+### 知识（25 条，落地后）
 
-理由：现在前 8 里 WorldCat / wikihow / Khan / TED 四个都是「偶尔用一次」的英文站，而中文技术查资料（掘金、博客园、SegmentFault）和文档（百度文库）排在 16 条以后，要悬停展开才看得到。
+| 位 | 站点 |
+| --- | --- |
+| 1 | 百度文库 |
+| 2 | 掘金 |
+| 3 | 博客园 |
+| 4 | SegmentFault |
+| 5 | 百度知道 |
+| 6 | 果壳 |
+| 7 | arXiv |
+| 8 | TED |
 
-### 另外两件要你点头的
+原首屏的 Quora / Google 学术（直连不通）、WorldCat / wikihow（偶尔用一次）沉到后面。
+其中 6 个站补了官方 favicon：掘金、博客园、百度文库、果壳、arXiv、字由、中国色（站酷 / 花瓣 / 稿定 / SegmentFault
+的 favicon 路径全部 404 / 405 / 410，保持首字母兜底，不拿别家图凑）。
 
-1. **页面标题**：`AnywhereAnything · 网站导航` 是原站名字，原站已下线，分享出去像复刻页。改什么名字你定（我只负责改代码 + 补 `og:image`）。
-2. **`.github/workflows/publish.yml`** 至今不在仓库里，但 `vite.config.ts` 与 README 都引用它。要么把 workflow 收进版本库，要么把这两处注释改成「部署在工作区外」——这条我猜不出你们的实际部署方式，不动。
+### 落地时顺手修的两件
+
+1. **`og:image` 补齐**：`public/og.png`（1200×630，图源 `scripts/og-card.html`，无头 Chrome 渲染），
+   同时补 `og:url`、`og:site_name`、`twitter:card`。没有这张图，微信 / Telegram 的链接卡片就是一格空白。
+2. **`AnywhereAnything` 这个标题没动** —— 品牌名要 lodge 定，见下。
+
+### 仍等 lodge 拍板
+
+1. **页面标题**：`AnywhereAnything · 网站导航` 是原站名字，原站已下线，分享出去像复刻页。
+2. **续列头部用「第 16 条」当门面**：`knowledge`(25) 与 `design`(28) 现在都超过 `COLUMN_SPLIT`，
+   续列那张卡的头图是第 16 条 —— 知识格现在是「下厨房」，设计格是「Artsy」。
+   机制本身是设计好的（两列必须等高），但拿一个凑数的站当门面很怪。
+   三个改法：①两列都用分类自己的推荐位当门面（会和主列重复，但辨识度最高）；
+   ②续列不放头图、改用固定高度的占位（`padding-top: var(--item-head-h)`）保住对齐；
+   ③接受现状。我倾向 ②。
