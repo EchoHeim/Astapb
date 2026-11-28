@@ -17,6 +17,15 @@ const LINK_REL = 'noopener noreferrer';
  */
 const COLUMN_SPLIT = 15;
 
+/**
+ * 续列至少要有这么多条，才值得拆列。
+ *
+ * 续列的第 1 条会被提到头部当主链接，不再进列表 —— 所以总条数只比 15 多一点点时，
+ * 续列会露出一张「一个 logo + 零条列表」的空卡（16 条、17 条的分类就是这样）。
+ * 4 = 头图那条 + 3 条列表，低于这个数就留在单列里靠悬停展开。
+ */
+const MIN_CONTINUATION = 4;
+
 function externalLink(href: string, className: string, ...children: (Node | string)[]): HTMLAnchorElement {
   return h(
     'a',
@@ -92,7 +101,7 @@ function categoryColumns(
   needles: string[],
 ): HTMLElement[] {
   const { category, sites } = match;
-  const split = !filtering && category.sites.length > COLUMN_SPLIT;
+  const split = !filtering && category.sites.length >= COLUMN_SPLIT + MIN_CONTINUATION;
 
   if (!split) return [columnNode(category, sites, needles, 0, filtering)];
 
@@ -233,7 +242,7 @@ export interface GridHandle {
 }
 
 /**
- * 分类网格。259 个条目的重建成本可以忽略，所以过滤时直接整体重渲染，
+ * 分类网格。三百多个条目的重建成本可以忽略，所以过滤时直接整体重渲染，
  * 不做 DOM diff —— 换来的是一份没有「状态残留」可能的简单实现。
  */
 export function createGrid(

@@ -180,7 +180,7 @@
   /* 旧版由 JS 内联算 height，这里交给 CSS 变量，分类各自的可见条数可配。
      头部那一块（标题 + 推荐位）的高度也在 --item-head-h 里，续列的顶部
      对齐读的是同一个值。 */
-  height: calc(var(--item-head-h) + var(--row-h) * var(--visible, 6));
+  height: calc(var(--item-head-h) + var(--row-h) * var(--visible, 8));
 }
 
 .wrap {

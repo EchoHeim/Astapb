@@ -5,8 +5,10 @@ import type { Category } from './types';
  *  `npm run check`，它会打印当前的分类数与条目数；README 里的数字也由它校验。
  *
  *  `TOTAL_SITES` 只统计各分类的 `sites` 数组，「推荐位」单独算、不计入其中。
- *  所以一个站点被放成推荐位后就不再留在 `sites` 里 —— 目前五个：财经的天天基金网、
- *  Git收藏的 Cemu、论坛的吾爱破解、工具的 iconfont、其他的天眼查。）
+ *  所以一个站点被放成推荐位后就不再留在 `sites` 里 —— 现有 13 个：财经的天天基金网、
+ *  论坛的吾爱破解、工具的 iconfont、其他的天眼查、知识的知乎、社交的新浪微博、
+ *  旅行的高德地图、书籍的微信读书、搜索的必应、AI 的 DeepSeek、电子的嘉立创 EDA、
+ *  数码的 IT之家，以及 Git收藏的 VS Code（VS Code 从未进过 sites）。
  *
  * 内容分三部分，每部分在文件里都有对应的分隔注释：
  *
@@ -17,15 +19,19 @@ import type { Category } from './types';
  *      CC-MAIN-2019-18 快照（`lackar.com/aa/`，2019-04-22），逐条比对本项目已有
  *      URL 后去重。原站的数据模型是「在此站内搜索」，存的是站内搜索模板；
  *      本项目要的是「跳转到站点首页」，所以这里存的是首页地址。
- *   3. **手工补充（43 条）**：带 `// ---- 以下为手工补录 ----`。分布是
+ *   3. **手工补充（43 条）**：带 `// ---- 以下为手工补录 ----`。初版分布是
  *      「设计」7、「其他」6，「财经」5、「软件」5、「Git收藏」5，「数码」4、
  *      「论坛」3，「知识」2、「工具」2，「编程」1、「书籍」1、「网络」1、
- *      「游戏」1。（2026-11-16 把吾爱破解提成「论坛」推荐位后，论坛的
- *      `sites` 里少一条。）
- *      归类一律按站点性质，不按"哪一批一起给的"：
+ *      「游戏」1。归类一律按站点性质，不按"哪一批一起给的"：
  *      「论坛」曾一次进过 10 条（7 条其实是博客 / 资讯 / 教材站，已调到
  *      「知识 / 数码 / 工具」），后来又进过树莓派官网（已调到「数码」）；
  *      异次元软件世界虽然最初被放到「数码」，但它是软件站，已移入「软件」。
+ *   4. **2026-11-28 新增（50 条）**：新建「AI」「电子」两个分类（16 + 11），
+ *      另有 23 条高频缺口（工具 10 / 知识 5 / 其他 4 / 网络 4）。同一次里按性质
+ *      搬了二十余条（域名注册进「网络」、众筹进「购物」、GTA 地图与游戏 wiki 进
+ *      「游戏」、财报查询进「财经」…），并删掉重复与空壳 7 条。
+ *      游戏格里的 Switch 破解/资源站不删，但**刻意排在列表末尾**，不进首屏 8 条 ——
+ *      公开索引里这类内容的投诉风险最高。
  *
  * aa 补录时跳过的条目见 `docs/aa-import.md`（关停站点、已改名品牌，以及两处
  * 「用 Google 搜某站」的伪条目）。
@@ -75,14 +81,45 @@ export const CATEGORIES: Category[] = [
       { name: 'WIPO', url: 'https://www.wipo.int/', tags: ['专利', '知识产权'] },
       { name: 'Fandom', url: 'https://www.fandom.com/', tags: ['粉丝', 'wiki', '百科'] },
       { name: 'Slideshare', url: 'https://www.slideshare.net/', tags: ['ppt', '演示', '文档'] },
-      { name: 'Delicious', url: 'https://del.icio.us/', tags: ['书签', '收藏'] },
+      // Delicious / ICPSR / Howcast 按性质搬到了「工具」与「其他」
       { name: 'Instructables', url: 'https://www.instructables.com/', tags: ['diy', '教程', '手工'] },
-      { name: 'ICPSR', url: 'https://www.icpsr.umich.edu/', tags: ['数据', '社科'] },
-      { name: 'Howcast', url: 'https://www.howcast.com/', tags: ['教程', 'howto'] },
       { name: 'Internet Archive', url: 'https://archive.org/', tags: ['网页存档', '电子书', '古籍', 'archive'] },
       // ---- 以下为手工补录 ----
       { name: '廖雪峰的官方网站', url: 'https://liaoxuefeng.com/index.html', tags: ['教程', 'python', 'git', '编程'] },
-      { name: '电子课本网', url: 'http://www.dzkbw.com/', tags: ['教材', '课本', '中小学'] },
+      { name: '电子课本网', url: 'https://www.dzkbw.com/', tags: ['教材', '课本', '中小学'] },
+      // ---- 以下为 2026-11-28 补录（技术查资料的高频入口）----
+      { name: 'arXiv', url: 'https://arxiv.org/', tags: ['论文', '预印本', 'arxiv'] },
+      { name: 'Connected Papers', url: 'https://www.connectedpapers.com/', tags: ['论文', '关系图'] },
+      { name: '掘金', url: 'https://juejin.cn/', tags: ['技术', '博客', '前端'] },
+      { name: '博客园', url: 'https://www.cnblogs.com/', tags: ['技术', '博客', '.net'] },
+      { name: 'SegmentFault', url: 'https://segmentfault.com/', tags: ['问答', '技术', '思否'] },
+    ],
+  },
+  {
+    id: 'ai',
+    name: 'AI',
+    aliases: ['ai', '人工智能', '大模型', 'llm', '对话', '绘画', 'aigc', 'agent'],
+    visible: 8,
+    // 门面给 DeepSeek：国内直连稳定，ChatGPT / Claude 这类都得挂梯子。
+    // 提成推荐位后不再留在 sites 里。
+    recommend: { icon: 'deepseek', name: 'DeepSeek', url: 'https://chat.deepseek.com/' },
+    sites: [
+      { name: 'Kimi', url: 'https://kimi.moonshot.cn/', tags: ['月之暗面', '长文本', '对话'] },
+      { name: '通义千问', url: 'https://tongyi.aliyun.com/qianwen/', tags: ['阿里', 'qwen', '对话'] },
+      { name: '豆包', url: 'https://www.doubao.com/', tags: ['字节', '对话'] },
+      { name: '腾讯元宝', url: 'https://yuanbao.tencent.com/', tags: ['腾讯', '混元', '对话'] },
+      { name: 'ChatGPT', url: 'https://chatgpt.com/', tags: ['openai', '对话', '写作'] },
+      { name: 'Claude', url: 'https://claude.ai/', tags: ['anthropic', '写作', '编程'] },
+      { name: 'Gemini', url: 'https://gemini.google.com/', tags: ['谷歌', '多模态'] },
+      { name: 'Perplexity', url: 'https://www.perplexity.ai/', tags: ['搜索', '引用', '问答'] },
+      { name: 'Poe', url: 'https://poe.com/', tags: ['聚合', 'bot'] },
+      { name: 'Hugging Face', url: 'https://huggingface.co/', tags: ['开源模型', '数据集', 'hf'] },
+      { name: '魔搭 ModelScope', url: 'https://modelscope.cn/', tags: ['阿里', '开源模型'] },
+      { name: 'OpenRouter', url: 'https://openrouter.ai/', tags: ['api', '聚合', 'key'] },
+      { name: 'Midjourney', url: 'https://www.midjourney.com/', tags: ['绘画', '出图'] },
+      { name: '即梦', url: 'https://jimeng.jianying.com/', tags: ['字节', '绘画', '视频'] },
+      { name: 'Suno', url: 'https://suno.com/', tags: ['音乐', '生成'] },
+      { name: 'Papers With Code', url: 'https://paperswithcode.com/', tags: ['论文', '代码', 'sota'] },
     ],
   },
   {
@@ -95,9 +132,9 @@ export const CATEGORIES: Category[] = [
     sites: [
       { icon: 'douban', name: '豆瓣', url: 'https://www.douban.com/', tags: ['douban', '书影音', '评分'] },
       { icon: 'twitter', name: 'Twitter', url: 'https://twitter.com/', tags: ['推特', '微博客'] },
-      { icon: 'sinaweibo', name: '小红书', url: 'https://www.xiaohongshu.com/', tags: ['xiaohongshu', '种草', '笔记'] },
+      { icon: 'xiaohongshu', name: '小红书', url: 'https://www.xiaohongshu.com/', tags: ['xiaohongshu', '种草', '笔记'] },
       { icon: 'sinaweibo', name: '百度贴吧', url: 'https://tieba.baidu.com/', tags: ['贴吧', 'tieba', '论坛'] },
-      { icon: 'sinaweibo', name: '知乎', url: 'https://www.zhihu.com/', tags: ['问答', 'zhihu'] },
+      // 知乎已提成「知识」门面，这里不再重复收录
       // ---- 以下为 aa 补录 ----
       { name: 'Reddit', url: 'https://www.reddit.com/', tags: ['论坛', '社区', '英文'] },
       { name: 'LinkedIn', url: 'https://www.linkedin.com/', tags: ['职场', '招聘', '领英'] },
@@ -129,7 +166,7 @@ export const CATEGORIES: Category[] = [
       { icon: 'reuters', name: '路透社', url: 'https://www.reuters.com/', tags: ['reuters', '英文', '财经'] },
       // ---- 以下为 aa 补录 ----
       { name: '腾讯新闻', url: 'https://news.qq.com/', tags: ['门户'] },
-      { name: '新华网', url: 'http://www.news.cn/', tags: ['官方', '新华社'] },
+      { name: '新华网', url: 'https://www.news.cn/', tags: ['官方', '新华社'] },
       { name: '凤凰网', url: 'https://www.ifeng.com/', tags: ['门户'] },
       { name: '煎蛋', url: 'https://jandan.net/', tags: ['jandan', '无聊图', '科技'] },
       { name: 'CNN', url: 'https://edition.cnn.com/', tags: ['英文'] },
@@ -229,13 +266,12 @@ export const CATEGORIES: Category[] = [
     visible: 8,
     recommend: { icon: 'youtube', name: 'YouTube', url: 'https://www.youtube.com/' },
     sites: [
-      { icon: 'bilibili', name: 'Bilibili', url: 'https://www.bilibili.com/', tags: ['b站', '番剧', '弹幕'] },
+      { icon: 'bilibili', name: '哔哩哔哩', url: 'https://www.bilibili.com/', tags: ['b站', 'bilibili', '番剧', '弹幕'] },
       { icon: 'vimeo', name: 'Vimeo', url: 'https://vimeo.com/', tags: ['短片', '视频'] },
       { icon: 'youku', name: '优酷', url: 'https://youku.com/', tags: ['剧集', '综艺'] },
       { icon: 'qqv', name: '腾讯视频', url: 'https://v.qq.com/', tags: ['剧集', '综艺'] },
       { icon: 'iqiyi', name: '爱奇艺', url: 'https://www.iqiyi.com/', tags: ['剧集', '综艺'] },
       { icon: 'MagoTV', name: '芒果TV', url: 'https://www.mgtv.com/', tags: ['综艺'] },
-      { icon: 'letv', name: '乐视视频', url: 'https://www.le.com/', tags: ['剧集'] },
       // ---- 以下为 aa 补录 ----
       { name: '斗鱼', url: 'https://www.douyu.com/', tags: ['直播', '游戏直播'] },
       { name: '梨视频', url: 'https://www.pearvideo.com/', tags: ['短视频', '资讯'] },
@@ -246,11 +282,11 @@ export const CATEGORIES: Category[] = [
   {
     id: 'digital',
     name: '数码',
-    aliases: ['科技', 'it', '硬件', '电子', '极客'],
+    aliases: ['科技', 'it', '硬件', '极客'],
     visible: 8,
-    // 原先这里写「果壳网」却指向 ghxi.com（果核剥壳），图标又是 Pinterest —— 三个字段各说各话。
-    // 果壳是 guokr.com，果核剥壳是软件站（该在「软件」）。按名字走，链到真正的果壳。
-    recommend: { icon: 'guokr', name: '果壳', url: 'https://www.guokr.com/' },
+    // 果壳偏科普、且与「知识」里的果壳条目重复收录，门面换成 IT之家；
+    // IT之家同时从 sites 提到推荐位（同「财经·天天基金网」那条规矩）。
+    recommend: { icon: 'ithome', name: 'IT之家', url: 'https://www.ithome.com/' },
     sites: [
       { name: '36kr', url: 'https://www.36kr.com/', tags: ['创业', '科技', '资讯'] },
       { name: '少数派', url: 'https://sspai.com/', tags: ['效率', '数字生活', '软件'] },
@@ -264,15 +300,33 @@ export const CATEGORIES: Category[] = [
       { name: 'GigaOM', url: 'https://gigaom.com/', tags: ['科技'] },
       { name: 'Fast Company', url: 'https://www.fastcompany.com/', tags: ['商业', '创新'] },
       { name: '爱范儿', url: 'https://www.ifanr.com/', tags: ['ifanr', '科技', '数码'] },
-      { name: 'IT之家', url: 'https://www.ithome.com/', tags: ['ithome', '科技', '资讯'] },
       { name: '数字尾巴', url: 'https://www.dgtle.com/', tags: ['评测', '数码'] },
       { name: 'PingWest 品玩', url: 'https://www.pingwest.com/', tags: ['科技', '资讯'] },
-      { name: 'Kickstarter', url: 'https://www.kickstarter.com/', tags: ['众筹'] },
+      { name: 'Chiphell', url: 'https://www.chiphell.com/', tags: ['硬件', '装机', '论坛'] },
       // ---- 以下为手工补录 ----
-      { name: '蓝点网', url: 'https://www.landian.news/', tags: ['软件', 'windows', '资讯'] },
-      { name: 'tlanyan', url: 'https://itlanyan.com/', tags: ['博客', 'linux', 'vps'] },
-      { name: '零度博客', url: 'https://www.freedidi.com/', tags: ['博客', '软件'] },
       { name: '树莓派', url: 'https://www.raspberrypi.com/', tags: ['raspberry', 'pi', '硬件'] },
+    ],
+  },
+  {
+    id: 'elec',
+    name: '电子',
+    aliases: ['嵌入式', '单片机', '芯片', 'datasheet', 'pcb', 'eda', 'rtos', 'mcu'],
+    visible: 8,
+    // 门面给嘉立创 EDA：画板子从原理图开始，而它是这条链路上国内最常用的入口。
+    // 提成推荐位后不再留在 sites 里（同「财经·天天基金网」那条规矩）。
+    recommend: { icon: 'lceda', name: '嘉立创 EDA', url: 'https://lceda.cn/' },
+    sites: [
+      { name: '立创商城', url: 'https://www.szlcsc.com/', tags: ['元器件', '采购', 'lcsc', '芯片'] },
+      { name: '立创开源硬件平台', url: 'https://oshwhub.com/', tags: ['开源硬件', 'pcb', '工程'] },
+      { name: 'ST 中文社区', url: 'https://shequ.stmicroelectronics.cn/', tags: ['stm32', 'st', '官方'] },
+      { name: 'TI E2E', url: 'https://e2e.ti.com/', tags: ['ti', '官方', '电源'] },
+      { name: 'RT-Thread', url: 'https://www.rt-thread.org/', tags: ['rtos', '国产', '官方'] },
+      { name: 'Zephyr', url: 'https://zephyrproject.org/', tags: ['rtos', 'zephyr'] },
+      { name: 'PlatformIO', url: 'https://platformio.org/', tags: ['工具链', 'vscode', '嵌入式'] },
+      { name: 'Espressif 乐鑫', url: 'https://www.espressif.com/', tags: ['esp32', '乐鑫', '官方'] },
+      { name: '树莓派论坛', url: 'https://forums.raspberrypi.com/', tags: ['raspberry', 'pi', '论坛'] },
+      { name: 'alldatasheet', url: 'https://www.alldatasheet.com/', tags: ['datasheet', '手册', '芯片'] },
+      { name: 'Klipper', url: 'https://www.klipper3d.org/', tags: ['3d打印', '固件', 'klipper'] },
     ],
   },
   {
@@ -290,12 +344,12 @@ export const CATEGORIES: Category[] = [
       { name: '苏宁易购', url: 'https://www.suning.com/', tags: ['电商'] },
       { name: '蘑菇街', url: 'https://www.mogujie.com/', tags: ['女装', '电商'] },
       { name: '阿里巴巴', url: 'https://www.1688.com/', tags: ['1688', '批发', 'b2b'] },
-      { name: '一号店', url: 'https://www.yhd.com/', tags: ['yhd', '超市'] },
       { name: 'eBay', url: 'https://www.ebay.com/', tags: ['拍卖', '海淘'] },
       { name: 'Etsy', url: 'https://www.etsy.com/', tags: ['手作', '手工', '设计'] },
       { name: 'ASOS', url: 'https://www.asos.com/', tags: ['服饰', '海淘'] },
       { name: 'Fancy', url: 'https://fancy.com/', tags: ['好物', '设计'] },
-      { name: 'Chiphell', url: 'https://www.chiphell.com/', tags: ['硬件', '装机', '论坛'] },
+      // 众筹按性质属于购物（原在「数码」）
+      { name: 'Kickstarter', url: 'https://www.kickstarter.com/', tags: ['众筹'] },
     ],
   },
   {
@@ -307,8 +361,8 @@ export const CATEGORIES: Category[] = [
     recommend: { icon: 'amap', name: '高德地图', url: 'https://www.amap.com/' },
     // 原数据里这条写的是 bilibili.png 但落在 icon/travel/ 下取不到，
     // 改成扁平键名后指向真实的 icon/video/bilibili.png —— 它本来就该是这个图标。
+    // 2026-11-28：这条是原数据遗留，视频格里已有同一站，删掉。
     sites: [
-      { icon: 'bilibili', name: 'Bilibili', url: 'https://www.bilibili.com/', tags: ['b站', '番剧', '弹幕'] },
       // ---- 以下为 aa 补录 ----
       { name: '百度地图', url: 'https://map.baidu.com/', tags: ['地图', '导航'] },
       { name: 'Google Earth', url: 'https://earth.google.com/web/', tags: ['地球', '卫星图'] },
@@ -351,7 +405,7 @@ export const CATEGORIES: Category[] = [
     visible: 8,
     recommend: { icon: 'stackoverflow', name: 'Stack Overflow', url: 'https://stackoverflow.com/' },
     sites: [
-      { icon: 'github', name: 'Github', url: 'https://github.com/', tags: ['代码', '仓库', '开源', 'git'] },
+      { icon: 'github', name: 'GitHub', url: 'https://github.com/', tags: ['代码', '仓库', '开源', 'git'] },
       { icon: 'appledev', name: 'Apple Developer', url: 'https://developer.apple.com/develop/', tags: ['ios', '苹果', '开发文档'] },
       { icon: 'cocoapods', name: 'CocoaPods', url: 'https://cocoapods.org/', tags: ['ios', '依赖', 'cocoapods'] },
       { icon: 'unity', name: 'Unity', url: 'https://unity.com/', tags: ['游戏引擎', 'unity'] },
@@ -366,11 +420,9 @@ export const CATEGORIES: Category[] = [
       { name: 'V2EX', url: 'https://www.v2ex.com/', tags: ['社区', '程序员', 'v2ex'] },
       { name: 'CSDN', url: 'https://www.csdn.net/', tags: ['博客', '问答', '程序员'] },
       { name: 'Processing', url: 'https://processing.org/', tags: ['创意编程', 'processing'] },
-      { name: 'Shodan', url: 'https://www.shodan.io/', tags: ['物联网', '设备搜索', '安全'] },
+      // Shodan / GoDaddy / Name.com 按性质搬到了「其他」与「网络」
       { name: 'Pastebin', url: 'https://pastebin.com/', tags: ['代码片段', '粘贴'] },
       { name: 'PublicAPIs', url: 'https://publicapis.dev/', tags: ['api', '接口'] },
-      { name: 'GoDaddy', url: 'https://www.godaddy.com/', tags: ['域名', '主机'] },
-      { name: 'Name.com', url: 'https://www.name.com/', tags: ['域名'] },
       { name: 'Apifox', url: 'https://apifox.com/', tags: ['api', '接口', '调试'] },
     ],
   },
@@ -412,6 +464,19 @@ export const CATEGORIES: Category[] = [
       // ---- 以下为手工补录 ----
       { name: '晨钟网络科技', url: 'https://jamcz.com/index.html', tags: ['博客', '工具'] },
       { name: '奔跑的奶酪', url: 'https://www.runningcheese.com/', tags: ['效率', '软件', '博客'] },
+      // 原在「知识」：书签收藏服务，按性质归工具
+      { name: 'Delicious', url: 'https://del.icio.us/', tags: ['书签', '收藏'] },
+      // ---- 以下为 2026-11-28 补录（高频缺口）----
+      { name: 'draw.io', url: 'https://app.diagrams.net/', tags: ['流程图', '画图', 'diagram'] },
+      { name: 'Excalidraw', url: 'https://excalidraw.com/', tags: ['手绘', '白板', '画图'] },
+      { name: '草料二维码', url: 'https://cli.im/', tags: ['二维码', '生成'] },
+      { name: 'TinyPNG', url: 'https://tinypng.com/', tags: ['压缩', '图片', 'png'] },
+      { name: 'Squoosh', url: 'https://squoosh.app/', tags: ['压缩', 'webp', '图片'] },
+      { name: 'regex101', url: 'https://regex101.com/', tags: ['正则', 'regex', '调试'] },
+      { name: 'JSON.cn', url: 'https://www.json.cn/', tags: ['json', '格式化'] },
+      { name: 'DeepL', url: 'https://www.deepl.com/translator', tags: ['翻译', 'deepl'] },
+      { name: 'ITDOG', url: 'https://www.itdog.cn/', tags: ['ping', '测速', '网络'] },
+      { name: 'SSL Labs', url: 'https://www.ssllabs.com/ssltest/', tags: ['证书', 'ssl', '检测'] },
     ],
   },
   {
@@ -424,7 +489,15 @@ export const CATEGORIES: Category[] = [
     sites: [
       { name: 'EU.ORG', url: 'https://nic.eu.org/', tags: ['免费域名', '域名'] },
       { name: 'goorm', url: 'https://www.goorm.io/', tags: ['ide', '云端开发'] },
-      { name: '硬核指南', url: 'https://yinghezhinan.com/', tags: ['教程', 'vps', '博客'] },
+      // 以下三条原在别的分类：域名注册是网络、tlanyan 是 VPS 博客
+      { name: 'tlanyan', url: 'https://itlanyan.com/', tags: ['博客', 'linux', 'vps'] },
+      { name: 'GoDaddy', url: 'https://www.godaddy.com/', tags: ['域名', '主机'] },
+      { name: 'Name.com', url: 'https://www.name.com/', tags: ['域名'] },
+      // ---- 以下为 2026-11-28 补录（高频缺口）----
+      { name: '阿里云', url: 'https://www.aliyun.com/', tags: ['云服务器', 'ecs', '阿里'] },
+      { name: '腾讯云', url: 'https://cloud.tencent.com/', tags: ['云服务器', 'cvm', '腾讯'] },
+      { name: 'DNSPod', url: 'https://www.dnspod.cn/', tags: ['dns', '解析'] },
+      { name: 'ping.pe', url: 'https://ping.pe/', tags: ['ping', '测速', '全球'] },
     ],
   },
   {
@@ -435,19 +508,11 @@ export const CATEGORIES: Category[] = [
     recommend: { icon: 'steam', name: 'Steam', url: 'https://store.steampowered.com/' },
     sites: [
       { icon: 'epic', name: 'EPIC', url: 'https://www.epicgames.com/', tags: ['喜加一', '游戏商店'] },
-      { name: '好玩游戏厅', url: 'https://www.coarcade.com/', tags: ['小游戏', '在线玩'] },
-      { name: '520switch', url: 'https://www.520switch.com/', tags: ['switch', '破解'] },
-      { name: '游戏星辰', url: 'https://www.2023game.com/', tags: ['单机', '下载'] },
-      { name: 'byrutor', url: 'https://repack-byrutor.org/', tags: ['破解', 'repack', '下载'] },
-      { name: 'Switch520', url: 'https://www.gamer520.com/', tags: ['switch', '下载'] },
-      { name: '资源避难所', url: 'https://www.flysheep6.com/', tags: ['资源', '下载'] },
       { name: '灵动游戏', url: 'https://www.mhhf.com/', tags: ['小游戏', 'flash'] },
       { name: 'PacoGames', url: 'https://www.pacogames.com/', tags: ['小游戏', '在线玩'] },
       { name: '小霸王', url: 'https://www.yikm.net/', tags: ['fc', '街机', '怀旧'] },
       { name: 'KBH Games', url: 'https://kbhgames.com/', tags: ['小游戏', '在线玩'] },
       { name: 'OldmanEmu', url: 'https://www.oldmantvg.net/', tags: ['模拟器', '怀旧'] },
-      { name: 'Tekqart', url: 'https://www.tekqart.com/', tags: ['switch', '资源'] },
-      { name: 'Switch321', url: 'https://www.switch321.com/', tags: ['switch', '资源'] },
       { name: '三国杀', url: 'https://web.sanguosha.com/', tags: ['桌游', '卡牌'] },
       // ---- 以下为 aa 补录 ----
       { name: 'IGN', url: 'https://www.ign.com/', tags: ['评分', '评测', '游戏'] },
@@ -462,6 +527,21 @@ export const CATEGORIES: Category[] = [
       { name: '游侠网', url: 'https://www.ali213.net/', tags: ['ali213', '单机', '攻略'] },
       // ---- 以下为手工补录 ----
       { icon: 'ns211', name: 'NS中文网', url: 'https://www.ns211.com/', tags: ['switch', 'ns'] },
+      // 游戏 wiki / 存档工具：原散在「其他」，按性质搬过来
+      { name: '星露谷物语Wiki', url: 'https://zh.stardewvalleywiki.com/', tags: ['星露谷', 'wiki'] },
+      { name: '黑神话·悟空Wiki', url: 'https://wiki.biligame.com/wukong/', tags: ['黑神话', 'wiki'] },
+      { name: 'GTAWeb.eu', url: 'https://gtaweb.eu/', tags: ['gta', '地图'] },
+      { name: 'Game-Zone Labs', url: 'https://gamezonelabs.com/', tags: ['gta', '存档'] },
+      { name: 'HTML5 Savegame Editors', url: 'https://www.marcrobledo.com/savegame-editors/', tags: ['存档', '修改器'] },
+      // ---- 以下为 Switch 破解/资源站：刻意沉到列表末尾，不进首屏 8 条 ----
+      // 公开索引里这类内容的投诉风险最高，既有条目不删，但也不摆在门面上。
+      { name: '520switch', url: 'https://www.520switch.com/', tags: ['switch', '破解'] },
+      { name: '游戏星辰', url: 'https://www.2023game.com/', tags: ['单机', '下载'] },
+      { name: 'byrutor', url: 'https://repack-byrutor.org/', tags: ['破解', 'repack', '下载'] },
+      { name: 'Switch520', url: 'https://www.gamer520.com/', tags: ['switch', '下载'] },
+      { name: '资源避难所', url: 'https://www.flysheep6.com/', tags: ['资源', '下载'] },
+      { name: 'Tekqart', url: 'https://www.tekqart.com/', tags: ['switch', '资源'] },
+      { name: 'Switch321', url: 'https://www.switch321.com/', tags: ['switch', '资源'] },
     ],
   },
   {
@@ -473,13 +553,7 @@ export const CATEGORIES: Category[] = [
     recommend: { icon: 'tianyancha', name: '天眼查', url: 'https://www.tianyancha.com/' },
     sites: [
       { name: 'NoteBook', url: 'https://notebook.js.org/#/', tags: ['笔记', 'notebook'] },
-      { name: 'SteamPY', url: 'https://steampy.com/home', tags: ['steam', '代购'] },
-      { name: '星露谷物语Wiki', url: 'https://zh.stardewvalleywiki.com/', tags: ['星露谷', 'wiki'] },
-      { name: '黑神话·悟空Wiki', url: 'https://wiki.biligame.com/wukong/', tags: ['黑神话', 'wiki'] },
       // ---- 以下为 aa 补录 ----
-      { name: '企查查', url: 'https://www.qcc.com/', tags: ['企业查询', '工商'] },
-      { name: '雪球', url: 'https://xueqiu.com/', tags: ['股票', '投资', '社区'] },
-      { name: 'TradingEconomics', url: 'https://tradingeconomics.com/', tags: ['经济数据', '宏观'] },
       { name: '金山词霸', url: 'https://www.iciba.com/', tags: ['词典', '翻译', '英语'] },
       { name: 'Urban Dictionary', url: 'https://www.urbandictionary.com/', tags: ['俚语', '英语', '词典'] },
       { name: 'Ludwig', url: 'https://ludwig.guru/', tags: ['例句', '英语'] },
@@ -490,13 +564,22 @@ export const CATEGORIES: Category[] = [
       { name: '伪基百科', url: 'https://uncyclopedia.com/', tags: ['恶搞', 'wiki'] },
       { name: '9GAG', url: 'https://9gag.com/', tags: ['搞笑', 'meme', '图片'] },
       { name: 'IFTTT', url: 'https://ifttt.com/', tags: ['自动化'] },
+      // 从「知识」「编程」「应用」搬来：数据集、howto、设备搜索、产品发现
+      { name: 'ICPSR', url: 'https://www.icpsr.umich.edu/', tags: ['数据', '社科'] },
+      { name: 'Howcast', url: 'https://www.howcast.com/', tags: ['教程', 'howto'] },
+      { name: 'Shodan', url: 'https://www.shodan.io/', tags: ['物联网', '设备搜索', '安全'] },
+      { name: 'Product Hunt', url: 'https://www.producthunt.com/', tags: ['产品', '发现'] },
+      { name: 'AlternativeTo', url: 'https://alternativeto.net/', tags: ['替代', '软件推荐'] },
+      { name: 'BetaList', url: 'https://betalist.com/', tags: ['新产品', 'beta'] },
       // 95504 这个地址末尾的 # 是它自己的路由写法，保留原样
       { name: '昆仑加油卡', url: 'https://www.95504.net/NewIndex.aspx#', tags: ['加油', '油卡'] },
       { name: '中国石化加油卡', url: 'https://www.sinopecsales.com/', tags: ['加油', '油卡'] },
       { name: '笔点', url: 'https://www.bidianer.com/', tags: ['导航', '收藏'] },
-      { name: 'GTAWeb.eu', url: 'https://gtaweb.eu/', tags: ['gta', '地图'] },
-      { name: 'Game-Zone Labs', url: 'https://gamezonelabs.com/', tags: ['gta', '存档'] },
-      { name: 'HTML5 Savegame Editors', url: 'https://www.marcrobledo.com/savegame-editors/', tags: ['存档', '修改器'] },
+      // ---- 以下为 2026-11-28 补录（高频缺口）----
+      { name: '中国天气', url: 'https://www.weather.com.cn/', tags: ['天气', '预报'] },
+      { name: '快递100', url: 'https://www.kuaidi100.com/', tags: ['快递', '查询', '物流'] },
+      { name: 'Boss直聘', url: 'https://www.zhipin.com/', tags: ['招聘', '求职', '简历'] },
+      { name: '铁路12306', url: 'https://www.12306.cn/', tags: ['火车票', '出行', '高铁'] },
     ],
   },
   // ---- 以下 3 个分类为 aa 独有，本次补录时新增 ----
@@ -524,9 +607,6 @@ export const CATEGORIES: Category[] = [
       { name: '应用宝', url: 'https://sj.qq.com/', tags: ['安卓', '应用商店', '腾讯'] },
       { name: '豌豆荚', url: 'https://www.wandoujia.com/', tags: ['安卓', '应用商店'] },
       { name: 'Chrome 网上应用店', url: 'https://chromewebstore.google.com/', tags: ['扩展', '插件', 'chrome'] },
-      { name: 'Product Hunt', url: 'https://www.producthunt.com/', tags: ['产品', '发现'] },
-      { name: 'AlternativeTo', url: 'https://alternativeto.net/', tags: ['替代', '软件推荐'] },
-      { name: 'BetaList', url: 'https://betalist.com/', tags: ['新产品', 'beta'] },
       { name: 'CreativeApplications', url: 'https://www.creativeapplications.net/', tags: ['创意', '交互', '艺术'] },
     ],
   },
@@ -565,6 +645,10 @@ export const CATEGORIES: Category[] = [
       { name: '同花顺问财', url: 'https://www.iwencai.com/screener', tags: ['选股', '股票', '问财'] },
       { name: '巨潮资讯网', url: 'https://www.cninfo.com.cn/new/index', tags: ['公告', '财报', 'a股'] },
       { name: '香港交易所披露易', url: 'https://www.hkexnews.hk/index_c.htm', tags: ['港股', '公告', 'hkex'] },
+      // 以下三条原在「其他」：财报/行情/工商查询，按性质归财经
+      { name: '企查查', url: 'https://www.qcc.com/', tags: ['企业查询', '工商'] },
+      { name: '雪球', url: 'https://xueqiu.com/', tags: ['股票', '投资', '社区'] },
+      { name: 'TradingEconomics', url: 'https://tradingeconomics.com/', tags: ['经济数据', '宏观'] },
     ],
   },
   {
@@ -582,6 +666,9 @@ export const CATEGORIES: Category[] = [
     },
     sites: [
       { name: '异次元软件世界', url: 'https://www.iplaysoft.com/', tags: ['iplaysoft', '软件', '下载'] },
+      // 原在「数码」：软件资讯站与软件博客，按性质归软件
+      { name: '蓝点网', url: 'https://www.landian.news/', tags: ['软件', 'windows', '资讯'] },
+      { name: '零度博客', url: 'https://www.freedidi.com/', tags: ['博客', '软件'] },
       { name: '麦氪派', url: 'https://www.waitsun.com/', tags: ['mac', '软件', '下载'] },
       { name: '马可菠萝', url: 'https://www.macbl.com/', tags: ['mac', '软件', '下载'] },
       { name: '精品MAC应用分享', url: 'https://xclient.info/', tags: ['mac', '软件', '下载'] },
@@ -593,13 +680,12 @@ export const CATEGORIES: Category[] = [
     name: 'Git收藏',
     aliases: ['github', '开源', '仓库', '项目'],
     visible: 8,
-    // 推荐位给了 Cemu：六个仓库里只有它的组织头像（cemu-project）本身就是项目标志，
-    // 而且是满幅方形图，缩进圆形推荐位最干净（已存为 header/cemu.png）。
-    // 其余五个是仓库名，这类条目**不硬套图标**，渲染成首字母色块。
+    // 门面原先是 Cemu（Wii U 模拟器），与「Git 收藏」的气质不符；换成被人收藏最多的仓库之一。
+    // VS Code 只有推荐位、不进 sites，所以这一格总数没变。
     recommend: {
-      icon: 'cemu',
-      name: 'Cemu',
-      url: 'https://github.com/cemu-project/Cemu',
+      icon: 'vscode',
+      name: 'VS Code',
+      url: 'https://github.com/microsoft/vscode',
     },
     sites: [
       { name: 'Game-Cheats-Manager', url: 'https://github.com/dyang886/Game-Cheats-Manager', tags: ['修改器', '游戏'] },

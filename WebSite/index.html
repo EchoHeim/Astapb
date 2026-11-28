@@ -70,7 +70,9 @@
         <div>
           <div class="search-row">
             <img class="search-logo" alt="" />
-            <div class="search-box">
+            <!-- 用 <search> 而不是 div：读屏器可以按「搜索」地标直接跳过来。
+                 不支持的浏览器会当成普通行内元素，而它是 flex item，会被 blockify。 -->
+            <search class="search-box">
               <input
                 id="searchBox"
                 type="text"
@@ -80,7 +82,7 @@
                 placeholder="搜索站点，或输入关键词"
                 aria-label="搜索关键词"
               />
-            </div>
+            </search>
           </div>
 
           <ul id="searchItem" aria-label="外部搜索引擎"></ul>

@@ -88,6 +88,6 @@ initTheme(mount('#themeToggle'));
 // 免得首屏那一次 refresh 用到兜底值。
 observeHeaderHeight();
 
-// 首屏：不过滤，渲染全部 17 个分类
+// 首屏：不过滤，渲染全部分类
 hintCount.textContent = `共 ${TOTAL_SITES} 个站点`;
 syncQuery();

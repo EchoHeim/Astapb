@@ -50,8 +50,10 @@
     height: 2.1rem;
   }
 
+  /* 0.75rem = 10.5px：项目约定的辅助文字下限。旧值 0.7rem 是 9.8px，
+     而这里承载的是「输入关键词筛选站点」这条核心用法说明。 */
   #searchHint {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
   }
 
   #content {

@@ -2,7 +2,27 @@
 
 - 盘点时间：2026-11-28
 - 方法：读代码 + `npm run build` / `npm run check` 实跑 + 产物逐字节统计 + 与前两份评审（`design-review.md` 2026-09-21、`content-review-2026-11-28.md`）逐条对账
-- 现状：**构建通过**，`23 个分类 / 288 个站点（有图标 72，首字母兜底 216）`，图标库 header 24 · icon 70 · search 9
+- 现状：**构建通过**，`25 个分类 / 330 个站点（有图标 69，首字母兜底 261）`，图标库 header 28 · icon 71 · search 9
+
+---
+
+## 〇之前 · 第二批已落地（同日）
+
+| 事项 | 结果 |
+| --- | --- |
+| 新建「AI」分类 | 16 条，门面 DeepSeek（官方 favicon 转 100×100），aliases 含 `ai/人工智能/大模型/llm` |
+| 新建「电子」分类 | 11 条，门面嘉立创 EDA；立创商城、ST/TI 官方、RT-Thread、Zephyr、PlatformIO、乐鑫、alldatasheet、Klipper |
+| 高频缺口 23 条 | 工具 10（draw.io、Excalidraw、草料、TinyPNG、Squoosh、regex101、JSON.cn、DeepL、ITDOG、SSL Labs）/ 知识 5（arXiv、Connected Papers、掘金、博客园、SegmentFault）/ 其他 4（天气、快递100、Boss直聘、12306）/ 网络 4（阿里云、腾讯云、DNSPod、ping.pe） |
+| 搬迁二十余条 | 域名注册→网络、众筹→购物、Chiphell→数码、游戏 wiki 与 GTA 存档→游戏、财报查询→财经、书签→工具、产品发现→其他、软件资讯→软件 |
+| 删重复/空壳 7 条 | 旅行格 Bilibili、社交格知乎、一号店、乐视视频、好玩游戏厅、硬核指南、SteamPY |
+| 换门面 | 数码 果壳→IT之家、Git收藏 Cemu→VS Code（两个图标都是官方 favicon 转的） |
+| 命名/协议 | `Github`→`GitHub`、`Bilibili`→`哔哩哔哩`、电子课本网与新华网改 https |
+| 合规 | 游戏格 7 条 Switch 破解/资源站**不删，全部沉到列表末尾**，首屏 8 条变成 EPIC / 灵动 / PacoGames / 小霸王 / KBH / OldmanEmu / 三国杀 / IGN |
+| 修掉拆列空卡 | 新增 `MIN_CONTINUATION = 4`：续列至少要 1 张头图 + 3 条列表才拆，否则留在单列。AI(16)、工具(17) 的空续列消失 |
+| 工程卫生 | 移动端提示字号 0.7→0.75rem、`var(--visible, 6)`→`8`、3 处陈旧注释、`<search>` 地标 |
+| 验证 | `build` 通过；25 项过滤断言全过；桌面 1280 与窄屏 500 均 `overflowX = 0`，卡片高度仍 459px，提示字号 10.5px |
+
+**未做，需要你拍板**：页面标题还叫 `AnywhereAnything · 网站导航`，也没有 `og:image`（微信转发是空白色块）——改品牌名属于命名决策，我不擅自动。
 
 ---
 
@@ -143,3 +163,45 @@
 | 第三批 | `theme-color`、移动端字号、`<search>`、陈旧注释、`.github`、提交工作区 | 小改，逐条可验 |
 
 第一批做完，「搜不到自己首页那张大图」这个最荒唐的问题就消失了。
+
+---
+
+## 五、D 批草稿：两个最差分类的前 8 条重排（未落地，等你划）
+
+折叠机制让每格的**前 8 条 = 这一格的门面**。游戏格已随合规调整顺带改好，其余两个最差的如下。
+把不同意的条目划掉再告诉我，我一次改完（纯数据，`build` 兜底）。
+
+### 设计（28 条）
+
+| 位 | 现在 | 建议 |
+| --- | --- | --- |
+| 1 | Cargo（作品集托管） | **站酷** |
+| 2 | designboom（工业设计资讯） | **花瓣网** |
+| 3 | TheNounProject（图标） | **稿定设计** |
+| 4 | Dribbble | **字由** |
+| 5 | Pinterest | **Dribbble**（保留） |
+| 6 | iconmonstr | **搜图导航** |
+| 7 | Tumblr | **Pinterest**（保留） |
+| 8 | Pixiv | **中国色** |
+
+沉底的：Cargo、designboom、TheNounProject、iconmonstr、Tumblr（5 条原位置不动，只是往后挪）。
+
+### 知识（25 条）
+
+| 位 | 现在 | 建议 |
+| --- | --- | --- |
+| 1 | Quora | **百度知道** |
+| 2 | 百度知道 | **掘金** |
+| 3 | Google学术 | **博客园** |
+| 4 | Khan Academy | **百度文库** |
+| 5 | wikihow | **SegmentFault** |
+| 6 | WorldCat | **arXiv** |
+| 7 | TED | **果壳** |
+| 8 | 51自学网 | **Quora**（保留） |
+
+理由：现在前 8 里 WorldCat / wikihow / Khan / TED 四个都是「偶尔用一次」的英文站，而中文技术查资料（掘金、博客园、SegmentFault）和文档（百度文库）排在 16 条以后，要悬停展开才看得到。
+
+### 另外两件要你点头的
+
+1. **页面标题**：`AnywhereAnything · 网站导航` 是原站名字，原站已下线，分享出去像复刻页。改什么名字你定（我只负责改代码 + 补 `og:image`）。
+2. **`.github/workflows/publish.yml`** 至今不在仓库里，但 `vite.config.ts` 与 README 都引用它。要么把 workflow 收进版本库，要么把这两处注释改成「部署在工作区外」——这条我猜不出你们的实际部署方式，不动。
