@@ -112,10 +112,12 @@ function categoryColumns(
 }
 
 /**
- * 单个格子。`index > 0` 表示这是同一分类的续列：头部结构与主列一致
- * （同样的 `h2` 与 `.recommend`），只是主链接换成**自己这一列的第 1 条**
- * （也就是分类的第 16 条），而不是沿用分类的推荐位 —— 同一分类推荐两次没意义。
- * 第 16 条被提到头部当主链接，就不再在列表里重复出现，列表从第 17 条起。
+ * 单个格子。`index > 0` 表示这是同一分类的续列：只保留 `h2`，头部不再放大图标，
+ * 用一个 `.head-spacer` 顶住等高位置，列表从第 16 条**全部**铺进去。
+ *
+ * 旧做法是「把第 16 条提成头部主链接、列表从第 17 条起」—— 结果是续列门面由一条
+ * 凑数的站充当（知识格轮到了下厨房、设计格轮到了 Artsy），既不像门面也不代表这一格。
+ * 换成等高占位后，两列仍严格对齐，而「这一格的门面」只由分类推荐位表达一次。
  */
 function columnNode(
   category: Category,
@@ -125,10 +127,9 @@ function columnNode(
   filtering: boolean,
 ): HTMLElement {
   const continuation = index > 0;
-  const feature = continuation ? items[0] : undefined;
-  const rows = feature ? items.slice(1) : items;
+  const rows = items;
   // 折叠容量是**每列** visible 条，两列各自算：主列 15 条里露 8 条、悬停才展开
-  // 第 9–15 条；续列露 8 条（第 17–24 条），第 25 条起收起。
+  // 第 9–15 条；续列露 8 条（第 16–23 条），第 24 条起收起。
   const clamped = !filtering && rows.length > category.visible;
   const hidden = rows.length - category.visible;
 
@@ -145,7 +146,8 @@ function columnNode(
 
   if (continuation) {
     wrap.appendChild(h('h2', null, category.name));
-    if (feature) wrap.appendChild(featuredLink(feature.url, iconNode(feature), feature.name, needles));
+    // 占位高度 = .recommend 那一整块（图标 + 上下边距 + 单行名称），见 components.css
+    wrap.appendChild(h('div', { class: 'head-spacer', 'aria-hidden': 'true' }));
   } else {
     wrap.appendChild(h('h2', { id: `cat-${category.id}-title` }, category.name));
 

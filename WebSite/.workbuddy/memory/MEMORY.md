@@ -14,12 +14,12 @@
 - `.item` 高度公式（`12rem + var(--row-h) × visible`）就是折叠机制，依赖「一条一行」，所以 `.site-name` 必须单行 + 省略号。
 - 折叠条数数据驱动：改 `src/data/categories.ts` 的 `visible` 即可（2026-10-01 全站 6→8，卡片 355→459px）。链条：`visible` → `render.ts` 写 `--visible` → `components.css` 算高 + 第 N 条打 `.clamp-end`。**不要**去改 `--col-w` / `--row-h`。
 - 条目 >15 条的起第二列：`.item-pair{grid-column:span 2}` 内并排两个 `.item`（各 13rem）。
-  - 主列 = `h2` + `.recommend` + 第 1–15 条（`COLUMN_SPLIT`）；续列 `cont-<id>` 头部结构与主列相同，主链接用第 16 条（不再进列表），列表从第 17 条起。
+  - 主列 = `h2` + `.recommend` + 第 1–15 条（`COLUMN_SPLIT`）；续列 `cont-<id>` **只渲染 `h2`，不放大图标**，改用 `.head-spacer`（`height:8rem` = 图标 5 + 边距 1 + 单行名 2）顶住等高位置，列表从第 16 条全部铺进去。改 `.recommend img/p` 尺寸时要同步改这个 8rem。
   - 折叠仍是每列各 8 条，靠 `height` + `overflow:hidden` 裁，条目不从 DOM 砍；`.item.change` 只放开 overflow。
   - `.recommend p` 必须单行，`.site-name` 同理 —— 折行会让两列起点错开。
   - 不能拆成两个独立网格项（主列落行尾会把续列挤下一行，差 477px）；不用 `dense`。
   - 续列 id 不能叫 `cat-xxx-cont`：`anchors.ts` 用 `.item[id^="cat-"]` 认分类会数成 24 个。
-  - ≤325px 退单列只剩「包裹层 display:block」一条规则；过滤态不拆列。
+  - ≤325px 退单列只剩两条规则：包裹层 `display:block` + `.item-cont .head-spacer{display:none}`；过滤态不拆列。
   - 副作用已修（2026-11-28）：新增 `MIN_CONTINUATION = 4`，续列至少要「1 张头图 + 3 条列表」才拆列，否则留在单列靠悬停展开。AI(16)、工具(17) 的空续列因此消失；数码现为 15 条不拆。
   - 废弃方案：「卡片跨两列 + 内部 `columns:2`」（拉宽 + 依赖 dense 打乱顺序 + Chrome 列平衡坑）。
 
@@ -57,8 +57,8 @@
 6. ~~无 `.github/`~~ → **假警，更正**：workflow 在仓库根且已入库（见上「构建与命令」）
 7. 卡片等高 459px → 不足 8 条的分类底部空转（无解，除非改公式）
 8. ~~书籍推荐位仍是淘宝图标配 Z-library~~ → 2026-11-28 已换微信读书
-9. **续列门面是第 16 条**：`knowledge`(25) / `design`(28) 拆列后，续列头图是第 16 条（现为下厨房 / Artsy），凑数感很强。三个改法在 `docs/remaining-work-2026-11-28.md` 第五节，等 lodge 选。
-10. **`<title>` 仍是 `AnywhereAnything · 网站导航`**（原站旧名），品牌名待 lodge 定；改时三处同改：`<title>`、`og:title`、`og:image:alt`。
+9. ~~续列门面是第 16 条~~ → 2026-11-28 已改（lodge 选的方案②）：续列不放头图，改用 `.head-spacer` 等高占位，列表从第 16 条起。<=325px 退单列时占位 `display:none`（规则在 `responsive.css`）。
+10. **`<title>` 仍是 `AnywhereAnything · 网站导航`** —— 2026-11-28 lodge 明确决定**保持这个名字**（域名 /aa 与 AA 字标对得上），不要再提改名，也不要拿 og:image 去配别的品牌名。
 
 ## 本机环境坑
 - `bash` 工具缺 coreutils（ls/grep/head 都没有），改用 PowerShell 工具；**它不回显 stdout**，要读输出重定向到文件再 Read。
