@@ -45,16 +45,20 @@
 ## 构建与命令
 - 图标键 = 文件名去扩展名，区分大小写，写错**构建失败**（`scripts/verify-icons.mjs`，刻意如此）。闲置图标不进产物。
 - `npm run dev` → `http://localhost:5173/aa/`（**必须带 `/aa/`**）；`preview` → 4173/aa/；`check` 只验图标；`build` = 校验 → `tsc --noEmit` → `vite build`。
+- **部署 workflow 在仓库根** `D:\Personal\Astapb\.github\workflows\publish.yml`（已入库，提交 9a27e6b）。它构建博客 + 导航站，把 `WebSite/dist/.` 拷进 `_site/aa/`，CNAME 写 `shilong.js.org`。**别再在 `WebSite/` 里找 `.github` 然后报「不存在」**——2026-11-28 就这么错过一次。
+- `public/og.png`（1200×630 分享卡）的图源是 `scripts/og-card.html`，`chrome --headless=new --window-size=1200,630 --screenshot=public/og.png scripts/og-card.html` 重出。`og:image`/`og:url` 必须用绝对地址（抓取程序读不到相对路径）。
 
 ## 已知待办（`docs/design-review.md`，2026-09-21）
 1. 图标 2.13 MB 占产物 96% —— 现已降到 dist 总计 863K，此项可关闭
 2. ~~折叠卡片键盘无法展开、被裁 `li` 仍在 tab 序~~ → 2026-11-16 已修：`.more` 按钮 + `inert`
 3. ~~`dom.ts` `highlight()` 多词不高亮~~ → 2026-11-16 已修：按 token 匹配、合并重叠区间
 4. ~~`theme-color` 未随手动主题切换~~ → 2026-11-28 已修：单一无 media 的 meta，首帧内联脚本 + `applyTheme()` 同步
-5. `engines.ts` Google 图片 query 缺 `&tbm=isch`
-6. 无 `.github/`，但 README 与 vite.config 引用
+5. ~~`engines.ts` Google 图片 query 缺 `&tbm=isch`~~ → 已修
+6. ~~无 `.github/`~~ → **假警，更正**：workflow 在仓库根且已入库（见上「构建与命令」）
 7. 卡片等高 459px → 不足 8 条的分类底部空转（无解，除非改公式）
-8. 书籍推荐位仍是淘宝图标配 Z-library
+8. ~~书籍推荐位仍是淘宝图标配 Z-library~~ → 2026-11-28 已换微信读书
+9. **续列门面是第 16 条**：`knowledge`(25) / `design`(28) 拆列后，续列头图是第 16 条（现为下厨房 / Artsy），凑数感很强。三个改法在 `docs/remaining-work-2026-11-28.md` 第五节，等 lodge 选。
+10. **`<title>` 仍是 `AnywhereAnything · 网站导航`**（原站旧名），品牌名待 lodge 定；改时三处同改：`<title>`、`og:title`、`og:image:alt`。
 
 ## 本机环境坑
 - `bash` 工具缺 coreutils（ls/grep/head 都没有），改用 PowerShell 工具；**它不回显 stdout**，要读输出重定向到文件再 Read。
