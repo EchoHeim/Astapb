@@ -284,6 +284,8 @@ export const CATEGORIES: Category[] = [
       { name: '梨视频', url: 'https://www.pearvideo.com/', tags: ['短视频', '资讯'] },
       { name: '搜狐视频', url: 'https://tv.sohu.com/', tags: ['美剧', '剧集'] },
       { name: 'AcFun', url: 'https://www.acfun.cn/', tags: ['a站', '弹幕'] },
+      // 2026-11-28 误删后恢复：实测 200 存活，之前误判成空壳
+      { name: '乐视视频', url: 'https://www.le.com/', tags: ['剧集'] },
     ],
   },
   {
@@ -357,6 +359,8 @@ export const CATEGORIES: Category[] = [
       { name: 'Fancy', url: 'https://fancy.com/', tags: ['好物', '设计'] },
       // 众筹按性质属于购物（原在「数码」）
       { name: 'Kickstarter', url: 'https://www.kickstarter.com/', tags: ['众筹'] },
+      // 2026-11-28 误删后恢复：实测 200，现 301 到京东系落地页，站还活着
+      { name: '一号店', url: 'https://www.yhd.com/', tags: ['yhd', '超市'] },
     ],
   },
   {
@@ -505,6 +509,8 @@ export const CATEGORIES: Category[] = [
       { name: '腾讯云', url: 'https://cloud.tencent.com/', tags: ['云服务器', 'cvm', '腾讯'] },
       { name: 'DNSPod', url: 'https://www.dnspod.cn/', tags: ['dns', '解析'] },
       { name: 'ping.pe', url: 'https://ping.pe/', tags: ['ping', '测速', '全球'] },
+      // 2026-11-28 误删后恢复：实测 200 存活，与 tlanyan 是两个不同的站
+      { name: '硬核指南', url: 'https://yinghezhinan.com/', tags: ['教程', 'vps', '博客'] },
     ],
   },
   {
@@ -587,6 +593,8 @@ export const CATEGORIES: Category[] = [
       { name: '快递100', url: 'https://www.kuaidi100.com/', tags: ['快递', '查询', '物流'] },
       { name: 'Boss直聘', url: 'https://www.zhipin.com/', tags: ['招聘', '求职', '简历'] },
       { name: '铁路12306', url: 'https://www.12306.cn/', tags: ['火车票', '出行', '高铁'] },
+      // 2026-11-28 误删后恢复：实测 200 存活，Steam 代购
+      { name: 'SteamPY', url: 'https://steampy.com/home', tags: ['steam', '代购'] },
     ],
   },
   // ---- 以下 3 个分类为 aa 独有，本次补录时新增 ----
@@ -700,6 +708,9 @@ export const CATEGORIES: Category[] = [
       { name: 'RetroArch', url: 'https://github.com/libretro/RetroArch', tags: ['模拟器', 'retroarch'] },
       { name: 'HEU_KMS_Activator', url: 'https://github.com/zbezj/HEU_KMS_Activator', tags: ['激活', 'kms', 'windows'] },
       { name: '得意黑', url: 'https://github.com/atelier-anchor/smiley-sans', tags: ['字体', '开源字体', 'smiley'] },
+      // 2026-11-28 误删后恢复：它原是推荐位，换门面成 VS Code 后就整条消失了。
+      // 仓库经 api.github.com 确认存在（本机 github.com 直连不通，是网络问题不是站挂了）。
+      { name: 'Cemu', url: 'https://github.com/cemu-project/Cemu', tags: ['模拟器', 'wiiu', 'cemu'] },
     ],
   },
 ];
