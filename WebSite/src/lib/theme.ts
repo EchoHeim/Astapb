@@ -8,6 +8,9 @@
 
 export type Theme = 'light' | 'dark';
 
+/** 与 tokens.css 里两套 `--bg` 保持同一组值：地址栏应当和页面底色连成一片。 */
+const THEME_COLOR: Record<Theme, string> = { dark: '#2b2b2b', light: '#fbfaf6' };
+
 function themeKey(): string {
   return document.documentElement.dataset.themeKey || 'nav-theme';
 }
@@ -16,8 +19,22 @@ export function currentTheme(): Theme {
   return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
 }
 
+/**
+ * 同步 `theme-color`。
+ *
+ * index.html 里只放一个不带 media 的 meta —— 页面主题可以由用户手动切换，
+ * 沿用 `prefers-color-scheme` 的两个 media 版本时，「系统深色 + 手动浅色」
+ * 会让移动端地址栏渲染成深色、和页面底色撞在一起。
+ */
+function syncThemeColor(theme: Theme): void {
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute('content', THEME_COLOR[theme]);
+}
+
 function applyTheme(theme: Theme): void {
   document.documentElement.setAttribute('data-theme', theme);
+  syncThemeColor(theme);
   try {
     localStorage.setItem(themeKey(), theme);
   } catch {
@@ -39,7 +56,9 @@ export function initTheme(button: HTMLElement): void {
       /* 忽略 */
     }
     if (saved !== 'light' && saved !== 'dark') {
-      document.documentElement.setAttribute('data-theme', event.matches ? 'dark' : 'light');
+      const theme: Theme = event.matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      syncThemeColor(theme);
     }
   });
 }

@@ -54,9 +54,10 @@ export const CATEGORIES: Category[] = [
     name: '知识',
     aliases: ['科普', '百科', '问答', '学习', '教程', '文献'],
     visible: 8,
-    recommend: { icon: 'wikipedia', name: '维基百科', url: 'https://www.wikipedia.org/' },
+    // 维基百科国内直连不通（2026-11-28 实测），门面换成知乎；知乎由 sites 提到推荐位，
+    // 按约定不再在列表里重复出现。
+    recommend: { icon: 'zhihu', name: '知乎', url: 'https://www.zhihu.com/' },
     sites: [
-      { icon: 'zhihu', name: '知乎', url: 'https://www.zhihu.com/', tags: ['问答', 'zhihu'] },
       { icon: 'quora', name: 'Quora', url: 'https://www.quora.com/', tags: ['问答', '英文'] },
       { icon: 'baiduzhidao', name: '百度知道', url: 'https://zhidao.baidu.com/', tags: ['问答', 'baidu'] },
       { icon: 'googlescholar', name: 'Google学术', url: 'https://scholar.google.com/', tags: ['论文', '文献', '学术'] },
@@ -89,11 +90,11 @@ export const CATEGORIES: Category[] = [
     name: '社交',
     aliases: ['社区', '微博', '动态', '朋友圈'],
     visible: 8,
-    recommend: { icon: 'facebook', name: 'Facebook', url: 'https://www.facebook.com/' },
+    // Facebook 直连不通、国内也基本没人用；新浪微博提到推荐位，从 sites 移出。
+    recommend: { icon: 'sinaweibo', name: '新浪微博', url: 'https://weibo.com/' },
     sites: [
       { icon: 'douban', name: '豆瓣', url: 'https://www.douban.com/', tags: ['douban', '书影音', '评分'] },
       { icon: 'twitter', name: 'Twitter', url: 'https://twitter.com/', tags: ['推特', '微博客'] },
-      { icon: 'sinaweibo', name: '新浪微博', url: 'https://weibo.com/', tags: ['微博', 'weibo'] },
       { icon: 'sinaweibo', name: '小红书', url: 'https://www.xiaohongshu.com/', tags: ['xiaohongshu', '种草', '笔记'] },
       { icon: 'sinaweibo', name: '百度贴吧', url: 'https://tieba.baidu.com/', tags: ['贴吧', 'tieba', '论坛'] },
       { icon: 'sinaweibo', name: '知乎', url: 'https://www.zhihu.com/', tags: ['问答', 'zhihu'] },
@@ -302,13 +303,13 @@ export const CATEGORIES: Category[] = [
     name: '旅行',
     aliases: ['旅游', '出行', '地图', '酒店', '攻略', '机票'],
     visible: 8,
-    recommend: { icon: 'googlemaps', name: '谷歌地图', url: 'https://www.google.com/maps/' },
+    // 谷歌地图直连不通；引擎栏早就换成了高德，这里是漏网之鱼。
+    recommend: { icon: 'amap', name: '高德地图', url: 'https://www.amap.com/' },
     // 原数据里这条写的是 bilibili.png 但落在 icon/travel/ 下取不到，
     // 改成扁平键名后指向真实的 icon/video/bilibili.png —— 它本来就该是这个图标。
     sites: [
       { icon: 'bilibili', name: 'Bilibili', url: 'https://www.bilibili.com/', tags: ['b站', '番剧', '弹幕'] },
       // ---- 以下为 aa 补录 ----
-      { name: '高德地图', url: 'https://www.amap.com/', tags: ['地图', '导航'] },
       { name: '百度地图', url: 'https://map.baidu.com/', tags: ['地图', '导航'] },
       { name: 'Google Earth', url: 'https://earth.google.com/web/', tags: ['地球', '卫星图'] },
       { name: '大众点评', url: 'https://www.dianping.com/', tags: ['点评', '美食', '本地'] },
@@ -327,9 +328,10 @@ export const CATEGORIES: Category[] = [
     name: '书籍',
     aliases: ['读书', '电子书', '小说', '阅读', '出版'],
     visible: 8,
-    recommend: { icon: 'taobao', name: 'Z-library', url: 'https://zh.singlelogin.re/' },
+    // Z-library 域名一直在轮换、实测连不上，图标还是淘宝的（三个字段各说各话）。
+    // 换成微信读书并把它从 sites 提到门面。
+    recommend: { icon: 'weread', name: '微信读书', url: 'https://weread.qq.com/' },
     sites: [
-      { icon: 'weread', name: '微信读书', url: 'https://weread.qq.com/', tags: ['读书', '电子书', 'epub'] },
       { icon: 'Goodreads', name: 'Goodreads', url: 'https://www.goodreads.com/', tags: ['书评', '读书', '英文'] },
       // ---- 以下为 aa 补录 ----
       { name: 'Google 图书', url: 'https://books.google.com/', tags: ['电子书', '图书'] },
@@ -533,11 +535,11 @@ export const CATEGORIES: Category[] = [
     name: '搜索',
     aliases: ['搜索引擎', '查资料'],
     visible: 8,
-    recommend: { icon: 'google', name: 'Google', url: 'https://www.google.com/' },
+    // Google 直连不通，而回车默认就是必应 —— 门面跟行为对齐。
+    recommend: { icon: 'bing', name: '必应', url: 'https://www.bing.com/' },
     sites: [
       { name: '百度', url: 'https://www.baidu.com/', tags: ['baidu'] },
       { name: '搜狗', url: 'https://www.sogou.com/', tags: ['sogou'] },
-      { name: '必应 Bing', url: 'https://www.bing.com/', tags: ['bing', '微软'] },
       { name: 'DuckDuckGo', url: 'https://duckduckgo.com/', tags: ['ddg', '隐私搜索'] },
       { name: 'Yahoo!', url: 'https://www.yahoo.com/', tags: ['雅虎'] },
       { name: 'Naver', url: 'https://www.naver.com/', tags: ['韩国'] },

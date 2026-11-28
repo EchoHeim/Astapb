@@ -29,6 +29,17 @@ function haystack(...parts: (string | string[] | undefined)[]): string {
 }
 
 /**
+ * 推荐位的干草堆：站名 + 主机名。
+ *
+ * 推荐位不在 `sites` 里，早期版本因此对检索完全隐形 —— 搜「淘宝」页面会说
+ * 「没有匹配的站点」，而淘宝正是购物格门面那张大图。分类名与别名**不**叠进来：
+ * 它们走上面那条「整格命中」的通道，混在一起会让「设计 字体」这类收窄失效。
+ */
+function recommendHaystack(category: Category): string {
+  return haystack(category.recommend.name, hostOf(category.recommend.url));
+}
+
+/**
  * 站内过滤。
  *
  * 匹配三层，全部按「与」组合：
@@ -59,6 +70,14 @@ export function filterCategories(query: string): CategoryMatch[] {
       continue;
     }
 
+    // 推荐位命中（「淘宝」→ 购物）：整格放出来。它自己就是分类的门面，
+    // 只放推荐位一条、把列表清空反而不像「找到了这一格」。
+    const recommend = recommendHaystack(category);
+    if (needles.every((needle) => recommend.includes(needle))) {
+      result.push({ category, sites: category.sites });
+      continue;
+    }
+
     const sites = category.sites.filter((site) =>
       // 这里只叠分类**名**，不叠别名：别名是给「整格命中」用的，
       // 混进来会让「设计 字体」里的「字体」把 28 条设计站全命中，收窄就失效了。
@@ -71,6 +90,37 @@ export function filterCategories(query: string): CategoryMatch[] {
   }
 
   return result;
+}
+
+/**
+ * 回车键的「指名道姓」判定：站名或主机名**完全相等**才返回它。
+ *
+ * 推荐位也要比一遍 —— 它不在 `sites` 里，只扫 sites 的话「输入淘宝回车」
+ * 会被丢给默认搜索引擎，而用户明明写的就是那一格的门面。
+ *
+ * 判据刻意不是「结果只剩一条」：搜 `github` 会命中 6 条（Git收藏条目都挂在
+ * github.com 上），按条数判断反而永远走不到跳站。
+ */
+export function findExactTarget(matches: CategoryMatch[], query: string): Site | null {
+  const q = query.trim().toLowerCase();
+  if (!q) return null;
+
+  const bare = q.replace(/^www\./, '');
+
+  for (const { category, sites } of matches) {
+    const recommend = category.recommend;
+    if (recommend.name.trim().toLowerCase() === q) return recommend;
+    const recommendHost = hostOf(recommend.url);
+    if (recommendHost && recommendHost === bare) return recommend;
+
+    for (const site of sites) {
+      if (site.name.trim().toLowerCase() === q) return site;
+      const host = hostOf(site.url);
+      if (host && host === bare) return site;
+    }
+  }
+
+  return null;
 }
 
 /** 命中总数，用于搜索框下方的计数提示。 */

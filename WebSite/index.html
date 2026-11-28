@@ -8,8 +8,10 @@
       name="description"
       content="一个纯静态的网站导航页：聚合搜索框 + {{CATEGORY_COUNT}} 个分类共 {{SITE_COUNT}} 个常用站点，支持站内筛选、分类锚点与深浅色主题。"
     />
-    <meta name="theme-color" content="#2b2b2b" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)" />
+    <!-- 只留一个不带 media 的 theme-color：页面主题可以由用户手动切换，
+         写死 prefers-color-scheme 会在「系统深色 + 手动浅色」时让地址栏撞色。
+         首帧值由下面的内联脚本算，之后由 lib/theme.ts 的 applyTheme() 同步。 -->
+    <meta name="theme-color" content="#2b2b2b" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="AnywhereAnything · 网站导航" />
     <meta property="og:description" content="聚合搜索框 + {{CATEGORY_COUNT}} 个分类共 {{SITE_COUNT}} 个常用站点。" />
@@ -20,18 +22,21 @@
       // 内联同步脚本，外链模块脚本来不及在首次绘制前执行。
       (function () {
         var root = document.documentElement;
+        var theme = null;
         try {
           var saved = localStorage.getItem(root.dataset.themeKey || 'nav-theme');
-          var theme =
-            saved === 'light' || saved === 'dark'
-              ? saved
-              : window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light';
-          root.setAttribute('data-theme', theme);
+          if (saved === 'light' || saved === 'dark') theme = saved;
         } catch (e) {
           /* 隐私模式下 localStorage 会抛异常，忽略即可 */
         }
+        if (!theme) {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        root.setAttribute('data-theme', theme);
+
+        // 地址栏配色跟首帧主题一起定，别等模块脚本执行完
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#2b2b2b' : '#fbfaf6');
       })();
     </script>
   </head>
@@ -83,7 +88,7 @@
           <nav id="anchors" class="anchors" aria-label="分类导航"></nav>
 
           <p id="searchHint">
-            <span>输入关键词，然后点网站，即在那个网站里搜索。</span>
+            <span>输入关键词筛选站点，点网站打开首页</span>
             <span id="hintDefault"></span>
             <span id="hintCount" class="hint-count"></span>
             <span class="hint-by">

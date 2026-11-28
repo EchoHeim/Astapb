@@ -2,7 +2,7 @@ import { TOTAL_SITES } from '../data/categories';
 import type { Category, Engine, Site } from '../data/types';
 import { fallbackColor, headerIcon, initialOf, searchIcon, siteIcon } from './icons';
 import { h, highlight } from './dom';
-import { countMatches, filterCategories, tokenize, type CategoryMatch } from './filter';
+import { countMatches, filterCategories, findExactTarget, tokenize, type CategoryMatch } from './filter';
 
 /** 外链统一走新窗口，noopener 防止被打开的页面反向操作本页。 */
 const LINK_REL = 'noopener noreferrer';
@@ -29,9 +29,19 @@ function externalLink(href: string, className: string, ...children: (Node | stri
  * 头部主链接：大圆图标 + 名称，整块是一个外链。
  * 分类的「推荐位」与续列的「第 16 条」共用这一种结构，所以两列头部天然等高 ——
  * 头部高度是 `.item` 高度公式里那个 `--item-head-h`，多一行少一行都会让列表错位。
+ *
+ * 名称也走高亮：推荐位现在能被搜到（搜「淘宝」会放出购物整格），
+ * 只高亮列表却让门面那张大图一片素白，看着像没搜到。
  */
-function featuredLink(href: string, icon: HTMLElement, name: string): HTMLAnchorElement {
-  return externalLink(href, 'recommend', icon, h('p', null, name));
+function featuredLink(
+  href: string,
+  icon: HTMLElement,
+  name: string,
+  needles: string[],
+): HTMLAnchorElement {
+  const label = h('p', null);
+  label.appendChild(highlight(name, needles));
+  return externalLink(href, 'recommend', icon, label);
 }
 
 /**
@@ -126,7 +136,7 @@ function columnNode(
 
   if (continuation) {
     wrap.appendChild(h('h2', null, category.name));
-    if (feature) wrap.appendChild(featuredLink(feature.url, iconNode(feature), feature.name));
+    if (feature) wrap.appendChild(featuredLink(feature.url, iconNode(feature), feature.name, needles));
   } else {
     wrap.appendChild(h('h2', { id: `cat-${category.id}-title` }, category.name));
 
@@ -137,6 +147,7 @@ function columnNode(
           category.recommend.url,
           h('img', { src: recUrl, alt: '', decoding: 'async' }),
           category.recommend.name,
+          needles,
         ),
       );
     }
@@ -214,6 +225,11 @@ function columnNode(
 export interface GridHandle {
   /** 重新渲染以反映过滤词；空字符串表示不过滤。 */
   setQuery(query: string): void;
+  /**
+   * 回车键的目标站：用户「指名道姓」写了某个站点时返回它，否则返回 null。
+   * 判定规则（站名/主机名完全相等，推荐位也算）见 lib/filter.ts 的 findExactTarget()。
+   */
+  enterTarget(keyword: string): Site | null;
 }
 
 /**
@@ -224,11 +240,15 @@ export function createGrid(
   container: HTMLElement,
   onCount?: (shown: number, total: number, filtering: boolean) => void,
 ): GridHandle {
+  /** 最近一次过滤的结果，供 singleMatch() 读取（重渲染不保留 DOM，只保留这份数据）。 */
+  let current: CategoryMatch[] = [];
+
   function setQuery(query: string): void {
     const keyword = query.trim();
     const filtering = keyword.length > 0;
     const needles = tokenize(keyword);
     const matches = filterCategories(keyword);
+    current = matches;
 
     container.classList.toggle('is-filtering', filtering);
 
@@ -250,7 +270,12 @@ export function createGrid(
     onCount?.(countMatches(matches), TOTAL_SITES, filtering);
   }
 
-  return { setQuery };
+  return {
+    setQuery,
+    enterTarget(keyword: string): Site | null {
+      return findExactTarget(current, keyword);
+    },
+  };
 }
 
 /** 搜索引擎那一列。href 随输入框内容更新，因此中键、右键「复制链接」都能正常工作。 */
