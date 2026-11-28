@@ -81,16 +81,14 @@
  * 包裹层退回普通块：续列带着自己的头部接着主列往下排，正好是一张完整的卡片。
  * 断点取 325px —— 再宽一点可用宽度就够两列了。
  *
- * 续列现在只渲染 h2 + 一块等高占位（`.head-spacer`），单列时占位失去意义，
- * 所以要连着它一起去掉 —— 否则第二张卡顶部会多出一截空白。
+ * 续列也有了真头部之后，这里只剩这一条。旧版要额外补三条规则
+ * （去掉对齐用的 padding-top、把列表 max-height 钉成 visible 行、把卡片高度
+ * 改成按行算），因为那时续列没有头部、卡片高度是按「头部 + 8 行」留的，
+ * 去掉占位就多出一截空白。
  */
 @media only screen and (max-width: 325px) {
   .item-pair {
     grid-column: auto;
     display: block;
-  }
-
-  .item-cont .head-spacer {
-    display: none;
   }
 }
