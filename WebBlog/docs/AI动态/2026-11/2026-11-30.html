@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-key="blog-theme">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>谷歌DeepMind自曝AI自我改进秘密，日本拟修法防AI失控 · AI 简报</title>
+<meta name="description" content="今天AI圈信息密度拉满：谷歌DeepMind公开了&quot;AI自我改进&quot;推动模型能力跃升的技术路径；日本拟修改《人工智能法》要求企业防范AI失控；具身智能方面，Manifold AI在RoboDojo主榜登顶，优必选发布新一代工业人形机器人；国内大模型侧，智谱GLM…">
+<link rel="canonical" href="https://shilong.js.org/AI动态/2026-11/2026-11-30.html">
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="谷歌DeepMind自曝AI自我改进秘密，日本拟修法防AI失控">
+<meta property="og:description" content="今天AI圈信息密度拉满：谷歌DeepMind公开了&quot;AI自我改进&quot;推动模型能力跃升的技术路径；日本拟修改《人工智能法》要求企业防范AI失控；具身智能方面，Manifold AI在RoboDojo主榜登顶，优必选发布新一代工业人形机器人；国内大模型侧，智谱GLM…">
+<meta property="og:url" content="https://shilong.js.org/AI动态/2026-11/2026-11-30.html">
+<meta name="author" content="MacLodge">
+<style>:root{--paper:#fbfaf6;--paper-2:#f4f2eb;--ink:#17150f;--ink-2:#3d382e;--sub:#7a7466;--faint:#a9a296;--rule:#e4e0d4;--rule-2:#cfc9b8;--accent:#b04a2f;--accent-ink:#8e3a23;--accent-soft:#f3e6e0;--code-bg:#f6f4ee;--bg-mark:#f7e9c8;--shadow:0 1px 0 rgba(23,21,15,.04),0 10px 30px -18px rgba(23,21,15,.28);--serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","Source Han Serif SC",STSong,SimSun,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Cascadia Mono","Courier New",monospace;--measure:40rem;--pad:28px;--nav-h:56px;color-scheme:light}
+[data-theme="dark"]{--paper:#131210;--paper-2:#1b1a15;--ink:#f0ede5;--ink-2:#cdc8bb;--sub:#948d7e;--faint:#6c6558;--rule:#2c2a21;--rule-2:#3e3b2f;--accent:#e28a61;--accent-ink:#f0a882;--accent-soft:#2b1f18;--code-bg:#1a1914;--bg-mark:#47391a;--shadow:0 1px 0 rgba(0,0,0,.3),0 10px 30px -18px rgba(0,0,0,.7);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-wrap:break-word}
+img{max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--accent-soft);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-top:3px solid var(--ink);border-bottom:1px solid var(--rule)}
+.top__in{max-width:1000px;margin:0 auto;padding:0 var(--pad);height:var(--nav-h);display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:16px;font-weight:600;white-space:nowrap}
+.brand__mark{width:24px;height:24px;flex:0 0 24px;border-radius:3px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:14px;font-weight:700;line-height:1}
+.brand:hover{color:var(--accent-ink)}
+.top__nav{display:flex;align-items:center;gap:6px;margin-left:auto}
+.top__nav a,.icon-btn{font-size:12.5px;letter-spacing:.11em;color:var(--sub);padding:7px 12px;border-radius:4px;transition:color .18s,background .18s;white-space:nowrap}
+.top__nav a:hover,.icon-btn:hover{color:var(--ink);background:var(--paper-2)}
+.icon-btn{width:34px;height:34px;padding:0;display:grid;place-items:center}
+.icon-btn svg{width:17px;height:17px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="dark"] .theme-toggle__light{display:none}
+.icon-btn .theme-toggle__dark{display:none}
+[data-theme="dark"] .theme-toggle__dark{display:block}
+main{display:block;min-height:60vh}
+.wrap{max-width:1000px;margin:0 auto;padding:0 var(--pad)}
+.brief{padding:52px 0 0}
+.kicker{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:16px}
+.brief h1{font-family:var(--serif);font-size:clamp(27px,3.9vw,41px);font-weight:600;line-height:1.28;letter-spacing:-.024em;margin:0 0 20px;max-width:22em;text-wrap:balance}
+.meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.meta .dot{width:3px;height:3px;flex:0 0 3px;border-radius:50%;background:var(--faint)}
+.lede{font-size:17px;line-height:1.8;color:var(--ink-2);max-width:var(--measure);margin:26px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0}
+.tag{font-size:11px;letter-spacing:.04em;color:var(--sub);border:1px solid var(--rule-2);border-radius:2px;padding:2px 8px}
+.prose{font-size:16.5px;line-height:1.85;color:var(--ink-2);max-width:var(--measure);padding:34px 0 0}
+.prose>*:first-child{margin-top:0}
+.prose>*+*{margin-top:1.15em}
+.prose h2,.prose h3,.prose h4{color:var(--ink);text-wrap:balance}
+.prose h2{font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.36;margin:2.3em 0 0;padding-top:1.1em;border-top:1px solid var(--rule)}
+.prose>h2:first-child{border-top:0;padding-top:0}
+.prose h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:1.9em 0 0}
+.prose h4{font-size:15.5px;font-weight:650;margin:1.7em 0 0}
+.prose p{margin:1.15em 0 0}
+.prose a{color:var(--accent-ink);border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);transition:border-color .18s,background .18s}
+.prose a:hover{border-bottom-color:var(--accent);background:var(--accent-soft)}
+.prose strong{color:var(--ink);font-weight:650}
+.prose ul,.prose ol{margin:1.1em 0 0;padding-left:1.5em}
+.prose li{margin:.42em 0}
+.prose li::marker{color:var(--accent);font-family:var(--serif)}
+.prose hr{margin:2.6em auto;width:56px;height:0;border-top:1px solid var(--rule-2);position:relative}
+.prose hr::after{content:"✳";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);color:var(--faint);font-size:11px;padding:0 8px}
+.prose blockquote{margin:1.6em 0 0;padding:2px 0 2px 20px;border-left:2px solid var(--accent);font-family:var(--serif);font-size:17px;line-height:1.72;color:var(--ink)}
+.prose blockquote p{margin:.5em 0 0}
+.prose blockquote p:first-child{margin-top:0}
+.prose code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);border:1px solid var(--rule);border-radius:3px;padding:2px 6px;color:var(--accent-ink);word-break:break-word}
+.prose pre{margin:1.6em 0 0;background:var(--code-bg);border:1px solid var(--rule);border-left:2px solid var(--accent);border-radius:4px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.75}
+.prose pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit;white-space:pre}
+.prose table{width:100%;border-collapse:collapse;margin:1.7em 0 0;font-size:14px;display:block;overflow-x:auto}
+.prose th{text-align:left;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--sub);font-weight:600;padding:0 14px 9px 0;border-bottom:2px solid var(--ink);white-space:nowrap}
+.prose td{padding:11px 14px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.prose img{display:block;margin:1.8em 0 0;border:1px solid var(--rule);border-radius:4px;background:var(--paper-2)}
+.prose .callout{margin:1.9em 0 0;padding:20px 22px;background:var(--paper-2);border-left:2px solid var(--accent);border-radius:0 4px 4px 0}
+.prose .callout>*:first-child{margin-top:0}
+.prose .callout p{margin:.85em 0 0;font-size:15.5px;line-height:1.82}
+.prose .callout strong{color:var(--accent-ink)}
+.foot{margin:52px 0 0;padding-top:24px;border-top:1px solid var(--rule)}
+.note{font-size:12.5px;color:var(--sub);line-height:1.75;background:var(--paper-2);border-radius:4px;padding:15px 17px}
+.note b{color:var(--ink);font-weight:600}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.nav a,.nav span{display:block;padding:16px 18px;border:1px solid var(--rule);border-radius:4px;transition:border-color .2s,background .2s,transform .2s}
+.nav a:hover{border-color:var(--rule-2);background:var(--paper-2);transform:translateY(-1px)}
+.nav span{color:var(--faint);font-size:12.5px;display:flex;align-items:center;justify-content:center;border-style:dashed}
+.nav__lab{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+.nav__t{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink);line-height:1.45}
+.nav .next{text-align:right}
+.back{margin:26px 0 0;font-size:13.5px}
+.back a{color:var(--sub)}
+.back a:hover{color:var(--accent)}
+.site-foot{border-top:1px solid var(--rule);margin-top:56px;padding:30px 0 44px;font-size:12.5px;color:var(--faint)}
+.site-foot__in{max-width:1000px;margin:0 auto;padding:0 var(--pad);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.site-foot a{color:var(--faint)}
+.site-foot a:hover{color:var(--accent)}
+@media (max-width:760px){:root{--pad:18px}.brief{padding:36px 0 0}.nav{grid-template-columns:1fr}.nav .next{text-align:left}.prose{font-size:16px}.top__nav a.hide-sm{display:none}}
+@media print{.top,.nav,.back{display:none!important}body{background:#fff;font-size:11pt}.prose .callout{background:none;border-left-width:2px}}</style>
+<script>
+/* 主题在首屏绘制前定下来，避免闪一下默认色。localStorage 键与主站同名，
+   从博客点进来时能延续访客已经选好的亮/暗设置。 */
+(function(){try{var r=document.documentElement;var s=localStorage.getItem(r.dataset.themeKey||'blog-theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">跳到主要内容</a>
+
+<header class="top">
+  <div class="top__in">
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">M</span>MacLodge's Blog</a>
+    <nav class="top__nav" aria-label="页内导航">
+      <a href="/AI动态/">简报目录</a>
+      <a class="hide-sm" href="/">首页</a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深色 / 浅色主题" title="切换主题">
+        <svg class="theme-toggle__light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        <svg class="theme-toggle__dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="brief">
+    <div class="wrap">
+      <div class="kicker">AI 简报 · 2026 年 11 月 30 日</div>
+      <h1>谷歌DeepMind自曝AI自我改进秘密，日本拟修法防AI失控</h1>
+      <div class="meta">
+        <time datetime="2026-11-30">2026 / 11 / 30</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>星期一</span>
+        <span class="dot" aria-hidden="true"></span><span>🐵 程序小猴AI日报，每天8点，带你用5分钟看懂AI圈昨天发生了什么</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>约 4 分钟读完</span>
+      </div>
+      <p class="lede">今天AI圈信息密度拉满：谷歌DeepMind公开了&quot;AI自我改进&quot;推动模型能力跃升的技术路径；日本拟修改《人工智能法》要求企业防范AI失控；具身智能方面，Manifold AI在RoboDojo主榜登顶，优必选发布新一代工业人形机器人；国内大模型侧，智谱GLM…</p>
+      <div class="tags"><span class="tag">#AI日报</span><span class="tag">#谷歌DeepMind</span><span class="tag">#AI自我改进</span><span class="tag">#日本人工智能法</span><span class="tag">#RoboDojo</span><span class="tag">#具身智能</span><span class="tag">#ManifoldAI</span><span class="tag">#MiniMax</span></div>
+
+      <div class="prose">
+<p>今天AI圈信息密度拉满：谷歌DeepMind公开了&quot;AI自我改进&quot;推动模型能力跃升的技术路径；日本拟修改《人工智能法》要求企业防范AI失控；具身智能方面，Manifold AI在RoboDojo主榜登顶，优必选发布新一代工业人形机器人；国内大模型侧，智谱GLM-5.4首次采用Loop Transformer架构，Sand.ai的MAGI-2登顶全球图生视频榜单并宣布开源，腾讯发布AI原生语音助手Chatterfly。</p>
+<hr>
+<h2>1. 谷歌DeepMind：AI自我改进推动近期模型能力跃升</h2>
+<p>谷歌DeepMind负责人科雷·卡武库奥卢表示，DeepMind近期模型能力的提升与发布节奏加快，得益于递归式AI自我改进机制。同时，Gemini 4 Neon创下单日使用量新高。</p>
+<aside class="callout"><p>💡 小猴点评：这条消息最有料的是&quot;递归式自我改进&quot;这个关键词。说白了就是让AI训练AI，模型自己生成训练数据或优化自身推理链路。这跟传统的人工标注+RLHF路线完全不同，如果走通了，模型迭代速度会指数级加快。对做模型微调的同学来说，这意味着未来可能需要关注的不是数据集质量，而是&quot;自我改进pipeline&quot;的工程化能力。</p></aside>
+<hr>
+<h2>2. 日本拟修改《人工智能法》：要求企业防范AI失控，违者受罚</h2>
+<p>日本政府敲定了《人工智能法》修正案概要，核心内容是对开发和运营高性能AI的企业强制要求采取安全保障措施并报告重大事故，对不遵守者新设处罚规则。处罚对象为在日本国内拥有一定数量用户、提供可能引发重大事故的高性能AI服务的企业，AI使用者不在处罚范围内。</p>
+<aside class="callout"><p>💡 小猴点评：日本这个立法思路很清晰——管开发者不管用户，管高风险不管低风险。对出海日本的AI公司来说，合规成本要增加了，特别是安全审计和事故报告机制。做AI安全的同学可以关注一下，这可能是继欧盟AI Act之后又一个落地的区域性监管框架，未来做全球化产品需要把这类合规需求提前纳入架构设计。</p></aside>
+<hr>
+<h2>3. Manifold AI（流形空间）登顶RoboDojo主榜，物理AI开始创造生产力</h2>
+<p>Manifold AI（流形空间）在新一轮RoboDojo-Sim主榜评测中，WorldScape Policy 2.5-Preview以36.05分的宏观成功率位列第一，超越英伟达、OpenAI、Physical Intelligence等多家知名公司。此前该团队已登顶RoboDojo-Agent并维持一个月。</p>
+<aside class="callout"><p>💡 小猴点评：RoboDojo是目前具身智能领域最有公信力的评测之一，36.05分的宏观成功率说明这个模型在模拟环境中的泛化能力相当强。值得注意的是&quot;无需Agent&quot;的标题——这意味着策略直接端到端输出动作，不依赖上层Agent做任务分解，架构更简洁，推理延迟更低。做机器人控制的开发者值得深入研究一下他们的WorldScape技术路线。</p></aside>
+<hr>
+<h2>4. MiniMax披露内部最智能模型已具备逆向工程能力</h2>
+<p>MiniMax披露其内部最智能模型已具备逆向工程能力，能够从输出结果反推输入结构或系统逻辑。</p>
+<aside class="callout"><p>💡 小猴点评：逆向工程能力是个很有意思的里程碑。传统大模型擅长的是&quot;正向生成&quot;——给输入产输出；逆向工程意味着模型能&quot;反着来&quot;，从结果推原因、从行为推逻辑。这对安全攻防（漏洞分析、恶意代码溯源）、软件逆向（理解闭源系统行为）都是杀手级应用。不过这也意味着AI安全对抗进入新阶段，攻守双方都有了更强的AI工具。</p></aside>
+<hr>
+<h2>5. 智谱发布GLM-5.4，首次采用Loop Transformer架构</h2>
+<p>智谱发布新一代旗舰大模型GLM-5.4，首次采用Loop Transformer架构，750B基座28层循环两轮，并拓展至视频、3D建模等&quot;泛Coding&quot;场景。</p>
+<aside class="callout"><p>💡 小猴点评：Loop Transformer是个值得关注的新架构思路——750B参数、28层循环两轮，本质上是让同一组参数&quot;看&quot;输入两次，用更少的层数达到更深的理解效果。这对显存和推理成本的控制很有意义。如果效果确实能打，那对中小团队来说是个好消息：不需要堆几千亿参数的巨型模型，用循环结构也能达到一线水平。期待看到开源后的社区评测数据。</p></aside>
+<hr>
+<h2>6. Sand.ai发布MAGI-2：480B参数登顶全球图生视频榜，宣布开源</h2>
+<p>Sand.ai发布480B参数的MAGI-2模型，登顶Artificial Analysis图生视频榜单全球第一，1080P刊例价0.5元/秒，并宣布将尽快开源全量权重。</p>
+<aside class="callout"><p>💡 小猴点评：0.5元/秒的1080P视频生成成本，叠加480B参数的模型规模，再叠加&quot;开源全量权重&quot;——这三个信息放一起，对整个AI视频赛道都是重磅消息。之前视频生成一直是闭源大厂的天下，如果MAGI-2真的开源且效果到位，社区开发者就能在本地跑起来做二次开发。做短视频、广告素材、游戏CG的同行可以开始关注了，等权重放出后第一时间测试。</p></aside>
+<hr>
+<h2>7. 腾讯将于今日发布AI原生语音助手Chatterfly</h2>
+<p>腾讯宣布将于11月30日发布AI原生语音助手Chatterfly，定位为&quot;AI原生&quot;语音产品。</p>
+<aside class="callout"><p>💡 小猴点评：&quot;AI原生&quot;这个定语很关键——不是给现有语音助手套个AI壳，而是从头为AI交互设计的语音产品。语音交互的核心体验在于延迟和自然度，如果Chatterfly能做到接近人类对话的节奏（比如支持打断、语气词、实时语义理解），那在智能客服、车载交互、IoT控制等场景会有很大空间。腾讯在社交和语音技术上有积累，就看这次产品化做得怎么样。</p></aside>
+<hr>
+<h2>📮 今日互动</h2>
+<p>今天的七条动态里，你最关注哪一条？是谷歌的AI自我改进、日本的AI监管立法、还是具身智能和大模型的技术进展？</p>
+<p>欢迎在评论区聊聊你的看法，或者说说你最近在用哪些AI工具，咱们一起交流。</p>
+<p>觉得有用的话，点个「在看」转发给你的技术小伙伴，咱们明天见 👋</p>
+      </div>
+
+      <div class="foot">
+        <div class="note">
+          <b>关于这份简报</b><br>
+          内容由公众号日报整理而来，代表原文作者观点，不构成任何投资建议。
+          信息以公开发布时的报道为准，时效性内容请以最新消息为参考。
+        </div>
+
+        <nav class="nav" aria-label="上一期 / 下一期">
+          <a class="prev" href="/AI动态/2026-11/2026-11-29.html" rel="prev"><div class="nav__lab">← 上一期</div><div class="nav__t">腾讯AI药物研究登上Nature，高交会具身智能全面爆发</div></a>
+          <a class="next" href="/AI动态/2026-12/2026-12-01.html" rel="next"><div class="nav__lab">下一期 →</div><div class="nav__t">DeepMind承认RSI已成真，Anthropic急踩刹车推迟下一代模型训练</div></a>
+        </nav>
+
+        <p class="back"><a href="/AI动态/">← 返回简报目录</a></p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot__in">
+    <span>&copy; 2026 MacLodge · 简报内容整理自公开报道</span>
+    <span><a href="/">MacLodge's Blog</a> · <a href="/AI动态/">AI 简报</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var key=document.documentElement.dataset.themeKey||'blog-theme';
+  var cur=function(){return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';};
+  document.querySelectorAll('[data-theme-toggle]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=cur()==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',t);
+      try{localStorage.setItem(key,t);}catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>

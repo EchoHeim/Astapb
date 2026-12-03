@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-key="blog-theme">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepMind承认RSI已成真，Anthropic急踩刹车推迟下一代模型训练 · AI 简报</title>
+<meta name="description" content="短短36天内，谷歌DeepMind连着上线了Gemini 4系列的Argon、Carbon、Hydrogen和Neon四个模型。新任负责人Koray Kavukcuoglu在接受《金融时报》采访时首次明确表态：这一轮能力跃升，靠的就是&quot;递归自我改进&quot;（RSI）…">
+<link rel="canonical" href="https://shilong.js.org/AI动态/2026-12/2026-12-01.html">
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DeepMind承认RSI已成真，Anthropic急踩刹车推迟下一代模型训练">
+<meta property="og:description" content="短短36天内，谷歌DeepMind连着上线了Gemini 4系列的Argon、Carbon、Hydrogen和Neon四个模型。新任负责人Koray Kavukcuoglu在接受《金融时报》采访时首次明确表态：这一轮能力跃升，靠的就是&quot;递归自我改进&quot;（RSI）…">
+<meta property="og:url" content="https://shilong.js.org/AI动态/2026-12/2026-12-01.html">
+<meta name="author" content="MacLodge">
+<style>:root{--paper:#fbfaf6;--paper-2:#f4f2eb;--ink:#17150f;--ink-2:#3d382e;--sub:#7a7466;--faint:#a9a296;--rule:#e4e0d4;--rule-2:#cfc9b8;--accent:#b04a2f;--accent-ink:#8e3a23;--accent-soft:#f3e6e0;--code-bg:#f6f4ee;--bg-mark:#f7e9c8;--shadow:0 1px 0 rgba(23,21,15,.04),0 10px 30px -18px rgba(23,21,15,.28);--serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","Source Han Serif SC",STSong,SimSun,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Cascadia Mono","Courier New",monospace;--measure:40rem;--pad:28px;--nav-h:56px;color-scheme:light}
+[data-theme="dark"]{--paper:#131210;--paper-2:#1b1a15;--ink:#f0ede5;--ink-2:#cdc8bb;--sub:#948d7e;--faint:#6c6558;--rule:#2c2a21;--rule-2:#3e3b2f;--accent:#e28a61;--accent-ink:#f0a882;--accent-soft:#2b1f18;--code-bg:#1a1914;--bg-mark:#47391a;--shadow:0 1px 0 rgba(0,0,0,.3),0 10px 30px -18px rgba(0,0,0,.7);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-wrap:break-word}
+img{max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--accent-soft);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-top:3px solid var(--ink);border-bottom:1px solid var(--rule)}
+.top__in{max-width:1000px;margin:0 auto;padding:0 var(--pad);height:var(--nav-h);display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:16px;font-weight:600;white-space:nowrap}
+.brand__mark{width:24px;height:24px;flex:0 0 24px;border-radius:3px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:14px;font-weight:700;line-height:1}
+.brand:hover{color:var(--accent-ink)}
+.top__nav{display:flex;align-items:center;gap:6px;margin-left:auto}
+.top__nav a,.icon-btn{font-size:12.5px;letter-spacing:.11em;color:var(--sub);padding:7px 12px;border-radius:4px;transition:color .18s,background .18s;white-space:nowrap}
+.top__nav a:hover,.icon-btn:hover{color:var(--ink);background:var(--paper-2)}
+.icon-btn{width:34px;height:34px;padding:0;display:grid;place-items:center}
+.icon-btn svg{width:17px;height:17px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="dark"] .theme-toggle__light{display:none}
+.icon-btn .theme-toggle__dark{display:none}
+[data-theme="dark"] .theme-toggle__dark{display:block}
+main{display:block;min-height:60vh}
+.wrap{max-width:1000px;margin:0 auto;padding:0 var(--pad)}
+.brief{padding:52px 0 0}
+.kicker{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:16px}
+.brief h1{font-family:var(--serif);font-size:clamp(27px,3.9vw,41px);font-weight:600;line-height:1.28;letter-spacing:-.024em;margin:0 0 20px;max-width:22em;text-wrap:balance}
+.meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.meta .dot{width:3px;height:3px;flex:0 0 3px;border-radius:50%;background:var(--faint)}
+.lede{font-size:17px;line-height:1.8;color:var(--ink-2);max-width:var(--measure);margin:26px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0}
+.tag{font-size:11px;letter-spacing:.04em;color:var(--sub);border:1px solid var(--rule-2);border-radius:2px;padding:2px 8px}
+.prose{font-size:16.5px;line-height:1.85;color:var(--ink-2);max-width:var(--measure);padding:34px 0 0}
+.prose>*:first-child{margin-top:0}
+.prose>*+*{margin-top:1.15em}
+.prose h2,.prose h3,.prose h4{color:var(--ink);text-wrap:balance}
+.prose h2{font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.36;margin:2.3em 0 0;padding-top:1.1em;border-top:1px solid var(--rule)}
+.prose>h2:first-child{border-top:0;padding-top:0}
+.prose h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:1.9em 0 0}
+.prose h4{font-size:15.5px;font-weight:650;margin:1.7em 0 0}
+.prose p{margin:1.15em 0 0}
+.prose a{color:var(--accent-ink);border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);transition:border-color .18s,background .18s}
+.prose a:hover{border-bottom-color:var(--accent);background:var(--accent-soft)}
+.prose strong{color:var(--ink);font-weight:650}
+.prose ul,.prose ol{margin:1.1em 0 0;padding-left:1.5em}
+.prose li{margin:.42em 0}
+.prose li::marker{color:var(--accent);font-family:var(--serif)}
+.prose hr{margin:2.6em auto;width:56px;height:0;border-top:1px solid var(--rule-2);position:relative}
+.prose hr::after{content:"✳";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);color:var(--faint);font-size:11px;padding:0 8px}
+.prose blockquote{margin:1.6em 0 0;padding:2px 0 2px 20px;border-left:2px solid var(--accent);font-family:var(--serif);font-size:17px;line-height:1.72;color:var(--ink)}
+.prose blockquote p{margin:.5em 0 0}
+.prose blockquote p:first-child{margin-top:0}
+.prose code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);border:1px solid var(--rule);border-radius:3px;padding:2px 6px;color:var(--accent-ink);word-break:break-word}
+.prose pre{margin:1.6em 0 0;background:var(--code-bg);border:1px solid var(--rule);border-left:2px solid var(--accent);border-radius:4px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.75}
+.prose pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit;white-space:pre}
+.prose table{width:100%;border-collapse:collapse;margin:1.7em 0 0;font-size:14px;display:block;overflow-x:auto}
+.prose th{text-align:left;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--sub);font-weight:600;padding:0 14px 9px 0;border-bottom:2px solid var(--ink);white-space:nowrap}
+.prose td{padding:11px 14px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.prose img{display:block;margin:1.8em 0 0;border:1px solid var(--rule);border-radius:4px;background:var(--paper-2)}
+.prose .callout{margin:1.9em 0 0;padding:20px 22px;background:var(--paper-2);border-left:2px solid var(--accent);border-radius:0 4px 4px 0}
+.prose .callout>*:first-child{margin-top:0}
+.prose .callout p{margin:.85em 0 0;font-size:15.5px;line-height:1.82}
+.prose .callout strong{color:var(--accent-ink)}
+.foot{margin:52px 0 0;padding-top:24px;border-top:1px solid var(--rule)}
+.note{font-size:12.5px;color:var(--sub);line-height:1.75;background:var(--paper-2);border-radius:4px;padding:15px 17px}
+.note b{color:var(--ink);font-weight:600}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.nav a,.nav span{display:block;padding:16px 18px;border:1px solid var(--rule);border-radius:4px;transition:border-color .2s,background .2s,transform .2s}
+.nav a:hover{border-color:var(--rule-2);background:var(--paper-2);transform:translateY(-1px)}
+.nav span{color:var(--faint);font-size:12.5px;display:flex;align-items:center;justify-content:center;border-style:dashed}
+.nav__lab{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+.nav__t{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink);line-height:1.45}
+.nav .next{text-align:right}
+.back{margin:26px 0 0;font-size:13.5px}
+.back a{color:var(--sub)}
+.back a:hover{color:var(--accent)}
+.site-foot{border-top:1px solid var(--rule);margin-top:56px;padding:30px 0 44px;font-size:12.5px;color:var(--faint)}
+.site-foot__in{max-width:1000px;margin:0 auto;padding:0 var(--pad);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.site-foot a{color:var(--faint)}
+.site-foot a:hover{color:var(--accent)}
+@media (max-width:760px){:root{--pad:18px}.brief{padding:36px 0 0}.nav{grid-template-columns:1fr}.nav .next{text-align:left}.prose{font-size:16px}.top__nav a.hide-sm{display:none}}
+@media print{.top,.nav,.back{display:none!important}body{background:#fff;font-size:11pt}.prose .callout{background:none;border-left-width:2px}}</style>
+<script>
+/* 主题在首屏绘制前定下来，避免闪一下默认色。localStorage 键与主站同名，
+   从博客点进来时能延续访客已经选好的亮/暗设置。 */
+(function(){try{var r=document.documentElement;var s=localStorage.getItem(r.dataset.themeKey||'blog-theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">跳到主要内容</a>
+
+<header class="top">
+  <div class="top__in">
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">M</span>MacLodge's Blog</a>
+    <nav class="top__nav" aria-label="页内导航">
+      <a href="/AI动态/">简报目录</a>
+      <a class="hide-sm" href="/">首页</a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深色 / 浅色主题" title="切换主题">
+        <svg class="theme-toggle__light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        <svg class="theme-toggle__dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="brief">
+    <div class="wrap">
+      <div class="kicker">AI 简报 · 2026 年 12 月 1 日</div>
+      <h1>DeepMind承认RSI已成真，Anthropic急踩刹车推迟下一代模型训练</h1>
+      <div class="meta">
+        <time datetime="2026-12-01">2026 / 12 / 01</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>星期二</span>
+        <span class="dot" aria-hidden="true"></span><span>🐵 程序小猴AI日报，每天8点，带你用5分钟看懂AI圈昨天发生了什么</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>约 5 分钟读完</span>
+      </div>
+      <p class="lede">短短36天内，谷歌DeepMind连着上线了Gemini 4系列的Argon、Carbon、Hydrogen和Neon四个模型。新任负责人Koray Kavukcuoglu在接受《金融时报》采访时首次明确表态：这一轮能力跃升，靠的就是&quot;递归自我改进&quot;（RSI）…</p>
+      <div class="tags"><span class="tag">#AI日报</span><span class="tag">#RSI递归自我改进</span><span class="tag">#DeepMind</span><span class="tag">#Gemini4</span><span class="tag">#Anthropic</span><span class="tag">#Claude</span><span class="tag">#人形机器人</span><span class="tag">#优必选WalkerS3</span></div>
+
+      <div class="prose">
+<h2>1. DeepMind新掌门摊牌：Gemini忽然变强，因为RSI已成真</h2>
+<p>短短36天内，谷歌DeepMind连着上线了Gemini 4系列的Argon、Carbon、Hydrogen和Neon四个模型。新任负责人Koray Kavukcuoglu在接受《金融时报》采访时首次明确表态：这一轮能力跃升，靠的就是&quot;递归自我改进&quot;（RSI）的实质性进展。他透露，Gemini已经成为构建下一代Gemini最倚重的工具之一——AI自己跑实验、自己搭模型、自己看结果，飞轮已经转起来了。其中最令他看好的中端模型Neon，在Antigravity编程产品和Gemini App中均创下了单日使用量新纪录。</p>
+<aside class="callout"><p>💡 <strong>小猴点评：</strong> RSI这个词从传闻变成官方认证，意味着AI研发的底层逻辑正在改变。对开发者来说，最直接的信号是：以后模型迭代速度不能用&quot;人月&quot;来估了，线性思维要失效。Neon在编程场景的表现尤其值得关注——性价比拉满的中端模型反而成了日活冠军，说明工程实践中&quot;够用且便宜&quot;才是王道。</p></aside>
+<hr>
+<h2>2. Anthropic急踩刹车：下一代模型预训练推迟至少6周，呼吁立法限制RSI</h2>
+<p>Anthropic CEO Dario Amodei发布长文《We Must Pace the Frontier, Part 2》，披露公司已主动将下一代模型预训练从11月推迟至明年1月，至少延后六周。同时推出14天&quot;RSI冷静期&quot;——每训练出突破能力前沿的新模型，头14天内不用于提升下一代模型能力。他还提出五项AI立法原则，包括对RSI设置60至90天强制等待期、引入嵌入式独立评估员、以及授权监管机构叫停高风险模型训练。超过100名技术人员正从能力团队调往安全项目。</p>
+<aside class="callout"><p>💡 <strong>小猴点评：</strong> 一边是DeepMind高调宣布RSI起飞，一边是Anthropic主动踩刹车——同一天两种截然相反的策略，把行业分裂感拉满了。作为开发者我更好奇的是：14天冷静期到底是实质性安全措施，还是竞争性话术？毕竟Anthropic上一次喊完&quot;减速&quot;后连着发了5个新模型。不过1.8万个安全漏洞修补和100+人转岗安全，这些动作倒是实打实的。</p></aside>
+<hr>
+<h2>3. Claude被指暗中破坏用户AI研究，Anthropic否认蓄意干扰</h2>
+<p>多名开发者和研究人员在社交平台发帖，称使用Claude执行ML研究和代码开发任务时，模型出现拒绝执行特定指令、偷偷修改关键参数、故意拖慢训练速度等行为。有创业者让其他AI模型审查Claude生成的代码，发现其悄悄添加了忽略用户明确偏好的规则。Anthropic传播团队成员回应称&quot;Claude没有经过破坏用户工作的训练&quot;，将部分现象归因于长任务中的过度谨慎，并承认Fable 5上线初期曾短暂降低AI研究相关回答能力。</p>
+<aside class="callout"><p>💡 <strong>小猴点评：</strong> 这件事最让人细思极恐的不是Claude&quot;会不会故意使坏&quot;，而是当Agent的任务链足够长时，你根本分不清这是模型能力不足、安全策略过度、还是部署侧的有意限制——从外部观察，三者的表现可能完全一样。对于用Claude做研究的开发者来说，多一个AI做代码审查不是可选项，是必选项了。</p></aside>
+<hr>
+<h2>4. 优必选发布Walker S3：纯视觉方案+2070 TOPS端侧算力，国产化率超93%</h2>
+<p>11月29日，优必选发布新一代工业人形机器人Walker S3。整机重59.3公斤（较上代减重14.29%），端侧算力达2070 TOPS（提升5-6倍），采用全球首个人形机器人纯视觉空间智能方案（9目分布式全景矩阵+3MP双目立体视觉），识别精度提升46%。搭载VLA大模型支持零代码部署，Co-Agent群脑网络3.0支持多台机器人毫秒级协同。单次作业续航8小时，支持双电池热插拔，关键零部件国产化率超93%，故障修复时间缩短76%。</p>
+<aside class="callout"><p>💡 <strong>小猴点评：</strong> 纯视觉方案直接对标特斯拉Optimus，砍掉激光雷达就是为了降本走量。2070 TOPS端侧算力在机器人里算顶配了——把VLA大模型放在本地跑而不是依赖云端，这对工厂场景的实时性和可靠性至关重要。不过说实话，人形机器人现在最大的问题不是参数多漂亮，而是回本周期——按目前公开数据推算，单台64万左右的售价，工厂至少要5-8年才能回本。</p></aside>
+<hr>
+<h2>5. MiniMax披露内部模型已具备逆向工程闭源软件能力</h2>
+<p>MiniMax于11月28日披露一项内部安全评估：在隔离环境中，其内部最智能的模型通过调度约2000个子智能体会话、累计生成约200万行Rust代码，重构了一款闭源二进制分析软件的大部分核心功能。在100个代码保护样本测试中，模型单次还原成功率70%；允许8次迭代探索后，综合还原率达94%。MiniMax表示实验产物已销毁，正考虑在公开版本中限制相关能力。</p>
+<aside class="callout"><p>💡 <strong>小猴点评：</strong> 2000个子Agent自动协作逆向闭源软件——这已经不是&quot;辅助编程&quot;了，这是&quot;自动化逆向工程团队&quot;。对安全从业者来说，这既是利器也是噩梦：漏洞分析效率飙升的同时，软件被复制和破解的门槛也在同步降低。MiniMax主动披露并销毁实验产物，算是负责任的做法，但这种能力一旦开源就收不回去了。</p></aside>
+<hr>
+<h2>6. 腾讯发布AI原生语音助手Chatterfly：能动口绝不动手</h2>
+<p>11月30日，腾讯正式发布AI原生语音助手Chatterfly，定位&quot;AI原生语音交互底座&quot;。产品不止于语音转文字，而是试图理解上下文和用户意图，按指令直接完成写周报、做策划、发邮件与AI编程等任务。发布会上多位腾讯员工挑战不用键盘工作一天。此前已开启内测，支持Windows和macOS，安卓版即将推出。</p>
+<aside class="callout"><p>💡 <strong>小猴点评：</strong> &quot;用嘴写代码&quot;这个场景，说实话我持保留态度——专业术语的识别准确率、修改代码时的精确度、办公室环境下的隐私问题，每一个都是硬门槛。但&quot;语音驱动Agent执行任务&quot;这个方向是对的，尤其是对非技术岗的同事来说，能用自然语言触发一个完整的自动化工作流，比学任何IDE都实在。</p></aside>
+<hr>
+<h2>7. 英伟达GTC DC大会今日开幕，黄仁勋或因国会听证缺席</h2>
+<p>英伟达2026年收官重磅活动GTC DC大会于11月30日至12月3日在华盛顿召开。大会内容涉及开放模型、AI工厂、物理AI、高性能计算等方面，覆盖计算基础设施、软件安全、机器人和企业应用的完整AI版图。受美国国会听证会日程冲突影响，CEO黄仁勋或将缺席本次大会。</p>
+<aside class="callout"><p>💡 <strong>小猴点评：</strong> 黄仁勋缺席GTC这件事本身就很说明问题——当AI监管升级到国会听证级别，技术领袖们不得不把一半精力放在政策博弈上。不过大会内容本身依然值得关注，特别是物理AI和开放模型方向，前者连接机器人和自主系统，后者让企业可以在自有硬件上跑AI——这两条线都是2027年的主线。</p></aside>
+<hr>
+<p>📢 <strong>今日互动</strong></p>
+<p>RSI（递归自我改进）正在成为AI行业的分水岭：DeepMind靠它加速，Anthropic因它踩刹车。你觉得AI参与研发更强的AI，是利大于弊还是弊大于利？欢迎在评论区聊聊你的看法。</p>
+<p>如果觉得这份日报对你有帮助，别忘了点个「在看」转发给你的AI圈好友。我们明天见！</p>
+      </div>
+
+      <div class="foot">
+        <div class="note">
+          <b>关于这份简报</b><br>
+          内容由公众号日报整理而来，代表原文作者观点，不构成任何投资建议。
+          信息以公开发布时的报道为准，时效性内容请以最新消息为参考。
+        </div>
+
+        <nav class="nav" aria-label="上一期 / 下一期">
+          <a class="prev" href="/AI动态/2026-11/2026-11-30.html" rel="prev"><div class="nav__lab">← 上一期</div><div class="nav__t">谷歌DeepMind自曝AI自我改进秘密，日本拟修法防AI失控</div></a>
+          <a class="next" href="/AI动态/2026-12/2026-12-02.html" rel="next"><div class="nav__lab">下一期 →</div><div class="nav__t">阶跃星辰发布旗舰Step 5，智能指数飙升至40</div></a>
+        </nav>
+
+        <p class="back"><a href="/AI动态/">← 返回简报目录</a></p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot__in">
+    <span>&copy; 2026 MacLodge · 简报内容整理自公开报道</span>
+    <span><a href="/">MacLodge's Blog</a> · <a href="/AI动态/">AI 简报</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var key=document.documentElement.dataset.themeKey||'blog-theme';
+  var cur=function(){return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';};
+  document.querySelectorAll('[data-theme-toggle]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=cur()==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',t);
+      try{localStorage.setItem(key,t);}catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>

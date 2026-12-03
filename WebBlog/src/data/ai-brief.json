@@ -1,13 +1,217 @@
 {
-  "generatedAt": "2026-11-25T00:38:16.960Z",
-  "total": 67,
-  "latest": "2026-11-24",
+  "generatedAt": "2026-12-03T06:43:37.591Z",
+  "total": 76,
+  "latest": "2026-12-03",
   "months": [
+    {
+      "key": "2026-12",
+      "label": "2026 年 12 月",
+      "count": 3,
+      "items": [
+        {
+          "date": "2026-12-03",
+          "day": "03",
+          "title": "Anthropic、OpenAI同日呼吁放缓研发，亚马逊发布1.1T开源模型Ergo对标中国",
+          "summary": "11月30日，Anthropic CEO达里奥·阿莫代伊宣布将下一代模型预训练从原定11月推迟至少6周至明年1月，并设置14天等待期——新模型训练完成后不得立即用于开发下一代模型，以限制递归自我改进（RSI）速度。同日OpenAI CEO奥尔特曼和总裁布罗克曼…",
+          "tags": [
+            "AI日报",
+            "大模型",
+            "开源模型",
+            "AIAgent",
+            "Anthropic",
+            "OpenAI",
+            "亚马逊Ergo",
+            "英伟达",
+            "Nemotron",
+            "阶跃星辰",
+            "智谱GLM",
+            "百度文心",
+            "GPT6",
+            "程序小猴"
+          ],
+          "url": "AI动态/2026-12/2026-12-03.html",
+          "minutes": 4
+        },
+        {
+          "date": "2026-12-02",
+          "day": "02",
+          "title": "阶跃星辰发布旗舰Step 5，智能指数飙升至40",
+          "summary": "12月1日，阶跃星辰正式发布旗舰模型Step 5，延续Preview架构。在Artificial Analysis智能指数评测中，得分从29飙升至40；输出Token总量减少约38%，单任务Token消耗减少53%，API成本同步下降。",
+          "tags": [
+            "AI日报",
+            "大模型",
+            "开源模型",
+            "阶跃星辰Step5",
+            "英伟达Nemotron",
+            "HuggingFace",
+            "小米多模态",
+            "AI编程",
+            "具身智能",
+            "OpenAI"
+          ],
+          "url": "AI动态/2026-12/2026-12-02.html",
+          "minutes": 3
+        },
+        {
+          "date": "2026-12-01",
+          "day": "01",
+          "title": "DeepMind承认RSI已成真，Anthropic急踩刹车推迟下一代模型训练",
+          "summary": "短短36天内，谷歌DeepMind连着上线了Gemini 4系列的Argon、Carbon、Hydrogen和Neon四个模型。新任负责人Koray Kavukcuoglu在接受《金融时报》采访时首次明确表态：这一轮能力跃升，靠的就是\"递归自我改进\"（RSI）…",
+          "tags": [
+            "AI日报",
+            "RSI递归自我改进",
+            "DeepMind",
+            "Gemini4",
+            "Anthropic",
+            "Claude",
+            "人形机器人",
+            "优必选WalkerS3",
+            "MiniMax逆向工程",
+            "腾讯Chatterfly",
+            "英伟达GTC",
+            "AI安全",
+            "大模型技术突破",
+            "具身智能",
+            "程序小猴AI日报"
+          ],
+          "url": "AI动态/2026-12/2026-12-01.html",
+          "minutes": 5
+        }
+      ]
+    },
     {
       "key": "2026-11",
       "label": "2026 年 11 月",
-      "count": 24,
+      "count": 30,
       "items": [
+        {
+          "date": "2026-11-30",
+          "day": "30",
+          "title": "谷歌DeepMind自曝AI自我改进秘密，日本拟修法防AI失控",
+          "summary": "今天AI圈信息密度拉满：谷歌DeepMind公开了\"AI自我改进\"推动模型能力跃升的技术路径；日本拟修改《人工智能法》要求企业防范AI失控；具身智能方面，Manifold AI在RoboDojo主榜登顶，优必选发布新一代工业人形机器人；国内大模型侧，智谱GLM…",
+          "tags": [
+            "AI日报",
+            "谷歌DeepMind",
+            "AI自我改进",
+            "日本人工智能法",
+            "RoboDojo",
+            "具身智能",
+            "ManifoldAI",
+            "MiniMax",
+            "GLM5.4",
+            "LoopTransformer",
+            "MAGI2",
+            "AI视频生成",
+            "开源模型",
+            "Chatterfly",
+            "腾讯AI",
+            "程序小猴AI日报"
+          ],
+          "url": "AI动态/2026-11/2026-11-30.html",
+          "minutes": 4
+        },
+        {
+          "date": "2026-11-29",
+          "day": "29",
+          "title": "腾讯AI药物研究登上Nature，高交会具身智能全面爆发",
+          "summary": "腾讯生命科学实验室主导的AI药物研究登上《Nature》主刊，团队开发了名为ORIDTP的平台，将AI生成、双目标优化与实验反馈结合，从头设计能够作用于两个靶点的治疗性多肽。在特定人源靶点小鼠肿瘤模型中，一种候选分子使肿瘤体积较对照组减少94.2%。",
+          "tags": [
+            "AI日报",
+            "人工智能",
+            "具身智能",
+            "大模型开源",
+            "腾讯AI",
+            "高交会",
+            "开源鸿蒙",
+            "机器人量产",
+            "DeepSeek",
+            "AI药物设计"
+          ],
+          "url": "AI动态/2026-11/2026-11-29.html",
+          "minutes": 5
+        },
+        {
+          "date": "2026-11-28",
+          "day": "28",
+          "title": "智谱GLM-5.4首发Loop Transformer架构，不增参数增深度",
+          "summary": "智谱于11月23日正式发布新一代旗舰大模型GLM-5.4，这是智谱第一代采用Loop Transformer架构的旗舰模型。该架构将GLM-5基座中的28层改为共享权重并循环执行两轮，在不增加参数量的情况下增加模型的计算深度，等效得到一个更深的网络，基座参数量…",
+          "tags": [
+            "AI日报",
+            "大模型",
+            "GLM5",
+            "LoopTransformer",
+            "全双工AI",
+            "SageInteraction",
+            "AI4S",
+            "具身智能",
+            "开源大模型",
+            "智谱",
+            "腾讯AI",
+            "程序小猴AI日报"
+          ],
+          "url": "AI动态/2026-11/2026-11-28.html",
+          "minutes": 4
+        },
+        {
+          "date": "2026-11-27",
+          "day": "27",
+          "title": "智谱GLM-5.4上线，首创Loop Transformer架构，不加参数也能达到3T级智能",
+          "summary": "智谱于11月23日正式上线GLM-5.4，这是国内首个采用Loop Transformer架构的旗舰大模型。它将基座中的28层改为共享权重并循环执行两轮，在不增加参数量的情况下增加计算深度，以约750B参数量实现了官方宣称的\"2-3T级模型\"智能水平。模型还新…",
+          "tags": [
+            "AI日报",
+            "智谱GLM5",
+            "LoopTransformer",
+            "脑机接口",
+            "具身智能",
+            "人形机器人",
+            "太空数据中心",
+            "AI开源",
+            "程序小猴"
+          ],
+          "url": "AI动态/2026-11/2026-11-27.html",
+          "minutes": 5
+        },
+        {
+          "date": "2026-11-26",
+          "day": "26",
+          "title": "Sand.ai 480B视频大模型登顶全球，GLM-5.4首推Loop Transformer架构",
+          "summary": "Sand.ai 正式发布新一代视频生成模型 MAGI-2，在 Artificial Analysis（AA）榜单中登顶全球第一。模型参数量 480B，为同期尺寸最大，支持原生 30 秒 1080P 视频及音频生成，单次可混合输入 10 张图片、5 段视频和 5…",
+          "tags": [
+            "AIDaily",
+            "SandAI_MAGI2",
+            "GLM5_4",
+            "Loop_Transformer",
+            "ERNIE5_5",
+            "具身智能",
+            "开源大模型",
+            "AI安全",
+            "物理AI",
+            "视频生成",
+            "小鹏IRON"
+          ],
+          "url": "AI动态/2026-11/2026-11-26.html",
+          "minutes": 4
+        },
+        {
+          "date": "2026-11-25",
+          "day": "25",
+          "title": "智谱发布首个Loop Transformer架构旗舰GLM-5.4，750B参数打平2T级模型",
+          "summary": "智谱正式发布新一代旗舰模型GLM-5.4，首次采用Loop Transformer循环架构，通过让共享权重的网络层循环执行，在不增加参数量的情况下提升有效计算深度。该模型约750B基座令28层循环两次，训练算力仅增约10%，官方称能力接近2T至3T参数级模型水…",
+          "tags": [
+            "AI日报",
+            "GLM5",
+            "LoopTransformer",
+            "GPT6",
+            "文心大模型",
+            "具身智能",
+            "人形机器人",
+            "AI智能体",
+            "开源模型",
+            "AI安全"
+          ],
+          "url": "AI动态/2026-11/2026-11-25.html",
+          "minutes": 4
+        },
         {
           "date": "2026-11-24",
           "day": "24",
