@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-key="blog-theme">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>国产大模型三弹齐发，2.74万亿参数旗舰跑在昇腾上 · AI 简报</title>
+<meta name="description" content="MiniMax于12月3日正式发布新一代原生多模态旗舰模型M4，总参数规模达2.74万亿，单Token激活660亿参数，原生支持百万Token上下文。该模型在编程、桌面操作、金融分析、芯片设计等68项评测中27项拿下开源第一，金融评测得分反超GPT-6.2和C…">
+<link rel="canonical" href="https://shilong.js.org/AI动态/2026-12/2026-12-06.html">
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="国产大模型三弹齐发，2.74万亿参数旗舰跑在昇腾上">
+<meta property="og:description" content="MiniMax于12月3日正式发布新一代原生多模态旗舰模型M4，总参数规模达2.74万亿，单Token激活660亿参数，原生支持百万Token上下文。该模型在编程、桌面操作、金融分析、芯片设计等68项评测中27项拿下开源第一，金融评测得分反超GPT-6.2和C…">
+<meta property="og:url" content="https://shilong.js.org/AI动态/2026-12/2026-12-06.html">
+<meta name="author" content="MacLodge">
+<style>:root{--paper:#fbfaf6;--paper-2:#f4f2eb;--ink:#17150f;--ink-2:#3d382e;--sub:#7a7466;--faint:#a9a296;--rule:#e4e0d4;--rule-2:#cfc9b8;--accent:#b04a2f;--accent-ink:#8e3a23;--accent-soft:#f3e6e0;--code-bg:#f6f4ee;--bg-mark:#f7e9c8;--shadow:0 1px 0 rgba(23,21,15,.04),0 10px 30px -18px rgba(23,21,15,.28);--serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","Source Han Serif SC",STSong,SimSun,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Cascadia Mono","Courier New",monospace;--measure:40rem;--pad:28px;--nav-h:56px;color-scheme:light}
+[data-theme="dark"]{--paper:#131210;--paper-2:#1b1a15;--ink:#f0ede5;--ink-2:#cdc8bb;--sub:#948d7e;--faint:#6c6558;--rule:#2c2a21;--rule-2:#3e3b2f;--accent:#e28a61;--accent-ink:#f0a882;--accent-soft:#2b1f18;--code-bg:#1a1914;--bg-mark:#47391a;--shadow:0 1px 0 rgba(0,0,0,.3),0 10px 30px -18px rgba(0,0,0,.7);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-wrap:break-word}
+img{max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--accent-soft);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-top:3px solid var(--ink);border-bottom:1px solid var(--rule)}
+.top__in{max-width:1000px;margin:0 auto;padding:0 var(--pad);height:var(--nav-h);display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:16px;font-weight:600;white-space:nowrap}
+.brand__mark{width:24px;height:24px;flex:0 0 24px;border-radius:3px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:14px;font-weight:700;line-height:1}
+.brand:hover{color:var(--accent-ink)}
+.top__nav{display:flex;align-items:center;gap:6px;margin-left:auto}
+.top__nav a,.icon-btn{font-size:12.5px;letter-spacing:.11em;color:var(--sub);padding:7px 12px;border-radius:4px;transition:color .18s,background .18s;white-space:nowrap}
+.top__nav a:hover,.icon-btn:hover{color:var(--ink);background:var(--paper-2)}
+.icon-btn{width:34px;height:34px;padding:0;display:grid;place-items:center}
+.icon-btn svg{width:17px;height:17px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="dark"] .theme-toggle__light{display:none}
+.icon-btn .theme-toggle__dark{display:none}
+[data-theme="dark"] .theme-toggle__dark{display:block}
+main{display:block;min-height:60vh}
+.wrap{max-width:1000px;margin:0 auto;padding:0 var(--pad)}
+.brief{padding:52px 0 0}
+.kicker{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:16px}
+.brief h1{font-family:var(--serif);font-size:clamp(27px,3.9vw,41px);font-weight:600;line-height:1.28;letter-spacing:-.024em;margin:0 0 20px;max-width:22em;text-wrap:balance}
+.meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.meta .dot{width:3px;height:3px;flex:0 0 3px;border-radius:50%;background:var(--faint)}
+.lede{font-size:17px;line-height:1.8;color:var(--ink-2);max-width:var(--measure);margin:26px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0}
+.tag{font-size:11px;letter-spacing:.04em;color:var(--sub);border:1px solid var(--rule-2);border-radius:2px;padding:2px 8px}
+.prose{font-size:16.5px;line-height:1.85;color:var(--ink-2);max-width:var(--measure);padding:34px 0 0}
+.prose>*:first-child{margin-top:0}
+.prose>*+*{margin-top:1.15em}
+.prose h2,.prose h3,.prose h4{color:var(--ink);text-wrap:balance}
+.prose h2{font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.36;margin:2.3em 0 0;padding-top:1.1em;border-top:1px solid var(--rule)}
+.prose>h2:first-child{border-top:0;padding-top:0}
+.prose h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:1.9em 0 0}
+.prose h4{font-size:15.5px;font-weight:650;margin:1.7em 0 0}
+.prose p{margin:1.15em 0 0}
+.prose a{color:var(--accent-ink);border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);transition:border-color .18s,background .18s}
+.prose a:hover{border-bottom-color:var(--accent);background:var(--accent-soft)}
+.prose strong{color:var(--ink);font-weight:650}
+.prose ul,.prose ol{margin:1.1em 0 0;padding-left:1.5em}
+.prose li{margin:.42em 0}
+.prose li::marker{color:var(--accent);font-family:var(--serif)}
+.prose hr{margin:2.6em auto;width:56px;height:0;border-top:1px solid var(--rule-2);position:relative}
+.prose hr::after{content:"✳";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);color:var(--faint);font-size:11px;padding:0 8px}
+.prose blockquote{margin:1.6em 0 0;padding:2px 0 2px 20px;border-left:2px solid var(--accent);font-family:var(--serif);font-size:17px;line-height:1.72;color:var(--ink)}
+.prose blockquote p{margin:.5em 0 0}
+.prose blockquote p:first-child{margin-top:0}
+.prose code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);border:1px solid var(--rule);border-radius:3px;padding:2px 6px;color:var(--accent-ink);word-break:break-word}
+.prose pre{margin:1.6em 0 0;background:var(--code-bg);border:1px solid var(--rule);border-left:2px solid var(--accent);border-radius:4px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.75}
+.prose pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit;white-space:pre}
+.prose table{width:100%;border-collapse:collapse;margin:1.7em 0 0;font-size:14px;display:block;overflow-x:auto}
+.prose th{text-align:left;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--sub);font-weight:600;padding:0 14px 9px 0;border-bottom:2px solid var(--ink);white-space:nowrap}
+.prose td{padding:11px 14px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.prose img{display:block;margin:1.8em 0 0;border:1px solid var(--rule);border-radius:4px;background:var(--paper-2)}
+.prose .callout{margin:1.9em 0 0;padding:20px 22px;background:var(--paper-2);border-left:2px solid var(--accent);border-radius:0 4px 4px 0}
+.prose .callout>*:first-child{margin-top:0}
+.prose .callout p{margin:.85em 0 0;font-size:15.5px;line-height:1.82}
+.prose .callout strong{color:var(--accent-ink)}
+.foot{margin:52px 0 0;padding-top:24px;border-top:1px solid var(--rule)}
+.note{font-size:12.5px;color:var(--sub);line-height:1.75;background:var(--paper-2);border-radius:4px;padding:15px 17px}
+.note b{color:var(--ink);font-weight:600}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.nav a,.nav span{display:block;padding:16px 18px;border:1px solid var(--rule);border-radius:4px;transition:border-color .2s,background .2s,transform .2s}
+.nav a:hover{border-color:var(--rule-2);background:var(--paper-2);transform:translateY(-1px)}
+.nav span{color:var(--faint);font-size:12.5px;display:flex;align-items:center;justify-content:center;border-style:dashed}
+.nav__lab{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+.nav__t{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink);line-height:1.45}
+.nav .next{text-align:right}
+.back{margin:26px 0 0;font-size:13.5px}
+.back a{color:var(--sub)}
+.back a:hover{color:var(--accent)}
+.site-foot{border-top:1px solid var(--rule);margin-top:56px;padding:30px 0 44px;font-size:12.5px;color:var(--faint)}
+.site-foot__in{max-width:1000px;margin:0 auto;padding:0 var(--pad);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.site-foot a{color:var(--faint)}
+.site-foot a:hover{color:var(--accent)}
+@media (max-width:760px){:root{--pad:18px}.brief{padding:36px 0 0}.nav{grid-template-columns:1fr}.nav .next{text-align:left}.prose{font-size:16px}.top__nav a.hide-sm{display:none}}
+@media print{.top,.nav,.back{display:none!important}body{background:#fff;font-size:11pt}.prose .callout{background:none;border-left-width:2px}}</style>
+<script>
+/* 主题在首屏绘制前定下来，避免闪一下默认色。localStorage 键与主站同名，
+   从博客点进来时能延续访客已经选好的亮/暗设置。 */
+(function(){try{var r=document.documentElement;var s=localStorage.getItem(r.dataset.themeKey||'blog-theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">跳到主要内容</a>
+
+<header class="top">
+  <div class="top__in">
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">M</span>MacLodge's Blog</a>
+    <nav class="top__nav" aria-label="页内导航">
+      <a href="/AI动态/">简报目录</a>
+      <a class="hide-sm" href="/">首页</a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深色 / 浅色主题" title="切换主题">
+        <svg class="theme-toggle__light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        <svg class="theme-toggle__dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="brief">
+    <div class="wrap">
+      <div class="kicker">AI 简报 · 2026 年 12 月 6 日</div>
+      <h1>国产大模型三弹齐发，2.74万亿参数旗舰跑在昇腾上</h1>
+      <div class="meta">
+        <time datetime="2026-12-06">2026 / 12 / 06</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>星期日</span>
+        <span class="dot" aria-hidden="true"></span><span>🐵 程序小猴AI日报，每天8点，带你用5分钟看懂AI圈昨天发生了什么</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>约 6 分钟读完</span>
+      </div>
+      <p class="lede">MiniMax于12月3日正式发布新一代原生多模态旗舰模型M4，总参数规模达2.74万亿，单Token激活660亿参数，原生支持百万Token上下文。该模型在编程、桌面操作、金融分析、芯片设计等68项评测中27项拿下开源第一，金融评测得分反超GPT-6.2和C…</p>
+      <div class="tags"><span class="tag">#AI日报</span><span class="tag">#人工智能</span><span class="tag">#MiniMax</span><span class="tag">#大模型开源</span><span class="tag">#国产芯片</span><span class="tag">#昇腾</span><span class="tag">#后量子密码学</span><span class="tag">#Claude</span></div>
+
+      <div class="prose">
+<h2>1. MiniMax发布M4旗舰大模型：2.74万亿参数，国产芯片推理吞吐量达GB300的3倍</h2>
+<p>MiniMax于12月3日正式发布新一代原生多模态旗舰模型M4，总参数规模达2.74万亿，单Token激活660亿参数，原生支持百万Token上下文。该模型在编程、桌面操作、金融分析、芯片设计等68项评测中27项拿下开源第一，金融评测得分反超GPT-6.2和Claude Opus 5.5。最硬核的一点：M4完全基于国产芯片完成推理优化，在算力和显存仅为英伟达GB300的13%和50%的华为昇腾950DT上，解码吞吐量是GB300上同级别模型的3倍，并采用新一代稀疏注意力机制MSA2将KV缓存容量降至上一代的约四分之一。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：这条新闻的核心不是&quot;模型有多大&quot;，而是&quot;国产芯片终于不只是能跑，还能跑得比海外旗舰快&quot;。2.74万亿参数的模型在昇腾950DT上跑出3倍于GB300的吞吐量，这对整个国产算力生态的信心提振是实打实的。做推理部署的同学应该重点关注MSA2稀疏注意力机制和SSD分担KV缓存这两个工程创新——在显存受限场景下非常实用。</p></aside>
+<hr>
+<h2>2. AI发现互联网加密漏洞，八大科技巨头联合声明迁移后量子密码学</h2>
+<p>美国国安局发布紧急声明称，前沿AI公司在测试中发现AI的新能力可能威胁到现有互联网加密系统，呼吁立即过渡到后量子密码学（PQC）。随后，Anthropic、OpenAI、谷歌、苹果等八大科技巨头罕见联合声明，表示强烈支持并全力配合迁移，将尽快把整个互联网加密体系升级到后量子密码学体系。消息一出引发科技圈广泛讨论，各方对AI在密码分析领域的突破程度猜测纷纷。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：这可能是本周对普通开发者影响最深远的一条。如果你在做安全相关系统——支付、通信、身份认证——现在就该开始关注NIST已发布的后量子算法标准（CRYSTALS-Kyber、Dilithium等）。这不是&quot;未来的威胁&quot;，而是AI已经实质性触碰到了现有密码体系的安全边界。加密敏捷性（Crypto Agility）从架构设计层面的重要性被大幅拉高，提前规划迁移方案不吃亏。</p></aside>
+<hr>
+<h2>3. Anthropic公开Claude历代预训练损失曲线，AI安全&quot;限速&quot;辩论升温</h2>
+<p>Anthropic联合创始人兼首席科学官贾里德·卡普兰公开了Claude历代模型的预训练损失曲线和内部训练数据，回应OpenAI首席科学家雅库布·帕乔茨基此前提出以预训练损失作为AI安全速度上限的倡议。卡普兰指出，Claude模型的预训练算力不足10FLOPs，预训练阶段几乎原地踏步，但模型能力依然狂飙。他认为大规模强化学习（RL）能在不改变预训练损失的情况下显著提升模型能力，因此单靠限制预训练无法有效管控AI风险。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：这场辩论的信息量很大。Anthropic公开训练底牌的做法在行业内极为罕见，本质上是在用透明度换话语权。对开发者来说，关键takeaway是：模型能力的&quot;油门&quot;不止预训练一个——RLHF、RLAIF等后训练手段对模型行为的影响可能比预训练阶段更大。做模型对齐和安全研究的同行，这个信号值得深入追踪。</p></aside>
+<hr>
+<h2>4. 阿里正式开源Qwen4-35B-A3B：多模态MoE架构，支持100万上下文</h2>
+<p>阿里正式开源Qwen4-35B-A3B中小尺寸模型，采用多模态MoE（混合专家）架构，总参数35B，每次推理仅激活3B参数，支持100万Token上下文窗口。该模型在多项基准测试中表现优异，可在单张消费级GPU上流畅运行，定位为开发者和企业在资源受限场景下的本地部署首选。模型权重已上线Hugging Face，开发者可直接下载使用。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：35B总参、3B激活——这个规格对独立开发者和小团队太友好了。一张4090甚至手机级别的芯片就能跑，意味着本地部署大模型的门槛又降了一个台阶。百万上下文+多模态+MoE三件套全给了，做端侧AI应用、私有化部署或者需要离线推理的场景可以重点关注。阿里在开源路线上&quot;旗舰打标杆、中小铺生态&quot;的策略越来越清晰。</p></aside>
+<hr>
+<h2>5. 中国电信发布星辰大模型Xing4.1-Preview：2850亿参数，全流程国产化训练</h2>
+<p>中国电信在2026数智科技生态大会上发布新一代星辰大模型Xing4.1-Preview，总参数达2850亿，原生支持百万Token上下文，主要面向复杂智能体任务、代码编程和结构化交付。训练全程使用8192张国产昇腾910C芯片，基于国产深度学习框架昇思MindSpore完成，实现了从芯片、框架到模型训练的全流程100%国产化。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：2850亿参数本身不算最大看点，但&quot;8192张昇腾910C + MindSpore全程训练&quot;这个组合才是重点。作为央企在纯国产技术栈上跑完全流程的验证成果，这证明了国产AI基础设施已经具备支撑大规模模型训练的能力。对于做政企项目、信创领域的开发者来说，这套全栈国产方案的实际表现值得持续跟踪。</p></aside>
+<hr>
+<h2>6. 谷歌DeepMind开源CellGemma：细胞动态仿真大模型，AI制药迎来重磅工具</h2>
+<p>谷歌DeepMind正式开源细胞大模型CellGemma，核心能力是实现全场景细胞动态仿真。模型基于超5.64亿细胞状态数据训练，可精准模拟药物干预、基因编辑、免疫信号刺激和真实临床数据集反馈四大维度变化。研发团队为近两万个基因逐一建立专属标识，将基因结构转化为可读取、可推演的序列逻辑，AI可精准预判基因组合改动的连锁反应。在两万组基因数据、1.5万种药物中完成了超百万次大规模模拟实验验证。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：如果说GPT类模型改变的是&quot;语言交互&quot;，CellGemma瞄准的是&quot;生命科学的数字孪生&quot;。以前需要大量湿实验验证的药物初筛，现在可以先用模型跑一轮预判。做AI制药、生物信息学的开发者，CellGemma可能比任何语言大模型对你的影响都大——垂直领域的AI基础设施往往比通用模型更具颠覆性。</p></aside>
+<hr>
+<h2>7. Anthropic回应OpenAI&quot;AI限速&quot;倡议，前沿AI治理路线分歧浮现</h2>
+<p>Anthropic对OpenAI首席科学家帕乔茨基提出的&quot;以预训练损失作为AI安全速度上限&quot;倡议作出正式回应。卡普兰肯定了OpenAI分享内部训练数据的做法，但认为预训练损失本身不足以成为遏制前沿AI风险的有效手段。核心论据是：大规模强化学习能在预训练损失不变的情况下大幅提升模型能力，限制预训练反而可能迫使大厂加码强化学习，带来新的安全盲区。这场公开技术辩论折射出行业在AI治理路线上的深层分歧。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：表面上看是技术争论，底层其实是&quot;AI治理到底该管什么&quot;的路线之争。OpenAI主张管住预训练这个&quot;入口&quot;，Anthropic认为能力涌现更多来自后训练阶段、管入口管不住。对于做RL相关工作的开发者来说，这场辩论传递了一个明确信号：前沿AI能力的提升路径已经多元化，治理框架需要同步迭代，单纯盯着模型参数和训练算力远远不够。</p></aside>
+<hr>
+<h2>今日互动</h2>
+<p>💬 <strong>今天这7条里你最关注哪条？国产芯片跑赢GB300你怎么看？后量子密码迁移你会提前准备吗？评论区聊聊！</strong></p>
+<p>📌 <strong>觉得有用？转发给你身边搞AI的朋友，一起追平信息差。</strong></p>
+<p>👆 <strong>关注程序小猴，每天8点准时推送，不错过AI圈任何大事。</strong></p>
+      </div>
+
+      <div class="foot">
+        <div class="note">
+          <b>关于这份简报</b><br>
+          内容由公众号日报整理而来，代表原文作者观点，不构成任何投资建议。
+          信息以公开发布时的报道为准，时效性内容请以最新消息为参考。
+        </div>
+
+        <nav class="nav" aria-label="上一期 / 下一期">
+          <a class="prev" href="/AI动态/2026-12/2026-12-05.html" rel="prev"><div class="nav__lab">← 上一期</div><div class="nav__t">千问Qwen4-35B全量开源，3B激活参数硬刚千亿模型</div></a>
+          <span>已经是最新一期</span>
+        </nav>
+
+        <p class="back"><a href="/AI动态/">← 返回简报目录</a></p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot__in">
+    <span>&copy; 2026 MacLodge · 简报内容整理自公开报道</span>
+    <span><a href="/">MacLodge's Blog</a> · <a href="/AI动态/">AI 简报</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var key=document.documentElement.dataset.themeKey||'blog-theme';
+  var cur=function(){return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';};
+  document.querySelectorAll('[data-theme-toggle]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=cur()==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',t);
+      try{localStorage.setItem(key,t);}catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
