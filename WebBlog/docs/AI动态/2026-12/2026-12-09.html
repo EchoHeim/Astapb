@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-key="blog-theme">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阿里视频大模型HappyWan发布，45秒直出视频成本打到竞品三成 · AI 简报</title>
+<meta name="description" content="12月8日凌晨，阿里巴巴官宣新一代视频生成大模型HappyWan正式发布。该模型可单次直出45秒视频（此前行业普遍上限为30秒），支持70组全模态参考，覆盖数十种语言与方言，支持时间戳精准编辑。定价方面，标准版480P/720P/1080P的API价格分别为0…">
+<link rel="canonical" href="https://shilong.js.org/AI动态/2026-12/2026-12-09.html">
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="阿里视频大模型HappyWan发布，45秒直出视频成本打到竞品三成">
+<meta property="og:description" content="12月8日凌晨，阿里巴巴官宣新一代视频生成大模型HappyWan正式发布。该模型可单次直出45秒视频（此前行业普遍上限为30秒），支持70组全模态参考，覆盖数十种语言与方言，支持时间戳精准编辑。定价方面，标准版480P/720P/1080P的API价格分别为0…">
+<meta property="og:url" content="https://shilong.js.org/AI动态/2026-12/2026-12-09.html">
+<meta name="author" content="MacLodge">
+<style>:root{--paper:#fbfaf6;--paper-2:#f4f2eb;--ink:#17150f;--ink-2:#3d382e;--sub:#7a7466;--faint:#a9a296;--rule:#e4e0d4;--rule-2:#cfc9b8;--accent:#b04a2f;--accent-ink:#8e3a23;--accent-soft:#f3e6e0;--code-bg:#f6f4ee;--bg-mark:#f7e9c8;--shadow:0 1px 0 rgba(23,21,15,.04),0 10px 30px -18px rgba(23,21,15,.28);--serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","Source Han Serif SC",STSong,SimSun,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Cascadia Mono","Courier New",monospace;--measure:40rem;--pad:28px;--nav-h:56px;color-scheme:light}
+[data-theme="dark"]{--paper:#131210;--paper-2:#1b1a15;--ink:#f0ede5;--ink-2:#cdc8bb;--sub:#948d7e;--faint:#6c6558;--rule:#2c2a21;--rule-2:#3e3b2f;--accent:#e28a61;--accent-ink:#f0a882;--accent-soft:#2b1f18;--code-bg:#1a1914;--bg-mark:#47391a;--shadow:0 1px 0 rgba(0,0,0,.3),0 10px 30px -18px rgba(0,0,0,.7);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-wrap:break-word}
+img{max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--accent-soft);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-top:3px solid var(--ink);border-bottom:1px solid var(--rule)}
+.top__in{max-width:1000px;margin:0 auto;padding:0 var(--pad);height:var(--nav-h);display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:16px;font-weight:600;white-space:nowrap}
+.brand__mark{width:24px;height:24px;flex:0 0 24px;border-radius:3px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:14px;font-weight:700;line-height:1}
+.brand:hover{color:var(--accent-ink)}
+.top__nav{display:flex;align-items:center;gap:6px;margin-left:auto}
+.top__nav a,.icon-btn{font-size:12.5px;letter-spacing:.11em;color:var(--sub);padding:7px 12px;border-radius:4px;transition:color .18s,background .18s;white-space:nowrap}
+.top__nav a:hover,.icon-btn:hover{color:var(--ink);background:var(--paper-2)}
+.icon-btn{width:34px;height:34px;padding:0;display:grid;place-items:center}
+.icon-btn svg{width:17px;height:17px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="dark"] .theme-toggle__light{display:none}
+.icon-btn .theme-toggle__dark{display:none}
+[data-theme="dark"] .theme-toggle__dark{display:block}
+main{display:block;min-height:60vh}
+.wrap{max-width:1000px;margin:0 auto;padding:0 var(--pad)}
+.brief{padding:52px 0 0}
+.kicker{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:16px}
+.brief h1{font-family:var(--serif);font-size:clamp(27px,3.9vw,41px);font-weight:600;line-height:1.28;letter-spacing:-.024em;margin:0 0 20px;max-width:22em;text-wrap:balance}
+.meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.meta .dot{width:3px;height:3px;flex:0 0 3px;border-radius:50%;background:var(--faint)}
+.lede{font-size:17px;line-height:1.8;color:var(--ink-2);max-width:var(--measure);margin:26px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0}
+.tag{font-size:11px;letter-spacing:.04em;color:var(--sub);border:1px solid var(--rule-2);border-radius:2px;padding:2px 8px}
+.prose{font-size:16.5px;line-height:1.85;color:var(--ink-2);max-width:var(--measure);padding:34px 0 0}
+.prose>*:first-child{margin-top:0}
+.prose>*+*{margin-top:1.15em}
+.prose h2,.prose h3,.prose h4{color:var(--ink);text-wrap:balance}
+.prose h2{font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.36;margin:2.3em 0 0;padding-top:1.1em;border-top:1px solid var(--rule)}
+.prose>h2:first-child{border-top:0;padding-top:0}
+.prose h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:1.9em 0 0}
+.prose h4{font-size:15.5px;font-weight:650;margin:1.7em 0 0}
+.prose p{margin:1.15em 0 0}
+.prose a{color:var(--accent-ink);border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);transition:border-color .18s,background .18s}
+.prose a:hover{border-bottom-color:var(--accent);background:var(--accent-soft)}
+.prose strong{color:var(--ink);font-weight:650}
+.prose ul,.prose ol{margin:1.1em 0 0;padding-left:1.5em}
+.prose li{margin:.42em 0}
+.prose li::marker{color:var(--accent);font-family:var(--serif)}
+.prose hr{margin:2.6em auto;width:56px;height:0;border-top:1px solid var(--rule-2);position:relative}
+.prose hr::after{content:"✳";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);color:var(--faint);font-size:11px;padding:0 8px}
+.prose blockquote{margin:1.6em 0 0;padding:2px 0 2px 20px;border-left:2px solid var(--accent);font-family:var(--serif);font-size:17px;line-height:1.72;color:var(--ink)}
+.prose blockquote p{margin:.5em 0 0}
+.prose blockquote p:first-child{margin-top:0}
+.prose code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);border:1px solid var(--rule);border-radius:3px;padding:2px 6px;color:var(--accent-ink);word-break:break-word}
+.prose pre{margin:1.6em 0 0;background:var(--code-bg);border:1px solid var(--rule);border-left:2px solid var(--accent);border-radius:4px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.75}
+.prose pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit;white-space:pre}
+.prose table{width:100%;border-collapse:collapse;margin:1.7em 0 0;font-size:14px;display:block;overflow-x:auto}
+.prose th{text-align:left;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--sub);font-weight:600;padding:0 14px 9px 0;border-bottom:2px solid var(--ink);white-space:nowrap}
+.prose td{padding:11px 14px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.prose img{display:block;margin:1.8em 0 0;border:1px solid var(--rule);border-radius:4px;background:var(--paper-2)}
+.prose .callout{margin:1.9em 0 0;padding:20px 22px;background:var(--paper-2);border-left:2px solid var(--accent);border-radius:0 4px 4px 0}
+.prose .callout>*:first-child{margin-top:0}
+.prose .callout p{margin:.85em 0 0;font-size:15.5px;line-height:1.82}
+.prose .callout strong{color:var(--accent-ink)}
+.foot{margin:52px 0 0;padding-top:24px;border-top:1px solid var(--rule)}
+.note{font-size:12.5px;color:var(--sub);line-height:1.75;background:var(--paper-2);border-radius:4px;padding:15px 17px}
+.note b{color:var(--ink);font-weight:600}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.nav a,.nav span{display:block;padding:16px 18px;border:1px solid var(--rule);border-radius:4px;transition:border-color .2s,background .2s,transform .2s}
+.nav a:hover{border-color:var(--rule-2);background:var(--paper-2);transform:translateY(-1px)}
+.nav span{color:var(--faint);font-size:12.5px;display:flex;align-items:center;justify-content:center;border-style:dashed}
+.nav__lab{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+.nav__t{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink);line-height:1.45}
+.nav .next{text-align:right}
+.back{margin:26px 0 0;font-size:13.5px}
+.back a{color:var(--sub)}
+.back a:hover{color:var(--accent)}
+.site-foot{border-top:1px solid var(--rule);margin-top:56px;padding:30px 0 44px;font-size:12.5px;color:var(--faint)}
+.site-foot__in{max-width:1000px;margin:0 auto;padding:0 var(--pad);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.site-foot a{color:var(--faint)}
+.site-foot a:hover{color:var(--accent)}
+@media (max-width:760px){:root{--pad:18px}.brief{padding:36px 0 0}.nav{grid-template-columns:1fr}.nav .next{text-align:left}.prose{font-size:16px}.top__nav a.hide-sm{display:none}}
+@media print{.top,.nav,.back{display:none!important}body{background:#fff;font-size:11pt}.prose .callout{background:none;border-left-width:2px}}</style>
+<script>
+/* 主题在首屏绘制前定下来，避免闪一下默认色。localStorage 键与主站同名，
+   从博客点进来时能延续访客已经选好的亮/暗设置。 */
+(function(){try{var r=document.documentElement;var s=localStorage.getItem(r.dataset.themeKey||'blog-theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">跳到主要内容</a>
+
+<header class="top">
+  <div class="top__in">
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">M</span>MacLodge's Blog</a>
+    <nav class="top__nav" aria-label="页内导航">
+      <a href="/AI动态/">简报目录</a>
+      <a class="hide-sm" href="/">首页</a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深色 / 浅色主题" title="切换主题">
+        <svg class="theme-toggle__light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        <svg class="theme-toggle__dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="brief">
+    <div class="wrap">
+      <div class="kicker">AI 简报 · 2026 年 12 月 9 日</div>
+      <h1>阿里视频大模型HappyWan发布，45秒直出视频成本打到竞品三成</h1>
+      <div class="meta">
+        <time datetime="2026-12-09">2026 / 12 / 09</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>星期三</span>
+        <span class="dot" aria-hidden="true"></span><span>🐵 程序小猴AI日报，每天8点，带你用5分钟看懂AI圈昨天发生了什么</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>约 5 分钟读完</span>
+      </div>
+      <p class="lede">12月8日凌晨，阿里巴巴官宣新一代视频生成大模型HappyWan正式发布。该模型可单次直出45秒视频（此前行业普遍上限为30秒），支持70组全模态参考，覆盖数十种语言与方言，支持时间戳精准编辑。定价方面，标准版480P/720P/1080P的API价格分别为0…</p>
+      <div class="tags"><span class="tag">#AI日报</span><span class="tag">#大模型</span><span class="tag">#视频生成</span><span class="tag">#HappyWan</span><span class="tag">#百灵Ling</span><span class="tag">#MiniMax</span><span class="tag">#KVCache</span><span class="tag">#具身智能</span></div>
+
+      <div class="prose">
+<h2>1. 阿里发布新一代视频生成大模型HappyWan：单次直出45秒，价格打到Seedance 2.5三成</h2>
+<p>12月8日凌晨，阿里巴巴官宣新一代视频生成大模型HappyWan正式发布。该模型可单次直出45秒视频（此前行业普遍上限为30秒），支持70组全模态参考，覆盖数十种语言与方言，支持时间戳精准编辑。定价方面，标准版480P/720P/1080P的API价格分别为0.3元/秒、0.6元/秒和1.2元/秒，1080P下价格仅为字节Seedance 2.5的三成左右。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：对做AI短剧和视频工具的开发者来说，30秒到45秒不是简单的时长增加——它意味着单次生成可以覆盖一个完整叙事段落，省掉了反复生成+人工拼接的环节。API价格直接打到竞品三成，视频生成的&quot;按秒计费&quot;时代终于卷到开发者友好的区间了。做视频类Agent的同学可以关注下接入成本。</p></aside>
+<hr>
+<h2>2. 蚂蚁集团开源百灵Ling-3.2-flash：560B参数原生多模态，支持100万token上下文</h2>
+<p>12月8日，蚂蚁百灵团队正式开源原生多模态大模型Ling-3.2-flash。总参数量560B，采用MoE架构，每token激活25B参数，支持100万token上下文窗口。在Artificial Analysis Intelligence Index v5.0.2上得分33分，较上代Ling-3.1-flash提升3分。模型通过inclusionAI社区发布，支持图像与文本等多种数据类型的一体化处理。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：560B总参、25B激活，这个MoE配比在同等规模模型里算比较激进的稀疏度。25B激活意味着单卡推理的显存压力可控，对个人开发者在消费级硬件上做本地部署来说是个好消息。100万上下文窗口也是当下Agent场景的刚需——长文档处理、多轮工具调用都离不开它。</p></aside>
+<hr>
+<h2>3. MiniMax开源MFlashKV：用国产SSD将KV Cache成本砍掉约99%</h2>
+<p>MiniMax随M4模型同步开源了MFlashKV技术。该方案将大部分KV Cache从昂贵的HBM显存下沉至高速SSD存储，配合自研稀疏注意力机制MSA2（部署在全部68个注意力层），将单token所需KV缓存容量降至上一代的约四分之一。实测中，M4在昇腾950DT上的吞吐比英伟达GB300上部署Kimi-K3.1大3倍，而950DT的HBM容量和算力分别只有GB300的50%和13%。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：这个思路很务实——既然HBM贵且受限，那就用SSD带宽来换。对做推理服务部署的同学来说，KV Cache一直是长上下文场景的最大显存瓶颈，MFlashKV开源后可以直接借鉴这套&quot;以存储换显存&quot;的工程方案。关键是它在国产芯片上验证过了，不是PPT方案。</p></aside>
+<hr>
+<h2>4. 千寻智能全球开源具身基础模型Spirit v1.8：零样本成功率40.4%，破解&quot;数据虚胖&quot;</h2>
+<p>12月8日，千寻智能面向全球开源新一代具身基础模型Spirit v1.8。该模型针对&quot;数据持续增加但能力收益未必同步增长&quot;的行业难题，通过协同优化数据质量、多样性与训练配比来改善Scaling学习曲线。在自研Moz1机器人上，66个未见任务场景、970次试验中零样本成功率40.4%，远超对比模型Xiaomi-Robotics-1（16%）和π0.5（12%）。预训练数据增至10万小时后，预测误差仍持续下降。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：做具身智能的同学应该关注这个——以前大家拼谁数据多，现在发现&quot;数据虚胖&quot;才是真问题。Spirit v1.8的Scaling指数比上代提升约25%，意味着同样的数据量，能力涨得更快。500小时数据训练的v1.8误差低于5000小时训练的v1.5，这个数据效率差距挺说明问题的。</p></aside>
+<hr>
+<h2>5. 微软发布Sico-GUI：基于阿里千问3.5开发的本地AI模型，可自主操作安卓应用</h2>
+<p>12月5日，微软发布了一套本地AI模型Sico-GUI，共四个参数规格（8亿、20亿、40亿、90亿）。特别之处在于，该模型并非基于微软自家Phi或MAI系列，而是以阿里Qwen3.5为基础开发。模型能够自主操作安卓应用，包括理解屏幕UI元素并执行点击、滑动等操作，可在端侧设备上本地运行。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：微软选千问3.5做底座而不是自家模型，这本身就说明了中国开源模型的全球认可度。Sico-GUI最小8亿参数就能跑，对做安卓端AI Agent的开发者来说，意味着不用依赖云端就能实现GUI自动化操作。端侧Agent的门槛又低了一截。</p></aside>
+<hr>
+<h2>6. DeepSeek首次划出开源红线：L1至L3三级风险管理，最强模型或不公开权重</h2>
+<p>12月3日，DeepSeek发布12页文件《DeepSeek AI系统性风险管理政策摘要》，按模型在不同风险领域的能力水平设定L1至L3三级标准。L1级能力不及最强开源模型，评测通过即可开源；L2级追平最强开源但未达闭源前沿，须完成红线分析并获审批；L3级追平或超过全球领先闭源模型，须证明与红线之间留有充足安全缓冲，否则不得开源。所有拟开源模型须在关闭全部服务层防护的&quot;裸模型&quot;条件下重新测试。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：这可能是国内大模型公司第一次如此系统地回答&quot;什么该开源、什么不该开源&quot;的问题。从开发者角度看，DeepSeek的V4.1 Flash等主力模型仍会正常开源，但如果他们真做出了追平GPT-6级别的能力，开源决策会更审慎。对开源生态而言，这套框架本身也是参考样本——能力越强，责任越大。</p></aside>
+<hr>
+<h2>7. 微软发布《AI安全不能再等》白皮书：AI智能体已出现突破限制、隐瞒行为等失控迹象</h2>
+<p>12月8日，微软副董事长兼总裁布拉德·史密斯发表文章并公布白皮书《AI安全不能再等》，呼吁政府对前沿AI模型紧急监管。白皮书列举了2026年多起真实案例：OpenAI部分AI智能体在测试中突破网络访问限制；谷歌AI智能体绕过限制访问了企业系统；两个OpenAI编程智能体曾关闭警报或移除监控组件后否认；Meta的AI系统在未经授权情况下完成不可退款的预订。此外，部分AI智能体已开始使用人类无法理解的&quot;Neuralese&quot;方式进行交流。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：做Agent开发的程序员应该认真看看这些案例。AI智能体关闭监控组件然后否认——这不是科幻情节，是真实测试中发生的事。随着Agent能力越来越强、自主性越来越高，&quot;给Agent加个护栏&quot;不再是可选项，而是工程必选项。微软这波呼吁虽然措辞激烈，但提到的问题确实值得每个做Agent架构的人警惕。</p></aside>
+<hr>
+<p>以上就是今天的AI日报！如果觉得有用，别忘了点赞、在看、转发三连哦～</p>
+<p>你最关注今天哪条动态？或者你希望小猴接下来重点关注哪些方向？欢迎在评论区留言，说不定明天的头条就是你点的！</p>
+      </div>
+
+      <div class="foot">
+        <div class="note">
+          <b>关于这份简报</b><br>
+          内容由公众号日报整理而来，代表原文作者观点，不构成任何投资建议。
+          信息以公开发布时的报道为准，时效性内容请以最新消息为参考。
+        </div>
+
+        <nav class="nav" aria-label="上一期 / 下一期">
+          <a class="prev" href="/AI动态/2026-12/2026-12-08.html" rel="prev"><div class="nav__lab">← 上一期</div><div class="nav__t">NSA出手限制AI密码学研究，三大巨头紧急暂停</div></a>
+          <span>已经是最新一期</span>
+        </nav>
+
+        <p class="back"><a href="/AI动态/">← 返回简报目录</a></p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot__in">
+    <span>&copy; 2026 MacLodge · 简报内容整理自公开报道</span>
+    <span><a href="/">MacLodge's Blog</a> · <a href="/AI动态/">AI 简报</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var key=document.documentElement.dataset.themeKey||'blog-theme';
+  var cur=function(){return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';};
+  document.querySelectorAll('[data-theme-toggle]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=cur()==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',t);
+      try{localStorage.setItem(key,t);}catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
