@@ -1,13 +1,61 @@
 {
-  "generatedAt": "2026-12-09T08:00:50.273Z",
-  "total": 82,
-  "latest": "2026-12-09",
+  "generatedAt": "2026-12-11T08:03:03.451Z",
+  "total": 84,
+  "latest": "2026-12-11",
   "months": [
     {
       "key": "2026-12",
       "label": "2026 年 12 月",
-      "count": 9,
+      "count": 11,
       "items": [
+        {
+          "date": "2026-12-11",
+          "day": "11",
+          "title": "Meta推出\"读心术\"AI，Claude Duet全球开放主动干活",
+          "summary": "Meta FAIR团队正式公布\"大脑感知解码器\"（Brain Perception Decoder）。这项研究通过分析人们观看电影时的fMRI扫描数据，可以重建受试者所看到的画面、声音和语言内容。研究使用4名志愿者共约262.5小时的脑部扫描数据进行训练，模型…",
+          "tags": [
+            "AIDaily",
+            "人工智能日报",
+            "Claude_Duet",
+            "Meta_Brain_Perception_Decoder",
+            "Gemini_Transcribe",
+            "AlphaFold_Kinome",
+            "大模型评测",
+            "具身智能",
+            "AI编程",
+            "视频生成",
+            "开源模型",
+            "程序小猴AI日报"
+          ],
+          "url": "AI动态/2026-12/2026-12-11.html",
+          "minutes": 5
+        },
+        {
+          "date": "2026-12-10",
+          "day": "10",
+          "title": "Claude助数学家一夜攻克41年未解abc猜想，谷歌Nano Banana 3把PS塞进对话框",
+          "summary": "12月8日晚，Anthropic数学家Levent Alpoge在社交平台宣布，在借助Claude完成广义黎曼猜想证明仅数天后，他与一位匿名合作者\"深度重度使用Claude\"，一口气拿下包括数域一致abc猜想、有效Roth定理、有效Mordell定理、Vojt…",
+          "tags": [
+            "AI日报",
+            "人工智能",
+            "大模型",
+            "NanoBanana3",
+            "Claude",
+            "谷歌AI",
+            "OpenAI",
+            "具身智能",
+            "开源模型",
+            "信通院评测",
+            "SkyAudio",
+            "FastFlowLM",
+            "AI智能体",
+            "Kairos3.2",
+            "abc猜想",
+            "端侧推理"
+          ],
+          "url": "AI动态/2026-12/2026-12-10.html",
+          "minutes": 7
+        },
         {
           "date": "2026-12-09",
           "day": "09",

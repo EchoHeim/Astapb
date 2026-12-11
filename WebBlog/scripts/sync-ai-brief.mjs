@@ -383,13 +383,26 @@ function cleanTitle(raw) {
  * `^#tag(\s+#tag)*$` 要求每个空格分隔的 token 都以 `#` 开头，于是 `Duet` 让它整行失配：
  * 标签条变空、那一整行还漏进正文当段落渲染。所以这里改成「以 `#非空白` 开头 + 多数 token
  * 是标签」这种容错判据 —— 既能收下带空格的标签，也不会把 `## 小标题`、`# 大标题` 误认。
+ *
+ * 另外原稿从公众号编辑器粘出来时，行首那个 `#` 常被转义成 `\#`（12 月 11 日那份），
+ * 而 `\` 让 `^#` 判据整行失配：标签条变空、整行还漏进正文。所以判行前先把 `\#` 还原。
  */
+function unescapeTagLine(line) {
+  return String(line).replace(/\\#/g, '#');
+}
+
 function isTagLine(line) {
-  const s = String(line).trim();
+  const s = unescapeTagLine(line).trim();
   if (!/^#[^\s#]/.test(s)) return false;
   const tokens = s.split(/\s+/);
   const hashed = tokens.filter((t) => t.startsWith('#')).length;
   return hashed / tokens.length >= 0.6;
+}
+
+/** 公众号导出的落款 / AI 生成声明，属于尾声样板，不进读者页面 */
+function isTailBoilerplate(line) {
+  const s = String(line).trim().replace(/[。.\s]+$/, '');
+  return /^(内容由\s*AI\s*生成|文章由\s*AI\s*生成|本文由\s*AI\s*生成)$/.test(s);
 }
 
 /** 正文：从一级标题之后开始，去掉内部留档段落与结尾的话题标签行 */
@@ -400,11 +413,21 @@ function extractBody(lines, titleIndex) {
   const cut = body.findIndex((l) => /^##\s*本期未采用/.test(l.trim()));
   if (cut >= 0) body = body.slice(0, cut);
 
-  // 结尾的话题标签行 + 它上面的分隔线 + 空行
+  // 结尾的话题标签行 + 它上面的分隔线 + 空行。
+  // 12 月 11 日那份在标签行后面还跟了 `---` 和「内容由 AI 生成」（公众号导出的落款），
+  // 早先「只看最后一行」的判据一上来就被落款挡住，标签行整行漏进正文当段落渲染。
+  // 所以落款也算进可剥的尾声，循环能一路剥到正文最后一句话。
   while (body.length) {
     const last = body[body.length - 1].trim();
-    if (last === '' || last === '---' || last === '***' || isTagLine(last)) body.pop();
-    else break;
+    if (
+      last === '' ||
+      last === '---' ||
+      last === '***' ||
+      isTagLine(last) ||
+      isTailBoilerplate(last)
+    ) {
+      body.pop();
+    } else break;
   }
 
   body = body.filter((l) => !/^\s*<!--/.test(l));
@@ -492,7 +515,7 @@ function parseBrief(file) {
   // 按 `#` 切而不是按空白切：`#Claude Duet` 是一个标签，切成两个词就散了。
   const tags = [
     ...new Set(
-      tagSource
+      unescapeTagLine(tagSource)
         .split('#')
         .map((t) => t.replace(/\s+/g, ' ').trim())
         .filter((t) => t && t.length <= 30)
