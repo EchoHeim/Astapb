@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-key="blog-theme">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-6.3 Astra发布，首次原生理解音视频，还能自主干活24小时 · AI 简报</title>
+<meta name="description" content="北京时间12月12日凌晨，OpenAI正式发布旗舰模型GPT-6.3 Astra。新模型首次具备直接感知运动和声音的能力，可以像处理文本一样将声音作为Token处理，还能联合编码视频帧进行长视频分析。在编程测试Terminal-Bench 4.1中得分超过Ge…">
+<link rel="canonical" href="https://shilong.js.org/AI动态/2026-12/2026-12-12.html">
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GPT-6.3 Astra发布，首次原生理解音视频，还能自主干活24小时">
+<meta property="og:description" content="北京时间12月12日凌晨，OpenAI正式发布旗舰模型GPT-6.3 Astra。新模型首次具备直接感知运动和声音的能力，可以像处理文本一样将声音作为Token处理，还能联合编码视频帧进行长视频分析。在编程测试Terminal-Bench 4.1中得分超过Ge…">
+<meta property="og:url" content="https://shilong.js.org/AI动态/2026-12/2026-12-12.html">
+<meta name="author" content="MacLodge">
+<style>:root{--paper:#fbfaf6;--paper-2:#f4f2eb;--ink:#17150f;--ink-2:#3d382e;--sub:#7a7466;--faint:#a9a296;--rule:#e4e0d4;--rule-2:#cfc9b8;--accent:#b04a2f;--accent-ink:#8e3a23;--accent-soft:#f3e6e0;--code-bg:#f6f4ee;--bg-mark:#f7e9c8;--shadow:0 1px 0 rgba(23,21,15,.04),0 10px 30px -18px rgba(23,21,15,.28);--serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","Source Han Serif SC",STSong,SimSun,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Cascadia Mono","Courier New",monospace;--measure:40rem;--pad:28px;--nav-h:56px;color-scheme:light}
+[data-theme="dark"]{--paper:#131210;--paper-2:#1b1a15;--ink:#f0ede5;--ink-2:#cdc8bb;--sub:#948d7e;--faint:#6c6558;--rule:#2c2a21;--rule-2:#3e3b2f;--accent:#e28a61;--accent-ink:#f0a882;--accent-soft:#2b1f18;--code-bg:#1a1914;--bg-mark:#47391a;--shadow:0 1px 0 rgba(0,0,0,.3),0 10px 30px -18px rgba(0,0,0,.7);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-wrap:break-word}
+img{max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--accent-soft);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-top:3px solid var(--ink);border-bottom:1px solid var(--rule)}
+.top__in{max-width:1000px;margin:0 auto;padding:0 var(--pad);height:var(--nav-h);display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:16px;font-weight:600;white-space:nowrap}
+.brand__mark{width:24px;height:24px;flex:0 0 24px;border-radius:3px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:14px;font-weight:700;line-height:1}
+.brand:hover{color:var(--accent-ink)}
+.top__nav{display:flex;align-items:center;gap:6px;margin-left:auto}
+.top__nav a,.icon-btn{font-size:12.5px;letter-spacing:.11em;color:var(--sub);padding:7px 12px;border-radius:4px;transition:color .18s,background .18s;white-space:nowrap}
+.top__nav a:hover,.icon-btn:hover{color:var(--ink);background:var(--paper-2)}
+.icon-btn{width:34px;height:34px;padding:0;display:grid;place-items:center}
+.icon-btn svg{width:17px;height:17px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="dark"] .theme-toggle__light{display:none}
+.icon-btn .theme-toggle__dark{display:none}
+[data-theme="dark"] .theme-toggle__dark{display:block}
+main{display:block;min-height:60vh}
+.wrap{max-width:1000px;margin:0 auto;padding:0 var(--pad)}
+.brief{padding:52px 0 0}
+.kicker{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:16px}
+.brief h1{font-family:var(--serif);font-size:clamp(27px,3.9vw,41px);font-weight:600;line-height:1.28;letter-spacing:-.024em;margin:0 0 20px;max-width:22em;text-wrap:balance}
+.meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.meta .dot{width:3px;height:3px;flex:0 0 3px;border-radius:50%;background:var(--faint)}
+.lede{font-size:17px;line-height:1.8;color:var(--ink-2);max-width:var(--measure);margin:26px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0}
+.tag{font-size:11px;letter-spacing:.04em;color:var(--sub);border:1px solid var(--rule-2);border-radius:2px;padding:2px 8px}
+.prose{font-size:16.5px;line-height:1.85;color:var(--ink-2);max-width:var(--measure);padding:34px 0 0}
+.prose>*:first-child{margin-top:0}
+.prose>*+*{margin-top:1.15em}
+.prose h2,.prose h3,.prose h4{color:var(--ink);text-wrap:balance}
+.prose h2{font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.36;margin:2.3em 0 0;padding-top:1.1em;border-top:1px solid var(--rule)}
+.prose>h2:first-child{border-top:0;padding-top:0}
+.prose h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:1.9em 0 0}
+.prose h4{font-size:15.5px;font-weight:650;margin:1.7em 0 0}
+.prose p{margin:1.15em 0 0}
+.prose a{color:var(--accent-ink);border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);transition:border-color .18s,background .18s}
+.prose a:hover{border-bottom-color:var(--accent);background:var(--accent-soft)}
+.prose strong{color:var(--ink);font-weight:650}
+.prose ul,.prose ol{margin:1.1em 0 0;padding-left:1.5em}
+.prose li{margin:.42em 0}
+.prose li::marker{color:var(--accent);font-family:var(--serif)}
+.prose hr{margin:2.6em auto;width:56px;height:0;border-top:1px solid var(--rule-2);position:relative}
+.prose hr::after{content:"✳";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);color:var(--faint);font-size:11px;padding:0 8px}
+.prose blockquote{margin:1.6em 0 0;padding:2px 0 2px 20px;border-left:2px solid var(--accent);font-family:var(--serif);font-size:17px;line-height:1.72;color:var(--ink)}
+.prose blockquote p{margin:.5em 0 0}
+.prose blockquote p:first-child{margin-top:0}
+.prose code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);border:1px solid var(--rule);border-radius:3px;padding:2px 6px;color:var(--accent-ink);word-break:break-word}
+.prose pre{margin:1.6em 0 0;background:var(--code-bg);border:1px solid var(--rule);border-left:2px solid var(--accent);border-radius:4px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.75}
+.prose pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit;white-space:pre}
+.prose table{width:100%;border-collapse:collapse;margin:1.7em 0 0;font-size:14px;display:block;overflow-x:auto}
+.prose th{text-align:left;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--sub);font-weight:600;padding:0 14px 9px 0;border-bottom:2px solid var(--ink);white-space:nowrap}
+.prose td{padding:11px 14px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.prose img{display:block;margin:1.8em 0 0;border:1px solid var(--rule);border-radius:4px;background:var(--paper-2)}
+.prose .callout{margin:1.9em 0 0;padding:20px 22px;background:var(--paper-2);border-left:2px solid var(--accent);border-radius:0 4px 4px 0}
+.prose .callout>*:first-child{margin-top:0}
+.prose .callout p{margin:.85em 0 0;font-size:15.5px;line-height:1.82}
+.prose .callout strong{color:var(--accent-ink)}
+.foot{margin:52px 0 0;padding-top:24px;border-top:1px solid var(--rule)}
+.note{font-size:12.5px;color:var(--sub);line-height:1.75;background:var(--paper-2);border-radius:4px;padding:15px 17px}
+.note b{color:var(--ink);font-weight:600}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.nav a,.nav span{display:block;padding:16px 18px;border:1px solid var(--rule);border-radius:4px;transition:border-color .2s,background .2s,transform .2s}
+.nav a:hover{border-color:var(--rule-2);background:var(--paper-2);transform:translateY(-1px)}
+.nav span{color:var(--faint);font-size:12.5px;display:flex;align-items:center;justify-content:center;border-style:dashed}
+.nav__lab{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+.nav__t{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink);line-height:1.45}
+.nav .next{text-align:right}
+.back{margin:26px 0 0;font-size:13.5px}
+.back a{color:var(--sub)}
+.back a:hover{color:var(--accent)}
+.site-foot{border-top:1px solid var(--rule);margin-top:56px;padding:30px 0 44px;font-size:12.5px;color:var(--faint)}
+.site-foot__in{max-width:1000px;margin:0 auto;padding:0 var(--pad);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.site-foot a{color:var(--faint)}
+.site-foot a:hover{color:var(--accent)}
+@media (max-width:760px){:root{--pad:18px}.brief{padding:36px 0 0}.nav{grid-template-columns:1fr}.nav .next{text-align:left}.prose{font-size:16px}.top__nav a.hide-sm{display:none}}
+@media print{.top,.nav,.back{display:none!important}body{background:#fff;font-size:11pt}.prose .callout{background:none;border-left-width:2px}}</style>
+<script>
+/* 主题在首屏绘制前定下来，避免闪一下默认色。localStorage 键与主站同名，
+   从博客点进来时能延续访客已经选好的亮/暗设置。 */
+(function(){try{var r=document.documentElement;var s=localStorage.getItem(r.dataset.themeKey||'blog-theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">跳到主要内容</a>
+
+<header class="top">
+  <div class="top__in">
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">M</span>MacLodge's Blog</a>
+    <nav class="top__nav" aria-label="页内导航">
+      <a href="/AI动态/">简报目录</a>
+      <a class="hide-sm" href="/">首页</a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深色 / 浅色主题" title="切换主题">
+        <svg class="theme-toggle__light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        <svg class="theme-toggle__dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="brief">
+    <div class="wrap">
+      <div class="kicker">AI 简报 · 2026 年 12 月 12 日</div>
+      <h1>GPT-6.3 Astra发布，首次原生理解音视频，还能自主干活24小时</h1>
+      <div class="meta">
+        <time datetime="2026-12-12">2026 / 12 / 12</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>星期六</span>
+        <span class="dot" aria-hidden="true"></span><span>🐵 程序小猴AI日报，每天8点，带你用5分钟看懂AI圈昨天发生了什么</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>约 6 分钟读完</span>
+      </div>
+      <p class="lede">北京时间12月12日凌晨，OpenAI正式发布旗舰模型GPT-6.3 Astra。新模型首次具备直接感知运动和声音的能力，可以像处理文本一样将声音作为Token处理，还能联合编码视频帧进行长视频分析。在编程测试Terminal-Bench 4.1中得分超过Ge…</p>
+      <div class="tags"><span class="tag">#AI日报</span><span class="tag">#GPT6.3</span><span class="tag">#OpenAI</span><span class="tag">#ClaudeDuet</span><span class="tag">#Anthropic</span><span class="tag">#MiniMaxM4</span><span class="tag">#国产算力</span><span class="tag">#AlphaFoldKinome</span></div>
+
+      <div class="prose">
+<h2>1. OpenAI发布GPT-6.3 Astra：首个原生音视频理解的前沿模型</h2>
+<p>北京时间12月12日凌晨，OpenAI正式发布旗舰模型GPT-6.3 Astra。新模型首次具备直接感知运动和声音的能力，可以像处理文本一样将声音作为Token处理，还能联合编码视频帧进行长视频分析。在编程测试Terminal-Bench 4.1中得分超过Gemini 4 Neon和Claude Fable 5.2，每项任务成本仅为后者的十分之一（4.40美元 vs 49.98美元）。同时推出&quot;持续模式&quot;，模型可围绕同一目标自主工作数小时甚至超过一天。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：对开发者来说，三个点值得关注。一是原生音视频理解意味着多模态应用不再需要预处理管道，直接扔视频/音频进去就能分析；二是持续模式（Persistent Mode）让Agent真正能跑长任务——给24小时它能把数学题准确率从67.3%拉到78.5%，写芯片内核从60.8%涨到76.5%，这已经不是&quot;对话助手&quot;而是&quot;值班工程师&quot;了；三是API价格没变（输入$8/M tokens，输出$40/M tokens），但速度提升了25%，等于白嫖了一波性能。</p></aside>
+<h2>2. Anthropic Claude Duet全量上线：主动式AI智能体取消排队</h2>
+<p>12月10日，Anthropic宣布Claude Duet正式结束研究预览，面向全球150多个国家和地区开放，Pro/Max/Ultra/Team订阅用户可直接使用，无需排队。Duet以独立应用形态覆盖iOS、Android、Mac和网页端，默认搭载Opus 5.5模型，在云端拥有独立电脑和浏览器，即使用户关机也能继续工作。新版本常规审批请求减少约三分之一，接入超过15000个连接器与插件。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：这可能是目前最接近&quot;AI幕僚长&quot;的产品。它不是等你问才答，而是主动盯你的邮箱、日历、Slack，帮你把活捡起来干。技术上最值得开发者注意的是：Duet可以直接拉起Claude Code会话，也就是说你可以在手机上说一句话，它就在云端开一个编程项目通宵跑。不过安全边界要注意——接管浏览器时模型会暂停看屏，但交回控制权后未提交的内容它还是看得到，退出前记得清掉敏感输入框。</p></aside>
+<h2>3. MiniMax M4适配国产芯片，人民日报点赞：国产算力撑起中国AI下一程</h2>
+<p>MiniMax于12月3日发布的旗舰模型M4（2.74万亿参数、单Token激活660亿）持续引发关注。12月11日，人民日报发表评论文章《国产算力，撑起中国AI下一程》，重点提到M4在华为昇腾950DT上的推理部署：在昇腾950DT的HBM容量和算力分别只有英伟达GB300的50%和13%的条件下，M4单芯片解码吞吐达到1589 Token/秒，是同条件下GB300部署Kimi-K3.1的约3倍。核心技术是自研稀疏注意力机制MSA2和MFlashKV，将KV缓存需求压缩至上一代的四分之一。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：做Infra的同学应该仔细看看M4的技术路线。核心思路不是&quot;硬拼算力&quot;而是&quot;用架构换显存&quot;——MSA2让每个Token的KV缓存降到1/4，MFlashKV把冷数据从HBM搬到SSD，lookahead机制提前两层预取把IO延迟藏进计算里。这套组合拳让算力只有对手13%的国产芯片跑出了3倍吞吐。对于受限于高端GPU的团队，这是一个很好的参考：优化推理效率可能比堆卡更重要。</p></aside>
+<h2>4. DeepMind发布AlphaFold Kinome：从预测蛋白质结构到绘制细胞信号网络</h2>
+<p>12月10日，Google DeepMind推出基于AlphaFold 3的分子生物学模型AlphaFold Kinome，专门预测细胞内激酶如何调控蛋白质活动。在372种人类活性激酶的盲测中，模型将正确激酶排入中位第12位，远优于传统湿实验多肽筛选的第33位，候选清单缩小近三分之二。联合EMBL-EBI，已免费开放6个物种超1.5亿条激酶信号预测数据。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：如果说AlphaFold解决了&quot;蛋白质长什么样&quot;，AlphaFold Kinome就在回答&quot;蛋白质之间怎么通信&quot;。技术上最精彩的是它仅用人类和小鼠数据训练，却能零样本泛化到分化超10亿年的裂殖酵母（中位排第4位），并在活细胞实验中验证了全新调控靶点。对于做AI+Bio的开发者，这个跨物种迁移能力说明3D结构建模确实捕捉到了保守的生物物理特征，而非过拟合训练分布。</p></aside>
+<h2>5. Meta发布大脑感知解码器：用fMRI信号重建视频、声音和对话</h2>
+<p>12月11日，Meta AI团队公布&quot;大脑感知解码器&quot;（Brain Perception Decoder），利用4名志愿者观看约60小时电影时的fMRI数据训练模型，能够从最长30秒的脑部扫描信号中重建视频场景大意、声音和对话语义。模型在几乎所有评估指标上优于现有脑部解码模型，但距离真正的&quot;读心术&quot;仍有较大差距——它解码的是受试者正在感知的外部信息，而非私下的想法或记忆。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：虽然离实用还很远（需要大型磁共振设备+60小时个人数据校准），但技术路线很有意思。它不是直接把脑信号翻译成文字，而是先预测视频/音频/语言的特征表示，再调用预训练生成模型渲染内容。这个&quot;脑信号→特征空间→生成模型&quot;的两段式架构，和现在多模态大模型的思路是相通的。另外，跨被试迁移只用5%数据微调就能恢复到77%-90%的性能，说明大脑编码确实存在可共享的通用模式。</p></aside>
+<h2>6. 谷歌发布两款语音转录模型：Live 1和Transcribe 1</h2>
+<p>谷歌推出两款语音转录模型：Live 1负责实时通话转录，支持88种语言；Transcribe 1处理长音频，支持93种语言，一次可转录8小时录音并带词级时间戳。在Artificial Analysis榜单中，Transcribe 1批量转录词错误率降到2.2%，两款模型均支持自定义词表、词级时间戳和说话人区分同时开启。Live 1每小时约0.38美元，比上一代便宜约29%。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：做会议记录、字幕生成、语音客服的同学可以关注。8小时长音频一次转完+词级时间戳+说话人区分，基本覆盖了会议纪要的刚需场景。不过有个槽点：说话人区分功能仅限15分钟以内的录音，上一代反而支持到30分钟，属于开倒车。Pipecat、Agora（声网）、LiveKit等实时语音平台已经第一时间接入。</p></aside>
+<h2>7. 具身智能&quot;GPT时刻&quot;大讨论：2027还是2028？</h2>
+<p>12月10日杭州国际人工智能开放创新会议上，宇树科技创始人王兴兴表示具身智能的&quot;GPT时刻&quot;大概率明年到来（2027年），而银河通用创始人王鹤给出的判断是2028年。同期，智元精灵G2机器人在领益智造产线从开箱到并线仅用一周，部署模式从厂商驻场转向用户自主实施；银河通用工业机器人累计全自主作业时长达到100万小时，落地500个工业场景。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：判断时间不重要，看趋势才重要。智元那个案例很有意思——机器人部署从&quot;厂商驻场开发&quot;变成了&quot;用户自主实施&quot;，说明部署门槛在快速下降。当开箱到上线只需要一周的时候，规模化就不远了。大晓机器人同期开源了开悟世界模型，模型侧的供给密度也在上升。做机器人开发的团队，现在可能是入场的好时机。</p></aside>
+<hr>
+<p>📌 <strong>今日互动</strong>：GPT-6.3 Astra的&quot;持续模式&quot;让AI能自主工作24小时，Claude Duet让AI全天帮你盯邮件和日程——你觉得&quot;AI自主工作&quot;的边界在哪里？哪些任务你敢完全放手让AI跑，哪些必须亲自盯着？欢迎留言聊聊。</p>
+<p>👇 <strong>觉得有用？转发给你那个还在手动搬砖的同事吧。</strong> 关注「程序小猴」，每天5分钟，跟上AI圈的节奏。</p>
+      </div>
+
+      <div class="foot">
+        <div class="note">
+          <b>关于这份简报</b><br>
+          内容由公众号日报整理而来，代表原文作者观点，不构成任何投资建议。
+          信息以公开发布时的报道为准，时效性内容请以最新消息为参考。
+        </div>
+
+        <nav class="nav" aria-label="上一期 / 下一期">
+          <a class="prev" href="/AI动态/2026-12/2026-12-11.html" rel="prev"><div class="nav__lab">← 上一期</div><div class="nav__t">Meta推出&quot;读心术&quot;AI，Claude Duet全球开放主动干活</div></a>
+          <a class="next" href="/AI动态/2026-12/2026-12-13.html" rel="next"><div class="nav__lab">下一期 →</div><div class="nav__t">GPT-6.3 Astra落地，成本打到Claude的十分之一，AI开始&quot;听声辨位&quot;</div></a>
+        </nav>
+
+        <p class="back"><a href="/AI动态/">← 返回简报目录</a></p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot__in">
+    <span>&copy; 2026 MacLodge · 简报内容整理自公开报道</span>
+    <span><a href="/">MacLodge's Blog</a> · <a href="/AI动态/">AI 简报</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var key=document.documentElement.dataset.themeKey||'blog-theme';
+  var cur=function(){return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';};
+  document.querySelectorAll('[data-theme-toggle]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=cur()==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',t);
+      try{localStorage.setItem(key,t);}catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>

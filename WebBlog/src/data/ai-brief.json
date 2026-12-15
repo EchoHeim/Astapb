@@ -1,13 +1,82 @@
 {
-  "generatedAt": "2026-12-11T08:03:03.451Z",
-  "total": 84,
-  "latest": "2026-12-11",
+  "generatedAt": "2026-12-15T08:02:14.764Z",
+  "total": 87,
+  "latest": "2026-12-14",
   "months": [
     {
       "key": "2026-12",
       "label": "2026 年 12 月",
-      "count": 11,
+      "count": 14,
       "items": [
+        {
+          "date": "2026-12-14",
+          "day": "14",
+          "title": "OpenAI发布GPT-6.3 Astra，首次原生理解音视频，持久模式可连续工作24小时",
+          "summary": "OpenAI 在成立11周年之际发布了新一代旗舰模型 GPT-6.3 Astra，距离上一代 GPT-6.2 Astra 仅24天。新模型在 Terminal-Bench 4.1 智能体编程基准上拿到 67.3%，超过 Claude Fable 5.2（65.…",
+          "tags": [
+            "AIDaily",
+            "GPT6.3Astra",
+            "StreamDLM",
+            "PaddleOCR",
+            "OpenAI",
+            "流式视频理解",
+            "文档解析",
+            "智能体",
+            "DeepSeek",
+            "开源模型",
+            "AI安全",
+            "持久推理",
+            "程序员日报",
+            "程序小猴"
+          ],
+          "url": "AI动态/2026-12/2026-12-14.html",
+          "minutes": 6
+        },
+        {
+          "date": "2026-12-13",
+          "day": "13",
+          "title": "GPT-6.3 Astra落地，成本打到Claude的十分之一，AI开始\"听声辨位\"",
+          "summary": "OpenAI正式发布新一代旗舰模型GPT-6.3 Astra。该模型在Terminal-Bench 4.1基准测试上得分超过Gemini 4 Neon和Claude Fable 5.2，单项任务成本仅为Fable的十分之一（$4.40对$49.98）。最实质的…",
+          "tags": [
+            "AI日报",
+            "GPT6.3",
+            "OpenAI",
+            "大模型开源",
+            "商汤数字人",
+            "MiniMaxM4",
+            "华为昇腾",
+            "国产算力",
+            "AI智能眼镜",
+            "程序小猴"
+          ],
+          "url": "AI动态/2026-12/2026-12-13.html",
+          "minutes": 5
+        },
+        {
+          "date": "2026-12-12",
+          "day": "12",
+          "title": "GPT-6.3 Astra发布，首次原生理解音视频，还能自主干活24小时",
+          "summary": "北京时间12月12日凌晨，OpenAI正式发布旗舰模型GPT-6.3 Astra。新模型首次具备直接感知运动和声音的能力，可以像处理文本一样将声音作为Token处理，还能联合编码视频帧进行长视频分析。在编程测试Terminal-Bench 4.1中得分超过Ge…",
+          "tags": [
+            "AI日报",
+            "GPT6.3",
+            "OpenAI",
+            "ClaudeDuet",
+            "Anthropic",
+            "MiniMaxM4",
+            "国产算力",
+            "AlphaFoldKinome",
+            "DeepMind",
+            "Meta脑科学",
+            "大模型",
+            "智能体",
+            "具身智能",
+            "开发者",
+            "AI技术突破"
+          ],
+          "url": "AI动态/2026-12/2026-12-12.html",
+          "minutes": 6
+        },
         {
           "date": "2026-12-11",
           "day": "11",
