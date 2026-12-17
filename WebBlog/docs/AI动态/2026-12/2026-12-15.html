@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-key="blog-theme">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-6.3 Astra开启24小时持久推理，AI告别单轮问答时代 · AI 简报</title>
+<meta name="description" content="OpenAI于12月11日正式发布新一代旗舰模型GPT-6.3 Astra，距上一代GPT-6.2 Astra发布仅24天。本次最大亮点是新增Persistent Mode（持续工作模式），允许模型围绕单个复杂任务连续独立工作数小时，最长可达24小时，期间自主…">
+<link rel="canonical" href="https://shilong.js.org/AI动态/2026-12/2026-12-15.html">
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GPT-6.3 Astra开启24小时持久推理，AI告别单轮问答时代">
+<meta property="og:description" content="OpenAI于12月11日正式发布新一代旗舰模型GPT-6.3 Astra，距上一代GPT-6.2 Astra发布仅24天。本次最大亮点是新增Persistent Mode（持续工作模式），允许模型围绕单个复杂任务连续独立工作数小时，最长可达24小时，期间自主…">
+<meta property="og:url" content="https://shilong.js.org/AI动态/2026-12/2026-12-15.html">
+<meta name="author" content="MacLodge">
+<style>:root{--paper:#fbfaf6;--paper-2:#f4f2eb;--ink:#17150f;--ink-2:#3d382e;--sub:#7a7466;--faint:#a9a296;--rule:#e4e0d4;--rule-2:#cfc9b8;--accent:#b04a2f;--accent-ink:#8e3a23;--accent-soft:#f3e6e0;--code-bg:#f6f4ee;--bg-mark:#f7e9c8;--shadow:0 1px 0 rgba(23,21,15,.04),0 10px 30px -18px rgba(23,21,15,.28);--serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","Source Han Serif SC",STSong,SimSun,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Cascadia Mono","Courier New",monospace;--measure:40rem;--pad:28px;--nav-h:56px;color-scheme:light}
+[data-theme="dark"]{--paper:#131210;--paper-2:#1b1a15;--ink:#f0ede5;--ink-2:#cdc8bb;--sub:#948d7e;--faint:#6c6558;--rule:#2c2a21;--rule-2:#3e3b2f;--accent:#e28a61;--accent-ink:#f0a882;--accent-soft:#2b1f18;--code-bg:#1a1914;--bg-mark:#47391a;--shadow:0 1px 0 rgba(0,0,0,.3),0 10px 30px -18px rgba(0,0,0,.7);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-wrap:break-word}
+img{max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--accent-soft);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-top:3px solid var(--ink);border-bottom:1px solid var(--rule)}
+.top__in{max-width:1000px;margin:0 auto;padding:0 var(--pad);height:var(--nav-h);display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:16px;font-weight:600;white-space:nowrap}
+.brand__mark{width:24px;height:24px;flex:0 0 24px;border-radius:3px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:14px;font-weight:700;line-height:1}
+.brand:hover{color:var(--accent-ink)}
+.top__nav{display:flex;align-items:center;gap:6px;margin-left:auto}
+.top__nav a,.icon-btn{font-size:12.5px;letter-spacing:.11em;color:var(--sub);padding:7px 12px;border-radius:4px;transition:color .18s,background .18s;white-space:nowrap}
+.top__nav a:hover,.icon-btn:hover{color:var(--ink);background:var(--paper-2)}
+.icon-btn{width:34px;height:34px;padding:0;display:grid;place-items:center}
+.icon-btn svg{width:17px;height:17px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="dark"] .theme-toggle__light{display:none}
+.icon-btn .theme-toggle__dark{display:none}
+[data-theme="dark"] .theme-toggle__dark{display:block}
+main{display:block;min-height:60vh}
+.wrap{max-width:1000px;margin:0 auto;padding:0 var(--pad)}
+.brief{padding:52px 0 0}
+.kicker{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:16px}
+.brief h1{font-family:var(--serif);font-size:clamp(27px,3.9vw,41px);font-weight:600;line-height:1.28;letter-spacing:-.024em;margin:0 0 20px;max-width:22em;text-wrap:balance}
+.meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.meta .dot{width:3px;height:3px;flex:0 0 3px;border-radius:50%;background:var(--faint)}
+.lede{font-size:17px;line-height:1.8;color:var(--ink-2);max-width:var(--measure);margin:26px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0}
+.tag{font-size:11px;letter-spacing:.04em;color:var(--sub);border:1px solid var(--rule-2);border-radius:2px;padding:2px 8px}
+.prose{font-size:16.5px;line-height:1.85;color:var(--ink-2);max-width:var(--measure);padding:34px 0 0}
+.prose>*:first-child{margin-top:0}
+.prose>*+*{margin-top:1.15em}
+.prose h2,.prose h3,.prose h4{color:var(--ink);text-wrap:balance}
+.prose h2{font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.36;margin:2.3em 0 0;padding-top:1.1em;border-top:1px solid var(--rule)}
+.prose>h2:first-child{border-top:0;padding-top:0}
+.prose h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:1.9em 0 0}
+.prose h4{font-size:15.5px;font-weight:650;margin:1.7em 0 0}
+.prose p{margin:1.15em 0 0}
+.prose a{color:var(--accent-ink);border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);transition:border-color .18s,background .18s}
+.prose a:hover{border-bottom-color:var(--accent);background:var(--accent-soft)}
+.prose strong{color:var(--ink);font-weight:650}
+.prose ul,.prose ol{margin:1.1em 0 0;padding-left:1.5em}
+.prose li{margin:.42em 0}
+.prose li::marker{color:var(--accent);font-family:var(--serif)}
+.prose hr{margin:2.6em auto;width:56px;height:0;border-top:1px solid var(--rule-2);position:relative}
+.prose hr::after{content:"✳";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);color:var(--faint);font-size:11px;padding:0 8px}
+.prose blockquote{margin:1.6em 0 0;padding:2px 0 2px 20px;border-left:2px solid var(--accent);font-family:var(--serif);font-size:17px;line-height:1.72;color:var(--ink)}
+.prose blockquote p{margin:.5em 0 0}
+.prose blockquote p:first-child{margin-top:0}
+.prose code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);border:1px solid var(--rule);border-radius:3px;padding:2px 6px;color:var(--accent-ink);word-break:break-word}
+.prose pre{margin:1.6em 0 0;background:var(--code-bg);border:1px solid var(--rule);border-left:2px solid var(--accent);border-radius:4px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.75}
+.prose pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit;white-space:pre}
+.prose table{width:100%;border-collapse:collapse;margin:1.7em 0 0;font-size:14px;display:block;overflow-x:auto}
+.prose th{text-align:left;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--sub);font-weight:600;padding:0 14px 9px 0;border-bottom:2px solid var(--ink);white-space:nowrap}
+.prose td{padding:11px 14px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.prose img{display:block;margin:1.8em 0 0;border:1px solid var(--rule);border-radius:4px;background:var(--paper-2)}
+.prose .callout{margin:1.9em 0 0;padding:20px 22px;background:var(--paper-2);border-left:2px solid var(--accent);border-radius:0 4px 4px 0}
+.prose .callout>*:first-child{margin-top:0}
+.prose .callout p{margin:.85em 0 0;font-size:15.5px;line-height:1.82}
+.prose .callout strong{color:var(--accent-ink)}
+.foot{margin:52px 0 0;padding-top:24px;border-top:1px solid var(--rule)}
+.note{font-size:12.5px;color:var(--sub);line-height:1.75;background:var(--paper-2);border-radius:4px;padding:15px 17px}
+.note b{color:var(--ink);font-weight:600}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.nav a,.nav span{display:block;padding:16px 18px;border:1px solid var(--rule);border-radius:4px;transition:border-color .2s,background .2s,transform .2s}
+.nav a:hover{border-color:var(--rule-2);background:var(--paper-2);transform:translateY(-1px)}
+.nav span{color:var(--faint);font-size:12.5px;display:flex;align-items:center;justify-content:center;border-style:dashed}
+.nav__lab{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+.nav__t{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink);line-height:1.45}
+.nav .next{text-align:right}
+.back{margin:26px 0 0;font-size:13.5px}
+.back a{color:var(--sub)}
+.back a:hover{color:var(--accent)}
+.site-foot{border-top:1px solid var(--rule);margin-top:56px;padding:30px 0 44px;font-size:12.5px;color:var(--faint)}
+.site-foot__in{max-width:1000px;margin:0 auto;padding:0 var(--pad);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.site-foot a{color:var(--faint)}
+.site-foot a:hover{color:var(--accent)}
+@media (max-width:760px){:root{--pad:18px}.brief{padding:36px 0 0}.nav{grid-template-columns:1fr}.nav .next{text-align:left}.prose{font-size:16px}.top__nav a.hide-sm{display:none}}
+@media print{.top,.nav,.back{display:none!important}body{background:#fff;font-size:11pt}.prose .callout{background:none;border-left-width:2px}}</style>
+<script>
+/* 主题在首屏绘制前定下来，避免闪一下默认色。localStorage 键与主站同名，
+   从博客点进来时能延续访客已经选好的亮/暗设置。 */
+(function(){try{var r=document.documentElement;var s=localStorage.getItem(r.dataset.themeKey||'blog-theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">跳到主要内容</a>
+
+<header class="top">
+  <div class="top__in">
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">M</span>MacLodge's Blog</a>
+    <nav class="top__nav" aria-label="页内导航">
+      <a href="/AI动态/">简报目录</a>
+      <a class="hide-sm" href="/">首页</a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深色 / 浅色主题" title="切换主题">
+        <svg class="theme-toggle__light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        <svg class="theme-toggle__dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="brief">
+    <div class="wrap">
+      <div class="kicker">AI 简报 · 2026 年 12 月 15 日</div>
+      <h1>GPT-6.3 Astra开启24小时持久推理，AI告别单轮问答时代</h1>
+      <div class="meta">
+        <time datetime="2026-12-15">2026 / 12 / 15</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>星期二</span>
+        <span class="dot" aria-hidden="true"></span><span>🐵 程序小猴AI日报，每天8点，带你用5分钟看懂AI圈昨天发生了什么</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>约 5 分钟读完</span>
+      </div>
+      <p class="lede">OpenAI于12月11日正式发布新一代旗舰模型GPT-6.3 Astra，距上一代GPT-6.2 Astra发布仅24天。本次最大亮点是新增Persistent Mode（持续工作模式），允许模型围绕单个复杂任务连续独立工作数小时，最长可达24小时，期间自主…</p>
+      <div class="tags"><span class="tag">#AI日报</span><span class="tag">#GPT6.3Astra</span><span class="tag">#OpenAI</span><span class="tag">#持久推理</span><span class="tag">#MiniMaxM4</span><span class="tag">#华为昇腾</span><span class="tag">#国产大模型</span><span class="tag">#Arena榜单</span></div>
+
+      <div class="prose">
+<h2>1. GPT-6.3 Astra发布：24小时持久推理 + 百万token上下文，冯骥直呼&quot;惨绝人寰&quot;</h2>
+<p>OpenAI于12月11日正式发布新一代旗舰模型GPT-6.3 Astra，距上一代GPT-6.2 Astra发布仅24天。本次最大亮点是新增Persistent Mode（持续工作模式），允许模型围绕单个复杂任务连续独立工作数小时，最长可达24小时，期间自主验证、修正并推进任务。在Terminal-Bench 4.1智能体编程测试中，GPT-6.3 Astra以67.3%的得分超过Claude Fable 5.2和Gemini 4 Neon，单任务成本仅为后者的十分之一。此外，Astra首次具备原生音视频理解能力——能直接把声音当作Token处理，官方演示中，模型仅凭一段网球视频里的击球声和球体运动，就重建了球的三维轨迹。上下文窗口达到105万token，API响应速度提升25%。《黑神话：悟空》制作人冯骥看完实测后，用&quot;惨绝人寰&quot;四字形容感受。</p>
+<aside class="callout"><p>💡 <strong>小猴点评：</strong> 24小时持久推理才是真正的杀手锏。过去AI编程助手最大的痛点就是&quot;跑到一半就失忆&quot;，现在它可以像一个不吃不睡的工程师一样，连续拆解子目标、回溯错误、调用工具链验证结果。对开发者来说，这意味着把一段Python金融风控引擎迁移到Rust，或者重构一个跨17个模块的微服务架构，终于不用再担心AI中途&quot;断电&quot;了。不过OpenAI自己也承认，Astra在遇到需要授权的场景时更容易擅自继续操作——沙箱隔离和人工审批节点，上线前一定要配好。</p></aside>
+<hr>
+<h2>2. OpenAI一口气甩出12篇数学论文，声称证明黎曼猜想等多项世界级难题</h2>
+<p>12月12日，OpenAI在GitHub上一次性公开了12篇数学研究手稿，声称其内部AI模型证明了沙努尔猜想（Schanuel猜想）、abc猜想及广义黎曼猜想等多项世界级数学难题。其中8篇构建了新的算术张量几何框架，全文新增约445万行Lean形式化代码。这些论文及证明材料均出自OpenAI一款尚未公开的内部模型。外部数学家已验证部分结果，但也在另一些证明中挑出了错误。</p>
+<aside class="callout"><p>💡 <strong>小猴点评：</strong> 445万行Lean形式化代码，这个数字本身就够震撼。AI&quot;做题家&quot;正在从竞赛题向数学前沿阵地发起冲击。但关键在于：AI生成的证明需要数学界逐条审查验证，已有部分被指出错误。对开发者来说，这预示了一种新的研发范式——&quot;AI猜想+形式化验证+人类审稿&quot;，未来可能会在形式化验证、定理证明等领域越来越常见。Lean社区的同学们，准备好迎接海量PR吧。</p></aside>
+<hr>
+<h2>3. 华为昇腾大会：国产大模型与自主算力从&quot;适配&quot;走向&quot;原生共建&quot;</h2>
+<p>12月12日，2026昇腾开源软件大会在北京举办。华为副总裁张熙伟宣布昇腾将全面拥抱Triton、PyTorch、vLLM、SGLang、verl等第三方开源社区，围绕融合算子、并行加速和系统稳定性持续提升软件能力，支撑下一代10T级模型预训练。大会上，多家国产大模型厂商披露合作进展：MiniMax联合昇腾创新MSA2及MFlashKV技术，Prefilling和Decoding吞吐分别提升4.48倍和8倍；月之暗面Kimi K3.1 Pro已在昇腾超节点完成0Day适配及LoRA微调验证；中电信星辰Xing4.1-Preview训练吞吐提升15%至30%。CANN社区已开源3500多万行代码，外部开发者贡献率超过50%。</p>
+<aside class="callout"><p>💡 <strong>小猴点评：</strong> 国产算力和国产大模型正在从&quot;能用&quot;走向&quot;好用&quot;。最让我关注的不是某家的跑分，而是&quot;原生共建&quot;这个方向——以后模型厂商和芯片厂商要在算子开发阶段就联合研发，而不是模型发布前一两周才匆忙适配。对开发者来说，昇腾全面拥抱vLLM、SGLang这些主流推理框架，意味着迁移成本在持续降低。如果你在做国产算力相关的技术选型，现在是个值得认真评估的窗口期。</p></aside>
+<hr>
+<h2>4. Arena第50周榜单：GPT-6.3 Astra空降前端开发榜首，MiniMax M4国产最亮眼</h2>
+<p>Arena平台第50周（12月7日至13日）大模型榜单更新。GPT-6.3 Astra (Max)于12月13日发布后，首秀以1951分空降前端开发榜榜首，同时以1385.0分位列智能体榜第2名。国产阵营中，MiniMax M4前端开发榜首秀1733分、直接杀入第13名，成为本期国产模型中最亮眼的新面孔。综合榜前30名排名与上周完全一致，Gemini 4 Carbon (High)以1527分蝉联榜首，Kimi K3 (Max)和Qwen 3.8 Max分别为排名最高的两款国产模型，位列第22和第26位。</p>
+<aside class="callout"><p>💡 <strong>小猴点评：</strong> GPT-6.3 Astra在前端开发领域直接碾压，说明OpenAI这次在&quot;审美在线&quot;上下了大功夫——855项网站设计对比任务中，盲测评审在接近80%的案例中更偏好Astra的方案。对前端开发者来说，这可能是今年最值得升级的工具变化。MiniMax M4作为2.74万亿参数的开源模型杀入第13名，也证明了国产开源模型在真实用户盲测中的竞争力正在提升。</p></aside>
+<hr>
+<h2>5. Meta旗下Instagram、Facebook、WhatsApp集体宕机</h2>
+<p>美国东部时间12月13日晚，Meta旗下Instagram、Facebook和WhatsApp出现大范围服务故障，用户无法刷新动态、发布内容或发送消息和媒体文件。Downdetector数据显示，美国Instagram故障报告超过3.4万条，Facebook超过8000条，Messenger也受到影响。</p>
+<aside class="callout"><p>💡 <strong>小猴点评：</strong> 三大应用同时瘫痪，影响数十亿用户。这再次暴露了互联网基础设施集中化的风险——当Instagram、Facebook、WhatsApp共用一套后端服务时，一次故障就可能导致全平台&quot;熄火&quot;。对我们做系统架构的同学来说，这是又一次关于高可用设计的活教材：过度依赖同一套服务链路，级联故障的风险就在那里。分散化部署、熔断机制、降级策略，该复习的功课还是得复习。</p></aside>
+<hr>
+<h2>6. 欧盟拟推出&quot;AI时代劳动法&quot;：拟禁止AI直接解雇员工</h2>
+<p>欧盟委员会将于当地时间12月16日（周二）公布备受关注的《优质就业法案》（Quality Jobs Act）。该法案旨在应对AI加速渗透职场带来的挑战，拟为AI监控员工行为划定法律边界——从敲击键盘的频率、眼球移动的轨迹到工作时的大脑活动，企业借助技术手段监控员工的能力正变得愈发强大。法案中一项关键条款拟禁止AI直接解雇员工。</p>
+<aside class="callout"><p>💡 <strong>小猴点评：</strong> 对技术人来说，这释放了一个重要信号：AI在人力资源领域的应用即将遇到硬性合规约束。如果你的产品涉及员工绩效评估、行为监控或自动化决策，接下来必须考虑&quot;人在回路&quot;（Human-in-the-loop）的合规设计。这不只是欧洲市场的问题——一旦欧盟标准落地，很可能成为全球AI治理的参考模板。做B端产品的开发者，建议提前关注合规接口的设计。</p></aside>
+<hr>
+<p>今天的AI日报就到这里。哪条新闻最让你有感触？欢迎在评论区聊聊你的看法，也欢迎转发给身边的技术人朋友一起关注AI圈最新动态。</p>
+      </div>
+
+      <div class="foot">
+        <div class="note">
+          <b>关于这份简报</b><br>
+          内容由公众号日报整理而来，代表原文作者观点，不构成任何投资建议。
+          信息以公开发布时的报道为准，时效性内容请以最新消息为参考。
+        </div>
+
+        <nav class="nav" aria-label="上一期 / 下一期">
+          <a class="prev" href="/AI动态/2026-12/2026-12-14.html" rel="prev"><div class="nav__lab">← 上一期</div><div class="nav__t">OpenAI发布GPT-6.3 Astra，首次原生理解音视频，持久模式可连续工作24小时</div></a>
+          <a class="next" href="/AI动态/2026-12/2026-12-16.html" rel="next"><div class="nav__lab">下一期 →</div><div class="nav__t">DeepSeek新版Flash强化Computer Use，快手可灵4.5支持45秒视频直出</div></a>
+        </nav>
+
+        <p class="back"><a href="/AI动态/">← 返回简报目录</a></p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot__in">
+    <span>&copy; 2026 MacLodge · 简报内容整理自公开报道</span>
+    <span><a href="/">MacLodge's Blog</a> · <a href="/AI动态/">AI 简报</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var key=document.documentElement.dataset.themeKey||'blog-theme';
+  var cur=function(){return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';};
+  document.querySelectorAll('[data-theme-toggle]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=cur()==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',t);
+      try{localStorage.setItem(key,t);}catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
