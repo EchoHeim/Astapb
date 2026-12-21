@@ -1,13 +1,33 @@
 {
-  "generatedAt": "2026-12-20T08:01:20.680Z",
-  "total": 92,
-  "latest": "2026-12-19",
+  "generatedAt": "2026-12-21T08:02:37.288Z",
+  "total": 93,
+  "latest": "2026-12-20",
   "months": [
     {
       "key": "2026-12",
       "label": "2026 年 12 月",
-      "count": 19,
+      "count": 20,
       "items": [
+        {
+          "date": "2026-12-20",
+          "day": "20",
+          "title": "Google 发布 Gemini Helium，输出 token 直降 40% 智能不打折",
+          "summary": "Google 正式发布 Gemini Helium，接替仅上线 36 天的 Gemini 4 Hydrogen，成为 Gemini App 新一代默认模型。Helium 主打高并发工作流与并行子智能体场景，支持 100 万 token 上下文窗口。在默认思考档…",
+          "tags": [
+            "AIDailyReport",
+            "GeminiHelium",
+            "MetaGlimmer15",
+            "GPTLive12",
+            "Mistral5",
+            "Qwen4Max",
+            "人形机器人",
+            "AlphaProofCode",
+            "开源大模型",
+            "具身智能"
+          ],
+          "url": "AI动态/2026-12/2026-12-20.html",
+          "minutes": 6
+        },
         {
           "date": "2026-12-19",
           "day": "19",
