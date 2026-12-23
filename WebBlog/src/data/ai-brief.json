@@ -1,13 +1,81 @@
 {
-  "generatedAt": "2026-12-21T08:02:37.288Z",
-  "total": 93,
-  "latest": "2026-12-20",
+  "generatedAt": "2026-12-23T08:06:07.271Z",
+  "total": 96,
+  "latest": "2026-12-23",
   "months": [
     {
       "key": "2026-12",
       "label": "2026 年 12 月",
-      "count": 20,
+      "count": 23,
       "items": [
+        {
+          "date": "2026-12-23",
+          "day": "23",
+          "title": "OpenAI发布GPT-Ada与Anthropic Claude 5.6同日交锋",
+          "summary": "OpenAI于12月21日正式推出全新合作计划\"Voyager\"，并发布该计划的首款模型GPT-Ada。这款以数学家Ada Lovelace命名的模型，目前采取邀请制仅向部分企业和科研机构开放。GPT-Ada在复杂软件工程测试（Mirrorcode）中拿到91…",
+          "tags": [
+            "AI日报",
+            "GPT-Ada",
+            "Claude5.6",
+            "OpenAI",
+            "Anthropic",
+            "DeepSeek",
+            "大模型",
+            "具身智能",
+            "网络安全",
+            "递归自我改进",
+            "程序小猴AI日报"
+          ],
+          "url": "AI动态/2026-12/2026-12-23.html",
+          "minutes": 6
+        },
+        {
+          "date": "2026-12-22",
+          "day": "22",
+          "title": "OpenAI用AI攻克千禧年数学难题，紫东太初开源具身大模型参数减半性能反超",
+          "summary": "OpenAI利用人工智能在数论领域取得重大突破，成功证明了伯奇—斯温纳顿-戴尔猜想（Birch and Swinnerton-Dyer猜想），这是克雷数学研究所设立的七项百万美元奖金难题之一。该成果基于全新的数学工具，可能为数论研究开辟全新方向。麻省理工学院数…",
+          "tags": [
+            "AIDailyReport",
+            "OpenAI",
+            "DeepSeek",
+            "开源大模型",
+            "具身智能",
+            "紫东太初",
+            "GPT-Ada",
+            "AI安全",
+            "后量子加密",
+            "Voyager计划",
+            "BSD猜想",
+            "程序小猴"
+          ],
+          "url": "AI动态/2026-12/2026-12-22.html",
+          "minutes": 5
+        },
+        {
+          "date": "2026-12-21",
+          "day": "21",
+          "title": "Anthropic\"封禁外部AI研究\"惹众怒，开源社区连夜发明\"去Claude协议\"反击",
+          "summary": "Anthropic联合创始人Sam McCandlish周五晚宣布，从下一代Claude Opus模型开始，将禁止外部用户使用Claude开展大语言模型预训练研究——涵盖预训练数据、分词器、模型架构、优化器和扩展五大方向。但最致命的一刀是：Anthropic内…",
+          "tags": [
+            "AI日报",
+            "Anthropic",
+            "Claude",
+            "开源协议",
+            "OpenAI",
+            "DeepSeek",
+            "Kimi",
+            "GPT6",
+            "Science年度突破",
+            "苹果Siri",
+            "端侧AI",
+            "华为盘古",
+            "GeminiHelium",
+            "程序员",
+            "AI技术"
+          ],
+          "url": "AI动态/2026-12/2026-12-21.html",
+          "minutes": 5
+        },
         {
           "date": "2026-12-20",
           "day": "20",

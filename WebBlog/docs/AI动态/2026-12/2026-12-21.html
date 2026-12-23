@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-key="blog-theme">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropic&quot;封禁外部AI研究&quot;惹众怒，开源社区连夜发明&quot;去Claude协议&quot;反击 · AI 简报</title>
+<meta name="description" content="Anthropic联合创始人Sam McCandlish周五晚宣布，从下一代Claude Opus模型开始，将禁止外部用户使用Claude开展大语言模型预训练研究——涵盖预训练数据、分词器、模型架构、优化器和扩展五大方向。但最致命的一刀是：Anthropic内…">
+<link rel="canonical" href="https://shilong.js.org/AI动态/2026-12/2026-12-21.html">
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Anthropic&quot;封禁外部AI研究&quot;惹众怒，开源社区连夜发明&quot;去Claude协议&quot;反击">
+<meta property="og:description" content="Anthropic联合创始人Sam McCandlish周五晚宣布，从下一代Claude Opus模型开始，将禁止外部用户使用Claude开展大语言模型预训练研究——涵盖预训练数据、分词器、模型架构、优化器和扩展五大方向。但最致命的一刀是：Anthropic内…">
+<meta property="og:url" content="https://shilong.js.org/AI动态/2026-12/2026-12-21.html">
+<meta name="author" content="MacLodge">
+<style>:root{--paper:#fbfaf6;--paper-2:#f4f2eb;--ink:#17150f;--ink-2:#3d382e;--sub:#7a7466;--faint:#a9a296;--rule:#e4e0d4;--rule-2:#cfc9b8;--accent:#b04a2f;--accent-ink:#8e3a23;--accent-soft:#f3e6e0;--code-bg:#f6f4ee;--bg-mark:#f7e9c8;--shadow:0 1px 0 rgba(23,21,15,.04),0 10px 30px -18px rgba(23,21,15,.28);--serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","Source Han Serif SC",STSong,SimSun,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Cascadia Mono","Courier New",monospace;--measure:40rem;--pad:28px;--nav-h:56px;color-scheme:light}
+[data-theme="dark"]{--paper:#131210;--paper-2:#1b1a15;--ink:#f0ede5;--ink-2:#cdc8bb;--sub:#948d7e;--faint:#6c6558;--rule:#2c2a21;--rule-2:#3e3b2f;--accent:#e28a61;--accent-ink:#f0a882;--accent-soft:#2b1f18;--code-bg:#1a1914;--bg-mark:#47391a;--shadow:0 1px 0 rgba(0,0,0,.3),0 10px 30px -18px rgba(0,0,0,.7);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-wrap:break-word}
+img{max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--accent-soft);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-top:3px solid var(--ink);border-bottom:1px solid var(--rule)}
+.top__in{max-width:1000px;margin:0 auto;padding:0 var(--pad);height:var(--nav-h);display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:16px;font-weight:600;white-space:nowrap}
+.brand__mark{width:24px;height:24px;flex:0 0 24px;border-radius:3px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:14px;font-weight:700;line-height:1}
+.brand:hover{color:var(--accent-ink)}
+.top__nav{display:flex;align-items:center;gap:6px;margin-left:auto}
+.top__nav a,.icon-btn{font-size:12.5px;letter-spacing:.11em;color:var(--sub);padding:7px 12px;border-radius:4px;transition:color .18s,background .18s;white-space:nowrap}
+.top__nav a:hover,.icon-btn:hover{color:var(--ink);background:var(--paper-2)}
+.icon-btn{width:34px;height:34px;padding:0;display:grid;place-items:center}
+.icon-btn svg{width:17px;height:17px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="dark"] .theme-toggle__light{display:none}
+.icon-btn .theme-toggle__dark{display:none}
+[data-theme="dark"] .theme-toggle__dark{display:block}
+main{display:block;min-height:60vh}
+.wrap{max-width:1000px;margin:0 auto;padding:0 var(--pad)}
+.brief{padding:52px 0 0}
+.kicker{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:16px}
+.brief h1{font-family:var(--serif);font-size:clamp(27px,3.9vw,41px);font-weight:600;line-height:1.28;letter-spacing:-.024em;margin:0 0 20px;max-width:22em;text-wrap:balance}
+.meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.meta .dot{width:3px;height:3px;flex:0 0 3px;border-radius:50%;background:var(--faint)}
+.lede{font-size:17px;line-height:1.8;color:var(--ink-2);max-width:var(--measure);margin:26px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0}
+.tag{font-size:11px;letter-spacing:.04em;color:var(--sub);border:1px solid var(--rule-2);border-radius:2px;padding:2px 8px}
+.prose{font-size:16.5px;line-height:1.85;color:var(--ink-2);max-width:var(--measure);padding:34px 0 0}
+.prose>*:first-child{margin-top:0}
+.prose>*+*{margin-top:1.15em}
+.prose h2,.prose h3,.prose h4{color:var(--ink);text-wrap:balance}
+.prose h2{font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.36;margin:2.3em 0 0;padding-top:1.1em;border-top:1px solid var(--rule)}
+.prose>h2:first-child{border-top:0;padding-top:0}
+.prose h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:1.9em 0 0}
+.prose h4{font-size:15.5px;font-weight:650;margin:1.7em 0 0}
+.prose p{margin:1.15em 0 0}
+.prose a{color:var(--accent-ink);border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);transition:border-color .18s,background .18s}
+.prose a:hover{border-bottom-color:var(--accent);background:var(--accent-soft)}
+.prose strong{color:var(--ink);font-weight:650}
+.prose ul,.prose ol{margin:1.1em 0 0;padding-left:1.5em}
+.prose li{margin:.42em 0}
+.prose li::marker{color:var(--accent);font-family:var(--serif)}
+.prose hr{margin:2.6em auto;width:56px;height:0;border-top:1px solid var(--rule-2);position:relative}
+.prose hr::after{content:"✳";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);color:var(--faint);font-size:11px;padding:0 8px}
+.prose blockquote{margin:1.6em 0 0;padding:2px 0 2px 20px;border-left:2px solid var(--accent);font-family:var(--serif);font-size:17px;line-height:1.72;color:var(--ink)}
+.prose blockquote p{margin:.5em 0 0}
+.prose blockquote p:first-child{margin-top:0}
+.prose code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);border:1px solid var(--rule);border-radius:3px;padding:2px 6px;color:var(--accent-ink);word-break:break-word}
+.prose pre{margin:1.6em 0 0;background:var(--code-bg);border:1px solid var(--rule);border-left:2px solid var(--accent);border-radius:4px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.75}
+.prose pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit;white-space:pre}
+.prose table{width:100%;border-collapse:collapse;margin:1.7em 0 0;font-size:14px;display:block;overflow-x:auto}
+.prose th{text-align:left;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--sub);font-weight:600;padding:0 14px 9px 0;border-bottom:2px solid var(--ink);white-space:nowrap}
+.prose td{padding:11px 14px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.prose img{display:block;margin:1.8em 0 0;border:1px solid var(--rule);border-radius:4px;background:var(--paper-2)}
+.prose .callout{margin:1.9em 0 0;padding:20px 22px;background:var(--paper-2);border-left:2px solid var(--accent);border-radius:0 4px 4px 0}
+.prose .callout>*:first-child{margin-top:0}
+.prose .callout p{margin:.85em 0 0;font-size:15.5px;line-height:1.82}
+.prose .callout strong{color:var(--accent-ink)}
+.foot{margin:52px 0 0;padding-top:24px;border-top:1px solid var(--rule)}
+.note{font-size:12.5px;color:var(--sub);line-height:1.75;background:var(--paper-2);border-radius:4px;padding:15px 17px}
+.note b{color:var(--ink);font-weight:600}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.nav a,.nav span{display:block;padding:16px 18px;border:1px solid var(--rule);border-radius:4px;transition:border-color .2s,background .2s,transform .2s}
+.nav a:hover{border-color:var(--rule-2);background:var(--paper-2);transform:translateY(-1px)}
+.nav span{color:var(--faint);font-size:12.5px;display:flex;align-items:center;justify-content:center;border-style:dashed}
+.nav__lab{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+.nav__t{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink);line-height:1.45}
+.nav .next{text-align:right}
+.back{margin:26px 0 0;font-size:13.5px}
+.back a{color:var(--sub)}
+.back a:hover{color:var(--accent)}
+.site-foot{border-top:1px solid var(--rule);margin-top:56px;padding:30px 0 44px;font-size:12.5px;color:var(--faint)}
+.site-foot__in{max-width:1000px;margin:0 auto;padding:0 var(--pad);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.site-foot a{color:var(--faint)}
+.site-foot a:hover{color:var(--accent)}
+@media (max-width:760px){:root{--pad:18px}.brief{padding:36px 0 0}.nav{grid-template-columns:1fr}.nav .next{text-align:left}.prose{font-size:16px}.top__nav a.hide-sm{display:none}}
+@media print{.top,.nav,.back{display:none!important}body{background:#fff;font-size:11pt}.prose .callout{background:none;border-left-width:2px}}</style>
+<script>
+/* 主题在首屏绘制前定下来，避免闪一下默认色。localStorage 键与主站同名，
+   从博客点进来时能延续访客已经选好的亮/暗设置。 */
+(function(){try{var r=document.documentElement;var s=localStorage.getItem(r.dataset.themeKey||'blog-theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">跳到主要内容</a>
+
+<header class="top">
+  <div class="top__in">
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">M</span>MacLodge's Blog</a>
+    <nav class="top__nav" aria-label="页内导航">
+      <a href="/AI动态/">简报目录</a>
+      <a class="hide-sm" href="/">首页</a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深色 / 浅色主题" title="切换主题">
+        <svg class="theme-toggle__light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        <svg class="theme-toggle__dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="brief">
+    <div class="wrap">
+      <div class="kicker">AI 简报 · 2026 年 12 月 21 日</div>
+      <h1>Anthropic&quot;封禁外部AI研究&quot;惹众怒，开源社区连夜发明&quot;去Claude协议&quot;反击</h1>
+      <div class="meta">
+        <time datetime="2026-12-21">2026 / 12 / 21</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>星期一</span>
+        
+        <span class="dot" aria-hidden="true"></span>
+        <span>约 5 分钟读完</span>
+      </div>
+      <p class="lede">Anthropic联合创始人Sam McCandlish周五晚宣布，从下一代Claude Opus模型开始，将禁止外部用户使用Claude开展大语言模型预训练研究——涵盖预训练数据、分词器、模型架构、优化器和扩展五大方向。但最致命的一刀是：Anthropic内…</p>
+      <div class="tags"><span class="tag">#AI日报</span><span class="tag">#Anthropic</span><span class="tag">#Claude</span><span class="tag">#开源协议</span><span class="tag">#OpenAI</span><span class="tag">#DeepSeek</span><span class="tag">#Kimi</span><span class="tag">#GPT6</span></div>
+
+      <div class="prose">
+<hr>
+<blockquote><p>🐵 程序小猴AI日报，每天8点，带你用5分钟看懂AI圈昨天发生了什么</p></blockquote>
+<hr>
+<h2>1. Anthropic封禁外部大模型研究，英伟达、马斯克、开源社区集体暴怒</h2>
+<p>Anthropic联合创始人Sam McCandlish周五晚宣布，从下一代Claude Opus模型开始，将禁止外部用户使用Claude开展大语言模型预训练研究——涵盖预训练数据、分词器、模型架构、优化器和扩展五大方向。但最致命的一刀是：Anthropic内部研究模型完全不受此限制。消息一出，英伟达官方账号发帖配黄仁勋视频称&quot;试图限制研究让我们感到困惑&quot;，马斯克留言&quot;说得有道理&quot;，Hugging Face CEO直言这是&quot;非常糟糕的决定&quot;，图灵奖得主Yann LeCun转发呼吁&quot;去Claude化&quot;。开源社区更在GitHub上连夜推出了&quot;MIT + NO CLAUDE&quot;新协议，上线不到24小时已有超5200个代码库切换，其中不乏万星级项目。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：这件事的本质是&quot;我踩着开源社区的肩膀做到了前沿，然后把梯子抽了&quot;。作为开发者，最让人不安的不是限制本身，而是内外双标——你自己能用，别人不行。开源社区的反击速度说明了一切：代码世界的信任一旦崩塌，重建比训练一个大模型还难。各位在选型时真得想想，你对某个闭源API的依赖有多深。</p></aside>
+<hr>
+<h2>2. OpenAI用自家AI给Kimi和DeepSeek&quot;做手术&quot;，推理性能最高暴涨116%</h2>
+<p>OpenAI公布了一项与AI芯片公司Etched的合作研究：用自家AI模型，在完全未接触过Etched芯片架构的前提下，仅凭编程文档就在28小时内将Kimi-K3的一项推理内核性能优化至理论上限的97%。对于已经过专业工程师调优的模型，AI依然能找到增量——Kimi-K3-2.8T的预填充吞吐量再提升14.2%，DeepSeek-V3.1在并发256场景下解码性能直接翻倍（+116%），KL散度不超过0.015。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：这条新闻的可怕之处在于&quot;用AI优化AI&quot;不再是概念，而是可量化的工程现实。对于做推理部署的同学来说，这意味着未来的性能优化工作流会彻底改变——你不再需要从零手写CUDA kernel，而是给AI一份硬件文档，让它帮你从零写出来，还能逼近理论极限。程序员的角色正在从&quot;写代码的人&quot;变成&quot;验收代码的人&quot;。</p></aside>
+<hr>
+<h2>3. 《Science》年度科学突破冠军：&quot;AI数学革命&quot;</h2>
+<p>12月18日，《Science》发布2026年度十大科学突破，&quot;数学领域的人工智能革命&quot;获评年度冠军。具体成就包括：OpenAI声称解决了千禧年大奖难题之一的纳维-斯托克斯问题，并一夜之间在互联网上发布了722份AI生成的数学手稿；OpenAI与Anthropic各自独立否定了有27年历史的指数时间假说（ETH）；11月20日，AI证明了困扰数学界167年的黎曼猜想。不过这些进展伴随着巨大争议——成果以未经同行评审的手稿形式发布，整个数学领域面临存在性拷问。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：对程序员来说，这里面最值得玩味的是&quot;722份手稿一夜发布&quot;——AI搞数学研究的方式和人类完全不同，它不走&quot;灵感-验证&quot;路线，而是暴力并行搜索。作为技术人员，我们该思考的不是&quot;AI会不会取代数学家&quot;，而是当证明过程本身变得不可理解时，我们到底信不信这个结论？这个问题在AI辅助代码审计领域同样存在。</p></aside>
+<hr>
+<h2>4. 苹果密集招聘Siri端侧AI智能体团队，最快2027年登场</h2>
+<p>苹果最新招聘信息显示，Siri团队正在大规模招募AI智能体方向的机器学习研究工程师，目标是构建&quot;下一代AI智能体&quot;并部署到全球十亿级用户设备上。岗位不仅涉及大语言模型训练，更强调在iPhone等设备上的本地运行效率优化。此前爆料人马克·古尔曼透露，具备更强主动服务能力的Siri最快将于2027年登场。11月的招聘信息还显示，苹果正在开发能自主浏览网页、操控应用程序和编写代码的AI智能体。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：苹果做端侧Agent的意义和云端完全不同——它的杀手锏是系统级权限和本地数据。想象一下，Siri可以直接读取你的日程、联系人、邮件、文件，在本地规划并执行多步任务，数据不出设备。这对开发者意味着：iOS生态的Agent SDK大概率会来一波，提前研究端侧模型部署和系统级API交互，不会亏。</p></aside>
+<hr>
+<h2>5. GPT-Live-1.2发布：首个原生全双工视频理解模型，边看边聊边做</h2>
+<p>OpenAI发布GPT-Live-1.2，在上一代&quot;边听边说&quot;的基础上新增了实时视频理解能力——模型能在对话过程中持续观察摄像头画面或手机屏幕，并据此做出反应。配合此前发布的Skydive（AI操作电脑时持续接收屏幕画面和语音指令），用户可以在工作过程中随时调整方向，而不用等AI跑完再纠偏。实测中，使用同一款底层模型，单项任务耗时从11分钟缩短至约2分钟。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：这才是真正的&quot;人机协作&quot;范式升级。之前用AI做事像发邮件——你发指令，等回复；现在像结对编程——你们盯着同一块屏幕，随时交流随时改。对于做RPA、自动化工具、甚至远程运维的同学来说，全双工视频理解打开了一整扇新的产品窗口。</p></aside>
+<hr>
+<h2>6. 华为盘古重写三大核心算子，昇腾上最高加速3.5倍，全部开源</h2>
+<p>华为盘古团队重写了AI训练和推理中的三大核心算子，在昇腾硬件上实现最高3.5倍加速，并将全部代码开源。这一举措直接服务于国产算力生态的效率提升，让更多开发者和企业能在昇腾平台上获得更好的模型训练和推理性能。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：做国产算力适配的同学应该深有体会——很多时候不是芯片不行，而是算子库的优化跟不上。华为这次把核心算子开源，相当于给整个昇腾生态做了一次底层加速。如果你的业务正在考虑&quot;国芯配国模&quot;的方案，这是一个值得关注的信号。</p></aside>
+<hr>
+<h2>7. 谷歌发布Gemini Helium：轻量高效，输出量减少逾40%</h2>
+<p>谷歌发布轻量高效模型Gemini Helium，接替此前的Hydrogen。新模型在默认档即可达到上代最高分水平，同时输出Token量减少逾40%。API定价为每百万Token输入1.5美元、输出7.5美元。这意味着在多数通用场景下，开发者可以用更低的成本获得同等甚至更好的效果。</p>
+<aside class="callout"><p>💡 <strong>小猴点评</strong>：模型竞赛已经不只是比谁大了，现在比的是&quot;同样的智能，谁用的Token少&quot;。对于做API调用密集型产品的团队来说，输出量减少40%直接等于账单少40%。选模型不能只看排行榜分数，还要看实际任务中的Token效率——这正在成为新的工程优化方向。</p></aside>
+<hr>
+<h2>📌 今日互动</h2>
+<p>今天最大的瓜无疑是Anthropic&quot;封禁研究&quot;事件。你觉得这会不会改变你对闭源AI服务的依赖策略？如果GitHub上的&quot;MIT + NO CLAUDE&quot;协议扩散到核心Python底层库，你手里的项目会受影响吗？</p>
+<p>评论区聊聊你的看法。</p>
+<hr>
+<blockquote><p>🐵 程序小猴AI日报，每天8点准时更新</p><p>觉得有用？转发给你身边关心AI的朋友，一起用5分钟看懂AI圈。</p></blockquote>
+      </div>
+
+      <div class="foot">
+        <div class="note">
+          <b>关于这份简报</b><br>
+          内容由公众号日报整理而来，代表原文作者观点，不构成任何投资建议。
+          信息以公开发布时的报道为准，时效性内容请以最新消息为参考。
+        </div>
+
+        <nav class="nav" aria-label="上一期 / 下一期">
+          <a class="prev" href="/AI动态/2026-12/2026-12-20.html" rel="prev"><div class="nav__lab">← 上一期</div><div class="nav__t">Google 发布 Gemini Helium，输出 token 直降 40% 智能不打折</div></a>
+          <a class="next" href="/AI动态/2026-12/2026-12-22.html" rel="next"><div class="nav__lab">下一期 →</div><div class="nav__t">OpenAI用AI攻克千禧年数学难题，紫东太初开源具身大模型参数减半性能反超</div></a>
+        </nav>
+
+        <p class="back"><a href="/AI动态/">← 返回简报目录</a></p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot__in">
+    <span>&copy; 2026 MacLodge · 简报内容整理自公开报道</span>
+    <span><a href="/">MacLodge's Blog</a> · <a href="/AI动态/">AI 简报</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var key=document.documentElement.dataset.themeKey||'blog-theme';
+  var cur=function(){return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';};
+  document.querySelectorAll('[data-theme-toggle]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=cur()==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',t);
+      try{localStorage.setItem(key,t);}catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
