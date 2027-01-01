@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-key="blog-theme">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>谷歌Gemini代码被黑，开源圈年末连放大招 · AI 简报</title>
+<meta name="description" content="谷歌当地时间12月29日披露，12月24日至25日期间，一个托管Gemini模型的独立云端测试环境遭到未授权访问。攻击者利用涉及员工凭证的漏洞，获取了Gemini 4 Hydrogen和Gemini 4 Carbon两个已广泛提供的AI模型版本的代码副本。谷歌…">
+<link rel="canonical" href="https://shilong.js.org/AI动态/2026-12/2026-12-30.html">
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="谷歌Gemini代码被黑，开源圈年末连放大招">
+<meta property="og:description" content="谷歌当地时间12月29日披露，12月24日至25日期间，一个托管Gemini模型的独立云端测试环境遭到未授权访问。攻击者利用涉及员工凭证的漏洞，获取了Gemini 4 Hydrogen和Gemini 4 Carbon两个已广泛提供的AI模型版本的代码副本。谷歌…">
+<meta property="og:url" content="https://shilong.js.org/AI动态/2026-12/2026-12-30.html">
+<meta name="author" content="MacLodge">
+<style>:root{--paper:#fbfaf6;--paper-2:#f4f2eb;--ink:#17150f;--ink-2:#3d382e;--sub:#7a7466;--faint:#a9a296;--rule:#e4e0d4;--rule-2:#cfc9b8;--accent:#b04a2f;--accent-ink:#8e3a23;--accent-soft:#f3e6e0;--code-bg:#f6f4ee;--bg-mark:#f7e9c8;--shadow:0 1px 0 rgba(23,21,15,.04),0 10px 30px -18px rgba(23,21,15,.28);--serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","Source Han Serif SC",STSong,SimSun,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Cascadia Mono","Courier New",monospace;--measure:40rem;--pad:28px;--nav-h:56px;color-scheme:light}
+[data-theme="dark"]{--paper:#131210;--paper-2:#1b1a15;--ink:#f0ede5;--ink-2:#cdc8bb;--sub:#948d7e;--faint:#6c6558;--rule:#2c2a21;--rule-2:#3e3b2f;--accent:#e28a61;--accent-ink:#f0a882;--accent-soft:#2b1f18;--code-bg:#1a1914;--bg-mark:#47391a;--shadow:0 1px 0 rgba(0,0,0,.3),0 10px 30px -18px rgba(0,0,0,.7);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-wrap:break-word}
+img{max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--accent-soft);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-top:3px solid var(--ink);border-bottom:1px solid var(--rule)}
+.top__in{max-width:1000px;margin:0 auto;padding:0 var(--pad);height:var(--nav-h);display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:16px;font-weight:600;white-space:nowrap}
+.brand__mark{width:24px;height:24px;flex:0 0 24px;border-radius:3px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:14px;font-weight:700;line-height:1}
+.brand:hover{color:var(--accent-ink)}
+.top__nav{display:flex;align-items:center;gap:6px;margin-left:auto}
+.top__nav a,.icon-btn{font-size:12.5px;letter-spacing:.11em;color:var(--sub);padding:7px 12px;border-radius:4px;transition:color .18s,background .18s;white-space:nowrap}
+.top__nav a:hover,.icon-btn:hover{color:var(--ink);background:var(--paper-2)}
+.icon-btn{width:34px;height:34px;padding:0;display:grid;place-items:center}
+.icon-btn svg{width:17px;height:17px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="dark"] .theme-toggle__light{display:none}
+.icon-btn .theme-toggle__dark{display:none}
+[data-theme="dark"] .theme-toggle__dark{display:block}
+main{display:block;min-height:60vh}
+.wrap{max-width:1000px;margin:0 auto;padding:0 var(--pad)}
+.brief{padding:52px 0 0}
+.kicker{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:16px}
+.brief h1{font-family:var(--serif);font-size:clamp(27px,3.9vw,41px);font-weight:600;line-height:1.28;letter-spacing:-.024em;margin:0 0 20px;max-width:22em;text-wrap:balance}
+.meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.meta .dot{width:3px;height:3px;flex:0 0 3px;border-radius:50%;background:var(--faint)}
+.lede{font-size:17px;line-height:1.8;color:var(--ink-2);max-width:var(--measure);margin:26px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0}
+.tag{font-size:11px;letter-spacing:.04em;color:var(--sub);border:1px solid var(--rule-2);border-radius:2px;padding:2px 8px}
+.prose{font-size:16.5px;line-height:1.85;color:var(--ink-2);max-width:var(--measure);padding:34px 0 0}
+.prose>*:first-child{margin-top:0}
+.prose>*+*{margin-top:1.15em}
+.prose h2,.prose h3,.prose h4{color:var(--ink);text-wrap:balance}
+.prose h2{font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.36;margin:2.3em 0 0;padding-top:1.1em;border-top:1px solid var(--rule)}
+.prose>h2:first-child{border-top:0;padding-top:0}
+.prose h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:1.9em 0 0}
+.prose h4{font-size:15.5px;font-weight:650;margin:1.7em 0 0}
+.prose p{margin:1.15em 0 0}
+.prose a{color:var(--accent-ink);border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);transition:border-color .18s,background .18s}
+.prose a:hover{border-bottom-color:var(--accent);background:var(--accent-soft)}
+.prose strong{color:var(--ink);font-weight:650}
+.prose ul,.prose ol{margin:1.1em 0 0;padding-left:1.5em}
+.prose li{margin:.42em 0}
+.prose li::marker{color:var(--accent);font-family:var(--serif)}
+.prose hr{margin:2.6em auto;width:56px;height:0;border-top:1px solid var(--rule-2);position:relative}
+.prose hr::after{content:"✳";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);color:var(--faint);font-size:11px;padding:0 8px}
+.prose blockquote{margin:1.6em 0 0;padding:2px 0 2px 20px;border-left:2px solid var(--accent);font-family:var(--serif);font-size:17px;line-height:1.72;color:var(--ink)}
+.prose blockquote p{margin:.5em 0 0}
+.prose blockquote p:first-child{margin-top:0}
+.prose code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);border:1px solid var(--rule);border-radius:3px;padding:2px 6px;color:var(--accent-ink);word-break:break-word}
+.prose pre{margin:1.6em 0 0;background:var(--code-bg);border:1px solid var(--rule);border-left:2px solid var(--accent);border-radius:4px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.75}
+.prose pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit;white-space:pre}
+.prose table{width:100%;border-collapse:collapse;margin:1.7em 0 0;font-size:14px;display:block;overflow-x:auto}
+.prose th{text-align:left;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--sub);font-weight:600;padding:0 14px 9px 0;border-bottom:2px solid var(--ink);white-space:nowrap}
+.prose td{padding:11px 14px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.prose img{display:block;margin:1.8em 0 0;border:1px solid var(--rule);border-radius:4px;background:var(--paper-2)}
+.prose .callout{margin:1.9em 0 0;padding:20px 22px;background:var(--paper-2);border-left:2px solid var(--accent);border-radius:0 4px 4px 0}
+.prose .callout>*:first-child{margin-top:0}
+.prose .callout p{margin:.85em 0 0;font-size:15.5px;line-height:1.82}
+.prose .callout strong{color:var(--accent-ink)}
+.foot{margin:52px 0 0;padding-top:24px;border-top:1px solid var(--rule)}
+.note{font-size:12.5px;color:var(--sub);line-height:1.75;background:var(--paper-2);border-radius:4px;padding:15px 17px}
+.note b{color:var(--ink);font-weight:600}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.nav a,.nav span{display:block;padding:16px 18px;border:1px solid var(--rule);border-radius:4px;transition:border-color .2s,background .2s,transform .2s}
+.nav a:hover{border-color:var(--rule-2);background:var(--paper-2);transform:translateY(-1px)}
+.nav span{color:var(--faint);font-size:12.5px;display:flex;align-items:center;justify-content:center;border-style:dashed}
+.nav__lab{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+.nav__t{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink);line-height:1.45}
+.nav .next{text-align:right}
+.back{margin:26px 0 0;font-size:13.5px}
+.back a{color:var(--sub)}
+.back a:hover{color:var(--accent)}
+.site-foot{border-top:1px solid var(--rule);margin-top:56px;padding:30px 0 44px;font-size:12.5px;color:var(--faint)}
+.site-foot__in{max-width:1000px;margin:0 auto;padding:0 var(--pad);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.site-foot a{color:var(--faint)}
+.site-foot a:hover{color:var(--accent)}
+@media (max-width:760px){:root{--pad:18px}.brief{padding:36px 0 0}.nav{grid-template-columns:1fr}.nav .next{text-align:left}.prose{font-size:16px}.top__nav a.hide-sm{display:none}}
+@media print{.top,.nav,.back{display:none!important}body{background:#fff;font-size:11pt}.prose .callout{background:none;border-left-width:2px}}</style>
+<script>
+/* 主题在首屏绘制前定下来，避免闪一下默认色。localStorage 键与主站同名，
+   从博客点进来时能延续访客已经选好的亮/暗设置。 */
+(function(){try{var r=document.documentElement;var s=localStorage.getItem(r.dataset.themeKey||'blog-theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="sr-only" href="#main">跳到主要内容</a>
+
+<header class="top">
+  <div class="top__in">
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">M</span>MacLodge's Blog</a>
+    <nav class="top__nav" aria-label="页内导航">
+      <a href="/AI动态/">简报目录</a>
+      <a class="hide-sm" href="/">首页</a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深色 / 浅色主题" title="切换主题">
+        <svg class="theme-toggle__light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        <svg class="theme-toggle__dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="brief">
+    <div class="wrap">
+      <div class="kicker">AI 简报 · 2026 年 12 月 30 日</div>
+      <h1>谷歌Gemini代码被黑，开源圈年末连放大招</h1>
+      <div class="meta">
+        <time datetime="2026-12-30">2026 / 12 / 30</time>
+        <span class="dot" aria-hidden="true"></span>
+        <span>星期三</span>
+        <span class="dot" aria-hidden="true"></span><span>🐵 程序小猴AI日报，每天8点，带你用5分钟看懂AI圈昨天发生了什么</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>约 6 分钟读完</span>
+      </div>
+      <p class="lede">谷歌当地时间12月29日披露，12月24日至25日期间，一个托管Gemini模型的独立云端测试环境遭到未授权访问。攻击者利用涉及员工凭证的漏洞，获取了Gemini 4 Hydrogen和Gemini 4 Carbon两个已广泛提供的AI模型版本的代码副本。谷歌…</p>
+      <div class="tags"><span class="tag">#AI日报</span><span class="tag">#Gemini</span><span class="tag">#MAGI2</span><span class="tag">#具身智能</span><span class="tag">#AlphaBrain</span><span class="tag">#DeepSeek</span><span class="tag">#腾讯混元</span><span class="tag">#Anthropic</span></div>
+
+      <div class="prose">
+<h2>1. 谷歌遭黑客入侵：两款Gemini模型代码被窃，FBI介入调查</h2>
+<p>谷歌当地时间12月29日披露，12月24日至25日期间，一个托管Gemini模型的独立云端测试环境遭到未授权访问。攻击者利用涉及员工凭证的漏洞，获取了Gemini 4 Hydrogen和Gemini 4 Carbon两个已广泛提供的AI模型版本的代码副本。谷歌表示目前没有证据表明模型遭篡改或客户数据泄露，正与FBI合作调查。母公司Alphabet已向SEC提交监管文件，将本次攻击定性为重大事件。</p>
+<aside class="callout"><p>💡 <strong>小猴点评：</strong> 这可能是2026年最具警示意义的AI安全事件之一。模型代码是AI公司最核心的知识产权，但这次入侵的突破口居然是&quot;员工凭证&quot;——再强的模型安全，也架不住基础设施层面的一个薄弱环节。对所有在云端跑模型推理和测试的团队来说，凭证管理、网络隔离、最小权限原则，这些老生常谈的安全基线，在AI时代反而更需要重视。</p></aside>
+<hr>
+<h2>2. Sand.ai正式开源MAGI-2：4800亿参数，支持16步采样直出720p有声视频</h2>
+<p>12月29日，人工智能企业Sand.ai（三呆科技）宣布正式开源新一代视频生成模型MAGI-2，向全球开发者开放基础模型权重及推理代码。该模型采用自研混合专家架构MagiMoE，总参数规模达4800亿，每次处理仅激活约280亿参数，预训练数据规模达4万亿Token。开源版本采用全注意力机制，支持16步采样，可直接输出540p或720p有声视频。推理代码基于纯PyTorch与FlashAttention框架，便于跨硬件移植。开源首日，vLLM、SGLang以及华为昇腾、沐曦、海光信息等十余家厂商启动适配。</p>
+<aside class="callout"><p>💡 <strong>小猴点评：</strong> 4800亿参数但每次只激活280亿，这个稀疏激活比例在视频生成领域相当激进。16步采样就能出720p有声视频，对创作者来说门槛大幅降低。更值得关注的是生态适配速度——Day 0就有国产芯片和推理框架跟进，说明开源视频模型的基础设施正在快速成熟。之前MAGI-1开源时社区反馈就不错，这次完整版放出值得期待。</p></aside>
+<hr>
+<h2>3. 智平方开源AlphaBrain 2.0：类脑架构具身大模型，成功率达英伟达模型36倍</h2>
+<p>12月29日，智平方发布并开源新一代类脑架构具身大模型AlphaBrain 2.0。该模型模拟人脑&quot;皮层-小脑-脊髓&quot;协同逻辑，在RoboDojo和RoboTwin 2.0两大权威仿真榜单刷新纪录，整体错误率较上一代下降40%。在50项机器人任务测试中，常规场景成功率达94.92%；在长程记忆测试中，平均成功率为英伟达GR00T N1.7的36倍。其SynapMem记忆模块仅占1.6%参数即可实现约2.4小时长时记忆，具备内生置信度感知和端侧自我进化能力。</p>
+<aside class="callout"><p>💡 <strong>小猴点评：</strong> &quot;成功率是英伟达模型的36倍&quot;这个数据相当炸裂，虽然测试场景有差异，但量级差距说明类脑架构在长程操作任务上确实有独到优势。只占1.6%参数的记忆模块设计也很巧妙——具身智能的核心瓶颈之一就是&quot;记住之前干了什么&quot;，用极低参数成本解决这个问题，工程思路上值得借鉴。原生支持与GPT等大模型协同工作、也能脱离独立运行，这种灵活性在实际部署中很实用。</p></aside>
+<hr>
+<h2>4. OpenRouter周榜：腾讯Hy4.1 flash首秀即第三，中国模型调用量连续35周超美国</h2>
+<p>12月28日更新的OpenRouter周榜显示，腾讯12月24日新发布并开源的Hy4.1 flash首次上榜便以13.9万亿Token冲至第三，打破了此前DeepSeek包揽前三的局面。DeepSeek V4.1 Flash 1214版本以118万亿Token连续两周位居第一。整体来看，中国大模型调用量已连续35周超过美国，前十名中中国模型占6席，合计调用量约为美国模型的8.1倍。腾讯表示flash系列计划每两三周迭代一次。</p>
+<aside class="callout"><p>💡 <strong>小猴点评：</strong> 腾讯混元的迭代速度越来越猛——Hy4 flash刚上线一周就被Hy4.1 flash替代，而且新版本提速25%、Token消耗减少30%以上。这种&quot;小步快跑&quot;的节奏对API开发者非常友好。中国模型在OpenRouter上的统治力已经持续大半年了，DeepSeek+腾讯+Kimi的组合基本覆盖了从通用推理到Agent任务的全场景，海外开发者的选择正在用脚投票。</p></aside>
+<hr>
+<h2>5. Anthropic工程师公开致歉：Claude桌面版悄悄部署指纹检测，&quot;代码范围超出实际需要&quot;</h2>
+<p>Anthropic旗下Claude Code团队工程师艾迪·奥斯马尼12月29日在X平台发帖致歉，承认Claude桌面版中存在一项系统指纹检测功能，&quot;代码的检测范围超出了实际需要&quot;。Anthropic披露该测试于12月15日启动、27日结束，不到10%的桌面版用户参与，&quot;没有读取聊天记录和文档&quot;。但公司也承认&quot;这段代码的功能超出了测试需要，可能让我们接触到更多数据&quot;。iOS和Android客户端也包含类似代码，正在清除所有相关数据。讽刺的是，有用户用AI检测工具分析奥斯马尼的道歉声明，结果显示&quot;100%由AI生成&quot;。</p>
+<aside class="callout"><p>💡 <strong>小猴点评：</strong> 这件事的核心问题不是&quot;防欺诈&quot;本身——打击批量养号和转售访问权限是合理诉求。问题在于未经充分告知就在客户端部署超出需要的数据采集代码。作为开发者工具，Claude的用户群对代码行为高度敏感，这种&quot;先做再说&quot;的做法严重损害信任。道歉声明被AI检测判定100%AI生成更是雪上加霜——不管你信不信这个检测工具，观感都很差。信任建立靠一年，毁掉只要一个commit。</p></aside>
+<hr>
+<h2>6. 奇安信上线&quot;AI攻击风险雷达&quot;：AI攻击从工具辅助走向智能体自动化</h2>
+<p>奇安信威胁情报中心近日正式上线&quot;AI攻击风险雷达&quot;，提供专项AI攻击情报。监测数据显示，12月中旬以来公开披露的AI攻击事件密集增加，近两个月收到的安全事件应急请求已远超今年上半年总和。该雷达已收录超过40个活跃于真实网络环境的AI攻击框架，高频利用漏洞中2026年新披露的漏洞占比超过50%。奇安信指出，AI正加速攻击全流程自动化，留给企业修复漏洞的时间窗口正从&quot;周&quot;缩短至&quot;天&quot;。</p>
+<aside class="callout"><p>💡 <strong>小猴点评：</strong> 这条消息和前面的谷歌被黑事件放在一起看更有意义。AI不只是防守方的工具，攻击者同样在用AI加速武器化——从漏洞发现到利用链构建，再到自动化渗透，整个攻击周期都在被AI压缩。&quot;修复窗口从周缩短到天&quot;这个判断很关键，意味着传统的安全运维节奏已经跟不上。对运维和安全团队来说，把AI纳入防御自动化流程不是可选项，是必选项。</p></aside>
+<hr>
+<h2>7. 马斯克：Grok 1.8T在芯片设计任务中已达或超越所有公开前沿模型</h2>
+<p>马斯克12月27日在社交平台表示，最新测试结果显示，Grok 1.8T在实际芯片设计任务中的表现已达到或超越所有向公众开放的前沿模型。同期，谷歌DeepMind宣布更新《生成式AI禁止使用政策》，明确禁止使用其模型削弱广泛使用的加密软件安全性，并在最新Gemini模型中部署了相应防护措施。此外，图灵量子发布量子增强大模型压缩软件QuSlim 1.0，通过量子优化方法降低大模型部署资源需求。</p>
+<aside class="callout"><p>💡 <strong>小猴点评：</strong> 马斯克给Grok 1.8T的定位很有意思——不做通用benchmark军备赛，而是瞄准芯片设计这个垂直场景。芯片设计是典型的&quot;高专业度+高复杂度&quot;任务，如果Grok真能在这个领域做到前沿，说明垂直场景深耕可能比通用刷分更有商业价值。谷歌同步更新AI禁止使用政策也值得关注——当模型能力强大到可以破解加密方案时，&quot;能做什么&quot;和&quot;该做什么&quot;之间的边界会越来越重要。</p></aside>
+<hr>
+<p>以上就是今天的AI日报！2026年只剩最后一天，回顾这一年，开源模型、具身智能、AI安全——每一条赛道都在加速。哪条新闻最让你有感触？你对2027年的AI发展有什么期待？欢迎在评论区聊聊，也欢迎转发给身边关注AI的朋友。我们明年见！</p>
+      </div>
+
+      <div class="foot">
+        <div class="note">
+          <b>关于这份简报</b><br>
+          内容由公众号日报整理而来，代表原文作者观点，不构成任何投资建议。
+          信息以公开发布时的报道为准，时效性内容请以最新消息为参考。
+        </div>
+
+        <nav class="nav" aria-label="上一期 / 下一期">
+          <a class="prev" href="/AI动态/2026-12/2026-12-29.html" rel="prev"><div class="nav__lab">← 上一期</div><div class="nav__t">Sand.ai开源482B视频生成模型MAGI-2，AI视频进入本地部署时代</div></a>
+          <a class="next" href="/AI动态/2026-12/2026-12-31.html" rel="next"><div class="nav__lab">下一期 →</div><div class="nav__t">谷歌Gemini模型代码遭黑客窃取，字节SeedWorld开启&quot;可编程世界&quot;新范式</div></a>
+        </nav>
+
+        <p class="back"><a href="/AI动态/">← 返回简报目录</a></p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot__in">
+    <span>&copy; 2026 MacLodge · 简报内容整理自公开报道</span>
+    <span><a href="/">MacLodge's Blog</a> · <a href="/AI动态/">AI 简报</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var key=document.documentElement.dataset.themeKey||'blog-theme';
+  var cur=function(){return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';};
+  document.querySelectorAll('[data-theme-toggle]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=cur()==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',t);
+      try{localStorage.setItem(key,t);}catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
